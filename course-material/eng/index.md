@@ -18,6 +18,9 @@ hero:
     - theme: alt
       text: View on GitHub
       link: https://github.com/datawhalechina/zero-to-sglang
+    - theme: alt
+      text: Hackathon
+      link: /eng/hackathon/
 
 features:
   - title: Understand inference
@@ -29,6 +32,10 @@ features:
   - title: Join open source
     details: Learn profiling and trace analysis, and walk through the full SGLang PR workflow
 ---
+
+::: tip Build on SGLang Hackathon
+A 7-day online hackathon with one exclusive AMD W7900D per team, Jan 11–17, 2027. Registration opens Dec 12. [View event details](/eng/hackathon/).
+:::
 
 ## English edition
 

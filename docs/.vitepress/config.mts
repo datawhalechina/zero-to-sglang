@@ -20,6 +20,7 @@ const chNav: DefaultTheme.NavItem[] = [
   { text: 'Part II', link: '/ch/part2/第1章_mini-sglang：推理引擎长什么样' },
   { text: 'Part III', link: '/ch/part3/第1章_注意力后端' },
   { text: 'Part IV', link: '/ch/part4/第1章_用Cookbook部署SGLang' },
+  { text: '黑客松', link: '/ch/hackathon/' },
   { text: '社区贡献', link: '/ch/community/' },
 ]
 
@@ -89,6 +90,14 @@ const chSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'PR 要求', link: '/ch/community/PR_requirement' },
     ],
   },
+  {
+    text: 'Build on SGLang 黑客松',
+    items: [
+      { text: '活动首页', link: '/ch/hackathon/' },
+      { text: '完整赛事规则', link: '/ch/hackathon/rules' },
+      { text: '算力使用须知', link: '/ch/hackathon/compute' },
+    ],
+  },
 ]
 
 // ---------------------------------------------------------------------------
@@ -102,6 +111,7 @@ const engNav: DefaultTheme.NavItem[] = [
   { text: 'Part II', link: '/eng/part2/Chapter1_mini-sglang-What-an-Inference-Engine-Looks-Like' },
   { text: 'Part III', link: '/eng/part3/Chapter1_Attention-Backends' },
   { text: 'Part IV', link: '/eng/part4/Chapter1_Deploying-SGLang-with-the-Cookbook' },
+  { text: 'Hackathon', link: '/eng/hackathon/' },
   { text: 'Community', link: '/eng/community/' },
 ]
 
@@ -170,6 +180,14 @@ const engSidebar: DefaultTheme.SidebarItem[] = [
     items: [
       { text: 'About', link: '/eng/community/' },
       { text: 'PR requirements', link: '/eng/community/PR_requirement' },
+    ],
+  },
+  {
+    text: 'Build on SGLang Hackathon',
+    items: [
+      { text: 'Event home', link: '/eng/hackathon/' },
+      { text: 'Complete rules', link: '/eng/hackathon/rules' },
+      { text: 'Compute guide', link: '/eng/hackathon/compute' },
     ],
   },
 ]
