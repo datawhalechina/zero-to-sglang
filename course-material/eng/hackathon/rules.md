@@ -216,7 +216,11 @@ Whether your project is included in zero-to-sglang and whether you are contacted
 
 Event notices and Q&A take place in the WeCom group; please join as soon as possible after registering.
 
-- **WeCom group**: TBD: group QR code. After forming a team, please change your group nickname to "team_id-Name".
+- **WeCom group**: Scan the QR code below to join the group, and change your group nickname to "team_id-Name" after forming a team.
+
+<div class="hk-qr-inline">
+  <img src="./images/wecom-qr.png" alt="WeCom group QR code" width="168">
+</div>
 
 - **Q&A hours**: All day on January 11; every evening from 20:00–22:00 between January 11 and January 15. AMD engineers answer questions in the group from January 8 to January 17.
 

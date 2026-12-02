@@ -749,6 +749,10 @@
 }
 
 .hk-support {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 24px;
+  align-items: center;
   padding: 22px 24px;
   border: 1px solid var(--hk-border);
   border-radius: 6px;
@@ -770,6 +774,47 @@
   font-size: 13px;
   line-height: 1.6;
   color: var(--hk-muted);
+}
+.hk-support__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 14px 12px;
+  border: 1px solid var(--hk-border);
+  border-radius: 6px;
+  background: var(--hk-surface);
+}
+.hk-support__qr img {
+  width: 136px;
+  height: 136px;
+  padding: 6px;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+}
+.hk-support__qr strong {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--hk-text);
+}
+.hk-support__qr span {
+  margin-top: 2px;
+  font-family: var(--hk-mono);
+  font-size: 11px;
+  color: var(--hk-muted);
+}
+
+.hk-qr-inline {
+  margin: 10px 0 16px;
+}
+.hk-qr-inline img {
+  width: 168px;
+  height: 168px;
+  padding: 8px;
+  border: 1px solid var(--hk-border);
+  border-radius: 6px;
+  background: #fff;
 }
 
 /* ---------------------------------------------------------------- footer */
@@ -829,7 +874,8 @@
 @media (max-width: 960px) {
   .hk-hero__grid,
   .hk-env,
-  .hk-judge-grid {
+  .hk-judge-grid,
+  .hk-support {
     grid-template-columns: 1fr;
   }
   .hk-orgs__grid,

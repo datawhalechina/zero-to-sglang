@@ -9,6 +9,7 @@ const isEng = props.lang === 'eng'
 
 const rulesHref = withBase(isEng ? '/eng/hackathon/rules' : '/ch/hackathon/rules')
 const computeHref = withBase(isEng ? '/eng/hackathon/compute' : '/ch/hackathon/compute')
+const qrSrc = withBase('/hackathon/wecom-qr.png')
 
 const dict = {
   ch: {
@@ -175,8 +176,10 @@ const dict = {
       },
     ],
     supportTitle: '答疑与故障处理',
+    qrCaption: '扫码加入赛事企业微信群',
+    qrHint: '进群后请将群昵称改为「team_id-姓名」',
     supportItems: [
-      { k: '企业微信群', v: '通知和答疑都在群里（群二维码待公布）。进群后请把群昵称改成「team_id-姓名」。' },
+      { k: '企业微信群', v: '赛事通知与日常答疑都在群里，可扫码右侧二维码进群；组队完成后请把群昵称改为「team_id-姓名」。' },
       { k: 'SGLang 与赛题答疑', v: '1 月 11 日全天；1 月 11 日至 1 月 15 日每晚 20:00–22:00。' },
       { k: 'AMD 账号与算力答疑', v: 'AMD 工程师 1 月 8 日至 1 月 17 日在群内驻场答疑。' },
       { k: 'GPU 故障换卡', v: '填故障工单报修（链接待公布），AMD 在 2 小时内换卡。' },
@@ -350,8 +353,10 @@ const dict = {
       },
     ],
     supportTitle: 'Q&A and GPU Support',
+    qrCaption: 'Scan to join the WeCom group',
+    qrHint: 'Rename yourself to "team_id-Name" after joining',
     supportItems: [
-      { k: 'WeCom group', v: 'All announcements and Q&A happen in the event WeCom group (QR code coming soon). Rename yourself to "team_id-Name" after joining.' },
+      { k: 'WeCom group', v: 'All announcements and Q&A happen in the event WeCom group — scan the QR code on the right to join, and rename yourself to "team_id-Name".' },
       { k: 'SGLang & project Q&A', v: 'All day on Jan 11, plus 20:00–22:00 every night from Jan 11 to Jan 15.' },
       { k: 'ADP & GPU support', v: 'AMD engineers are on duty in the group from Jan 8 through Jan 17.' },
       { k: 'Faulty GPU replacement', v: 'File a ticket via the repair form (link coming soon); AMD swaps broken cards within 2 hours.' },
@@ -577,13 +582,20 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
         </div>
 
         <div class="hk-support">
-          <div class="hk-panel-title">{{ t.supportTitle }}</div>
-          <dl class="hk-support__grid">
-            <div v-for="item in t.supportItems" :key="item.k" class="hk-support__cell">
-              <dt>{{ item.k }}</dt>
-              <dd>{{ item.v }}</dd>
-            </div>
-          </dl>
+          <div class="hk-support__main">
+            <div class="hk-panel-title">{{ t.supportTitle }}</div>
+            <dl class="hk-support__grid">
+              <div v-for="item in t.supportItems" :key="item.k" class="hk-support__cell">
+                <dt>{{ item.k }}</dt>
+                <dd>{{ item.v }}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="hk-support__qr">
+            <img :src="qrSrc" :alt="t.qrCaption" loading="lazy" />
+            <strong>{{ t.qrCaption }}</strong>
+            <span>{{ t.qrHint }}</span>
+          </div>
         </div>
       </div>
     </section>

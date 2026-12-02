@@ -123,7 +123,11 @@ GPU failures are reported through a support ticket and AMD replaces the card wit
 |ADP account, RC activation, compute claim|WeCom group, ask the AMD engineers|AMD engineers answer questions in the group from January 8 to January 17|
 |SGLang deployment, image, models|WeCom group|All day on January 11; every evening from 20:00–22:00 between January 11 and January 15|
 
-WeCom group: TBD: group QR code. When reporting a failure or asking a question, please include your team_id, and change your group nickname to "team_id-Name".
+Scan the QR code below to join the WeCom group. When reporting an issue or asking a question, please include your team_id, and change your group nickname to "team_id-Name".
+
+<div class="hk-qr-inline">
+  <img src="./images/wecom-qr.png" alt="WeCom group QR code" width="168">
+</div>
 
 ## VII. FAQ
 
