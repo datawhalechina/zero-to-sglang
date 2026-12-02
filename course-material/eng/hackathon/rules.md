@@ -69,37 +69,37 @@ The event is open to developers in China. Overseas developers can also participa
 
 Registration entry: TBD: ModelScope registration page link
 
-### Locking After Registration Closes
+### Team Confirmation After Registration Closes
 
-Registration stops on January 4. After that, changing teams, changing the team lead, or disbanding and re-forming a team are no longer allowed.
+After registration closes on January 4, team rosters and team leads are finalized and no further changes are made.
 
 ### Eligibility Verification and Notifications
 
-After registration closes, AMD verifies eligibility and tests whether compute can be allocated to the team lead's account. Results are sent by email or SMS, so make sure the email address and phone number you provide at registration are reachable.
+After registration closes, AMD verifies eligibility and confirms that compute can be provisioned to the team lead's account. Updates are sent by email or SMS, so please make sure the email address and phone number provided at registration are reachable.
 
 |Time|Situation|What you receive|
 |---|---|---|
 |On 1/4|Verification passed|All members receive "Registration Successful"|
-|On 1/4|Verification failed|The team receives "Registration Failed: Please Correct Your Information"|
-|1/4–1/11|Passed after correcting information|"Registration Successful"|
-|1/4–1/11|Team lead's account cannot be located|"Reminder to Complete Setup"; no reminder is sent if the account can be located|
-|1/11|Still no "Registration Successful" received|"Registration Failed: Eligibility Lost"|
+|On 1/4|Information needs update|The team receives "Registration Failed: Please Correct Your Information"|
+|1/4–1/11|Passed after updating information|"Registration Successful"|
+|1/4–1/11|Team lead's account not yet located|"Reminder to Complete Setup"; no extra action needed if the account is already verified|
+|1/11|Verification still incomplete at kickoff|Unable to join this batch of compute allocation|
 
 ## IV. Compute and Models
 
 Each team has exclusive use of one AMD Radeon PRO W7900D (48GB VRAM), available all day from January 11 to January 15, provided by AMD.
 
-- **Allocation**: On January 11, the opening day, AMD allocates compute to the team leads of all successfully registered teams in one batch. If a team lead's account still cannot be located at that time, allocation waits until the required steps are completed, and the team is responsible for any competition time lost as a result.
+- **Allocation**: On January 11, the opening day, AMD allocates compute to the team leads of all confirmed teams. If a team lead has not yet completed RC activation by kickoff, compute will be provisioned once activation is done; we recommend confirming activation ahead of time so your build schedule is not delayed.
 
-- **Image**: AMD provides a unified SGLang image, which is the baseline for all teams and for the Track 2 benchmark.
+- **Image**: AMD provides a unified SGLang image, which serves as the baseline for all teams and for the Track 2 benchmark.
 
-- **Models**: Qwen3.8-27B and DaisyRose-27B are recommended, downloaded from ModelScope and deployed on a single card after quantization. The quantization format will be announced with the "Kickoff Tutorial".
+- **Models**: Qwen3.8-27B and DaisyRose-27B are recommended, downloaded from ModelScope and deployed on a single card after quantization. The quantization format will be shared in the "Kickoff Tutorial".
 
-- **Reclamation**: At 24:00 on January 15, compute is released and all data on the instance is wiped, so back up your code and weights in advance.
+- **Release**: At 24:00 on January 15, compute is released and all data on the instance is cleared, so please back up your code and weights in advance.
 
-- **Purpose**: The compute is for this competition only.
+- **Scope**: Compute is provided for development and testing in this hackathon.
 
-For claim steps, usage rules, and how to report failures, see the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute). How to start the image is covered in the "Kickoff Tutorial", published before January 4.
+For claim steps, usage guidelines, and how to report hardware issues, see the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute). How to start the image is covered in the "Kickoff Tutorial", published before January 4.
 
 ## V. Competition Tracks
 
@@ -108,37 +108,37 @@ The competition has two tracks: Track 1 is the main track, and Track 2 is an opt
 |Track|What to do|Role in scoring|
 |---|---|---|
 |Track 1: Agent or application (main track)|Build an Agent or application on your own SGLang service, for example in vertical domains such as healthcare or education|User value, completeness, and creativity, 85% in total|
-|Track 2: Inference optimization (side track)|You may modify the SGLang framework and kernels for quantization, pruning, and inference performance optimization, or file issues or PRs to SGLang|Inference optimization, 15%; skipping it scores 0 for this item|
+|Track 2: Inference optimization (side track)|You may modify the SGLang framework and kernels for quantization, pruning, and inference performance optimization, or file issues or PRs to SGLang|Inference optimization, 15%; 0 for this item if not attempted|
 
 ## VI. Project Submission
 
-The submission deadline is 24:00 on Friday, January 15; late submissions are not accepted.
+Submissions close at 24:00 on Friday, January 15 — please plan ahead and submit before the cutoff.
 
 ### Submission Materials
 
-1. A code repository and the commit to be used for judging.
+1. A code repository and the commit to be used for review.
 
 2. A 90-second demo video.
 
 3. Documentation, including a one-click startup script.
 
-4. Teams doing Track 2 also submit: a Dockerfile (`FROM` the unified image with an explicit digest) and the model weights.
+4. Teams participating in Track 2 also submit: a Dockerfile (built `FROM` the unified image with its digest specified) and the model weights.
 
 Submission entry: TBD: submission form link
 
-### Project Requirements
+### Project Guidelines
 
-- The project must run via the startup script in an environment disconnected from the internet, and must not rely on external APIs.
+- Your project should start cleanly via the startup script in an offline environment without relying on external APIs.
 
-- You may build on existing code. When forming a team, register any existing repository and its baseline commit, or write "from scratch" if there is none; judging only considers what is added during the competition period.
+- Building on existing code is welcome. When forming a team, note any existing repository and its baseline commit (or "from scratch" for a new project); reviews focus on what is built during the competition period.
 
-- At 24:00 on January 15, compute is released and data is wiped at the same time, so back up your code and weights outside the instance before the deadline. The organizing committee will send reminders on January 14, January 15, and 2 hours before the deadline.
+- At 24:00 on January 15, compute is released and instance data is cleared at the same time, so please back up your code and weights outside the instance beforehand. The organizing committee will send friendly reminders on January 14, January 15, and 2 hours before the cutoff.
 
 ## VII. Judging Process
 
-Judging has four steps: offline check, Track 2 benchmark, preliminary screening, and final demos. The first three are completed on January 16, and the final demos take place on January 17.
+Judging has four steps: offline check, Track 2 benchmark, preliminary screening, and final demos. The first three take place on January 16, and the final demos take place on January 17.
 
-1. **Offline check (1/16)**: The organizing committee runs your submitted startup script on a machine disconnected from the internet. Projects that fail to run do not proceed to judging.
+1. **Offline check (1/16)**: The organizing committee runs your submitted startup script on an offline machine to verify that the service and application start properly; verified projects move on to review.
 
 2. **Track 2 benchmark (1/16)**: The organizing committee builds an image from your submitted Dockerfile, measures performance with bench_serving and an unpublished prompt set, and measures accuracy with sgl-eval (GSM8K + MMLU, 1,000 questions). A 2-point drop in accuracy from the baseline reduces the score by 50%; a 5-point drop reduces it to zero; results near the thresholds are retested. The benchmark scripts, parameters, and sgl-eval preset will be published with the "Kickoff Tutorial" before January 4, and the published version is authoritative.
 
@@ -184,21 +184,21 @@ The competition has 6 awards in total: 3 special awards plus the top three by to
 
 - **In-person awards ceremony**: Held in Hangzhou after the event, alongside AMD Developer Day; the date will be announced separately.
 
-## X. Fair Play
+## X. Fair Play Guidelines
 
-Projects must be completed by the team during the competition period using the compute provided for the event, and must run independently in an environment disconnected from the internet.
+To keep the competition fair and enjoyable for everyone, we ask all teams to follow these guidelines:
 
-- **No external APIs**: Judging and final demos run projects in an environment disconnected from the internet, and model inference must be served by the team's own SGLang service.
+- **Self-contained offline inference**: Reviews and final demos run in an offline environment, so model inference should be served by your team's own SGLang service without external API calls.
 
-- **Only competition-period additions count**: If you build on existing code, you must truthfully register the baseline commit; judging only considers what is added during the competition period.
+- **Focus on work built during the event**: If you build on existing code, please note the baseline commit when forming your team; judging focuses on additions made during the competition.
 
-- **Compute dedicated to the event**: The compute provided for the competition is for competition use only.
+- **Dedicated compute use**: Please use the sponsored GPU instances for development and experiments related to this hackathon.
 
-- **Stable teams**: After January 4, you may not change teams, change the team lead, or disband and re-form a team.
+- **Stable team rosters**: Team members and leads remain fixed after registration closes on January 4.
 
-- **Unified baseline**: Track 2 Dockerfiles must be built on the unified image.
+- **Unified baseline**: Track 2 Dockerfiles should be built on top of the unified image.
 
-Teams that violate the above rules may have their participation or awards revoked by the organizing committee.
+If a submission is found to be out of line with these guidelines, the organizing committee will check with the team and may remove it from award consideration.
 
 ## XI. Project Showcase and Personal Information
 

@@ -499,7 +499,7 @@
   color: var(--hk-text);
 }
 .hk-rulesbox {
-  border-top: 3px solid var(--hk-danger);
+  border-top: 3px solid var(--hk-accent);
 }
 .hk-rulesbox__list {
   margin: 0;
@@ -521,7 +521,7 @@
   font-family: var(--hk-mono);
   font-size: 13px;
   font-weight: 800;
-  color: var(--hk-danger);
+  color: var(--hk-accent);
 }
 .hk-rulesbox__list strong {
   display: block;

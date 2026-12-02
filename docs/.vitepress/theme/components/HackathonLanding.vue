@@ -29,13 +29,13 @@ const dict = {
 
     tracksTitle: '参赛方向',
     tracksLead:
-      '所有队伍都要基于自建的 SGLang 服务交出一个能跑的作品（方向一）。余力充足的队伍可以再冲方向二，拿额外的 15% 推理优化分；不做方向二不影响拿应用类奖项。',
+      '所有队伍都基于自建的 SGLang 服务完成一个可运行的作品（方向一）。学有余力的队伍可以同时参与方向二，争取额外的 15% 推理优化加分；不选方向二也不影响参评应用类奖项。',
     track1: {
       tag: '方向一 · 主线',
       weight: '85%',
       title: '做 Agent 或垂类应用',
       body:
-        '用你自己搭起来的 SGLang 服务做底层推理，往上做 Agent 或具体场景的应用（医疗、教育、代码、工具调用等都不限）。评审在断网机器上跑你的一键启动脚本，严禁调用外部 API。',
+        '用你自己部署的 SGLang 服务提供推理能力，在此基础上构建 Agent 或垂类场景应用（医疗、教育、代码、工具调用等方向不限）。评审时将在离线环境中运行你提供的一键启动脚本。',
       breakdown: '用户价值 35%  ·  完成度 30%  ·  创意 20%',
     },
     track2: {
@@ -43,35 +43,35 @@ const dict = {
       weight: '15%',
       title: '改框架做推理优化',
       body:
-        '修改 SGLang 框架或 kernel，做量化、剪枝和推理性能优化；向 SGLang 提的有效 issue 或 PR 也算加分。不做这一项则该项计 0 分。',
-      breakdown: 'bench_serving 测吞吐延迟 + sgl-eval 测 1000 题精度（掉 2 点扣一半，掉 5 点扣完）',
+        '可以修改 SGLang 框架与 kernel，做量化、剪枝和推理性能优化，也可以向 SGLang 社区提交有效的 issue 或 PR。按 benchmark 实测结果计分，未参与则该项计 0 分。',
+      breakdown: 'bench_serving 测吞吐延迟 + sgl-eval 测 1000 题精度（掉 2 点扣 50%，掉 5 点扣完）',
     },
 
-    envTitle: '算力环境与三条铁律',
-    envSpecTitle: '给每支队伍发什么',
+    envTitle: '算力环境与作品要求',
+    envSpecTitle: '每支队伍的算力配置',
     envSpecs: [
       { k: '显卡配额', v: 'AMD Radeon PRO W7900D × 1 张（48GB 显存，单队独占）' },
-      { k: '可用时段', v: '1 月 11 日开赛发放 — 1 月 15 日 24:00 释放（全天开机）' },
-      { k: '基础镜像', v: 'AMD 提供的统一 SGLang 镜像（方向二 Dockerfile 必须 FROM 此镜像并写明 digest）' },
-      { k: '推荐模型', v: 'Qwen3.8-27B、DaisyRose-27B，从魔搭下载，量化后单卡部署' },
-      { k: '发放对象', v: '开赛当天统一发到队长的 ADP 账号' },
+      { k: '可用时段', v: '1 月 11 日开赛发放 — 1 月 15 日 24:00 释放（全天可用，无需关机）' },
+      { k: '基础镜像', v: 'AMD 提供的统一 SGLang 镜像（方向二 Dockerfile 需基于该镜像构建并写明 digest）' },
+      { k: '推荐模型', v: 'Qwen3.8-27B、DaisyRose-27B，从魔搭下载，量化后单卡即可部署' },
+      { k: '发放方式', v: '1 月 11 日开赛当天统一发放至队长的 ADP 账号' },
     ],
-    rulesBoxTitle: '评审时的三条铁律',
+    rulesBoxTitle: '作品与环境的几项约定',
     hardRules: [
       {
         num: '01',
-        title: '必须断网能跑',
-        desc: '1 月 16 日离线检查和 1 月 17 日路演都在断外网的机器上跑你的一键启动脚本。调外部 API 直接取消资格；脚本跑不起来不进初筛。',
+        title: '支持离线环境一键启动',
+        desc: '1 月 16 日离线检查与 1 月 17 日路演均在断开外网的机器上通过启动脚本运行作品，模型推理需由队伍自建的 SGLang 服务完成，请勿依赖外部 API。',
       },
       {
         num: '02',
-        title: '只算赛期 5 天新增代码',
-        desc: '可以基于已有代码参赛，但组队时必须如实登记仓库和 baseline commit（从零写就填「从零开始」），评委只看赛期新增部分。',
+        title: '评审聚焦赛期新增内容',
+        desc: '支持基于已有代码继续开发，组队时登记已有仓库和 baseline commit 即可（新项目填「从零开始」），评委主要评估赛期 5 天内新增的部分。',
       },
       {
         num: '03',
-        title: '1 月 15 日 24:00 准时清盘',
-        desc: '到点停止收作业，同时释放算力、清空实例上的全部数据。代码随手 push 到仓库，权重务必提前备份到实例之外。',
+        title: '请提前备份代码与权重',
+        desc: '1 月 15 日 24:00 提交截止后，算力实例将同步释放并清空数据。建议开发过程中随时把代码推送到仓库，并在截止前将模型权重备份至实例外部。',
       },
     ],
 
@@ -81,43 +81,43 @@ const dict = {
       {
         date: '12.12 – 01.04',
         phase: '报名组队',
-        what: '在魔搭报名并组满 4–5 人；全员注册 ADP 并在报名表填写 ADP ID；队长完成 RC 激活。1 月 4 日停止报名并锁死队伍，当天发资格核验结果。',
+        what: '在魔搭报名并完成 4–5 人组队；全员注册 ADP 并填写 ADP ID，队长完成 RC 激活。1 月 4 日报名截止后队伍阵容锁定，当天发送资格核验结果。',
       },
       {
         date: '01.04 – 01.11',
         phase: '资格核验',
-        what: '核验未通过的队伍按通知修正信息；队长账号检索不到的按提醒补完 RC 激活。到 1 月 11 日仍未收到【报名成功】则失去参赛资格。',
+        what: '信息待修正的队伍可按邮件或短信提示补充完善；队长确认 RC 激活状态，确保开赛前收到【报名成功】通知。',
       },
       {
         date: '01.11（周一）D1',
         phase: '开幕 & 打卡',
-        what: '开幕式与 AMD 分享；队长登录 ADP 领取算力，全队配环境、跑通小模型并完成 D1 打卡。全天答疑，20:00–22:00 直播答疑。',
+        what: '开幕式与 AMD 技术分享；队长登录 ADP 领取算力，全队配置环境、跑通小模型并完成 D1 打卡。全天群内答疑，20:00–22:00 直播答疑。',
       },
       {
         date: '01.12 – 01.14（D2–D4）',
         phase: '开发',
-        what: '确定选题、持续开发；每晚 20:00–22:00 答疑，D3 晚有可选专题分享；D4 开始把代码和权重往实例外备份。',
+        what: '确定选题、持续开发；每晚 20:00–22:00 固定答疑，D3 晚安排可选专题分享；D4 起建议陆续备份代码和模型权重。',
       },
       {
         date: '01.15（周五）D5 24:00',
         phase: '截止提交',
-        what: '24:00 截止收作业；同一时刻算力释放、实例数据全部清空。组委会会在 1/14、1/15 及截止前 2 小时提醒备份。',
+        what: '24:00 截止作品提交，同时释放算力并清空实例数据。组委会会在 1/14、1/15 及截止前 2 小时发送提醒，方便大家提前备份。',
         critical: true,
       },
       {
         date: '01.16（周六）D6',
         phase: '初筛 & 评测',
-        what: '组委会断网跑启动脚本、跑方向二 benchmark，每份作品由 2 名初筛员打分，当晚公布约 30 支入围队伍。',
+        what: '组委会进行离线启动验证、方向二 benchmark 测试与初筛评审（每份作品由 2 位评委独立打分），当晚公布约 30 支入围队伍。',
       },
       {
         date: '01.17（周日）D7',
         phase: '路演 & 颁奖',
-        what: '入围队伍线上路演（每队 5 分钟演示 + 3 分钟问答，作品跑在组委会断网机器上），观众直播投票选出人气奖，当晚颁奖。',
+        what: '入围队伍线上路演（每队 5 分钟展示 + 3 分钟问答，作品运行在组委会离线环境中），观众直播投票产生人气奖，当晚举行颁奖。',
       },
       {
         date: '01.31 前',
         phase: '赛后收录',
-        what: '作品合集上线本页，优秀案例收录进 zero-to-sglang；杭州线下颁奖配合 AMD 开发者日举办，具体日期另行通知。',
+        what: '作品合集上线本页，优秀案例可收录进 zero-to-sglang；杭州线下颁奖配合 AMD 开发者日举办，具体日期另行通知。',
       },
     ],
 
@@ -129,12 +129,12 @@ const dict = {
       { label: '创意', pct: 20, track: '主线' },
       { label: '推理优化', pct: 15, track: '方向二', alt: true },
     ],
-    deliverTitle: '1 月 15 日 24:00 前要交什么',
+    deliverTitle: '提交材料清单（1 月 15 日 24:00 截止）',
     deliverables: [
-      { idx: '1', name: '代码仓库与评审 commit', note: '评审只看赛期新增部分' },
-      { idx: '2', name: '90 秒演示视频', note: '讲清楚做了什么、跑起来什么样' },
-      { idx: '3', name: '说明文档（含一键启动脚本）', note: '断网机器上靠这条脚本直接拉起服务和应用' },
-      { idx: '4', name: 'Dockerfile + 模型权重（仅方向二）', note: 'Dockerfile 必须 FROM 统一镜像并写明 digest' },
+      { idx: '1', name: '代码仓库与评审 commit', note: '评审关注赛期内新增的代码实现' },
+      { idx: '2', name: '90 秒演示视频', note: '展示作品核心功能与实际运行效果' },
+      { idx: '3', name: '说明文档（含一键启动脚本）', note: '用于在离线评测环境中一键拉起服务与应用' },
+      { idx: '4', name: 'Dockerfile + 模型权重（仅方向二）', note: 'Dockerfile 请基于统一镜像构建并写明 digest' },
     ],
     awardsTitle: '6 个奖项与参赛权益',
     awardsMain: [
@@ -148,30 +148,30 @@ const dict = {
       { name: '人气奖', rule: '路演直播观众投票' },
     ],
     perks:
-      '奖品内容与数量待公布。所有完赛队伍都有 Datawhale × SGLang 参赛证书；进入初筛的队伍发周边；获奖作品可免费部署在魔搭，并受邀参加杭州线下颁奖。',
+      '奖品详情将于近期公布。所有完赛队伍均可获得 Datawhale × SGLang 联合参赛证书；进入初筛的队伍获赠社区周边；获奖作品可免费部署在魔搭，并受邀参加杭州线下颁奖。',
 
-    prepTitle: '开赛前必须完成的 4 步',
-    prepLead: '1 月 4 日报名截止前全队必须走完下面 4 步——少一步，开赛当天就领不到算力。',
+    prepTitle: '开赛前需要准备的 4 件事',
+    prepLead: '请在 1 月 4 日报名截止前和队友一起完成下面 4 步，确保开赛当天算力能顺利发放到位：',
     steps: [
       {
         n: 'Step 1',
         title: '全员注册 ADP 账号',
-        desc: '从魔搭报名页上的跳转链接进入 AMD 开发者计划（ADP）国内站注册。海外开发者同样走 ADP 国内站，流程相同。',
+        desc: '从魔搭报名页上的跳转链接进入 AMD 开发者计划（ADP）国内站注册。海外开发者同样通过 ADP 国内站注册，流程一致。',
       },
       {
         n: 'Step 2',
-        title: '在魔搭报名表填写每个人的 ADP ID',
-        desc: '必填项。队长账号是发卡依据，队员账号是证书和 AMD 积分依据，填错会导致资格核验不通过。',
+        title: '在魔搭报名表填写 ADP ID',
+        desc: '每位成员均需填写。队长账号用于接收算力，队员账号用于发放证书与 AMD 积分，提交前请核对无误。',
       },
       {
         n: 'Step 3',
-        title: '在魔搭组满 4–5 人并定好队长',
-        desc: '组队成功才算报名完成，会生成 team_id。1 月 4 日后不能换人、换队长或解散重组，请选方便操作账号的人当队长。',
+        title: '完成 4–5 人组队并确认队长',
+        desc: '组队成功后即完成报名并生成 team_id。1 月 4 日截止后队伍阵容将锁定，建议由方便操作账号的同学担任队长。',
       },
       {
         n: 'Step 4',
-        title: '队长完成 RC 激活（最关键）',
-        desc: '不做 RC 激活，AMD 后台检索不到队长账号，无法发卡；开赛后才补做的，耽误的参赛时长由队伍自行负责。',
+        title: '队长完成 RC 激活',
+        desc: '完成 RC 激活后，AMD 才能检索到队长账号并在开赛当天按时发放算力；建议队长在报名阶段一并完成。',
       },
     ],
     supportTitle: '答疑与故障处理',
@@ -222,46 +222,46 @@ const dict = {
       breakdown: 'Throughput/latency via bench_serving + 1,000-question accuracy via sgl-eval (-50% at -2 pts, 0 at -5 pts)',
     },
 
-    envTitle: 'Hardware Spec & Three Ground Rules',
-    envSpecTitle: 'What each team gets',
+    envTitle: 'Compute Environment & Project Guidelines',
+    envSpecTitle: 'What each team receives',
     envSpecs: [
       { k: 'GPU quota', v: '1 × AMD Radeon PRO W7900D (48GB VRAM, exclusive to your team)' },
-      { k: 'Window', v: 'Allocated Jan 11 kickoff — wiped Jan 15 at 24:00 (24/7 uptime)' },
-      { k: 'Base image', v: 'Unified SGLang image from AMD (Track 2 Dockerfiles must FROM this image@digest)' },
+      { k: 'Window', v: 'Allocated Jan 11 kickoff — released Jan 15 at 24:00 (24/7 uptime)' },
+      { k: 'Base image', v: 'Unified SGLang image from AMD (Track 2 Dockerfiles should build FROM this image@digest)' },
       { k: 'Suggested models', v: 'Qwen3.8-27B or DaisyRose-27B from ModelScope, quantized on a single GPU' },
       { k: 'Delivery', v: 'Issued to the team lead’s ADP account on opening day' },
     ],
-    rulesBoxTitle: 'Three non-negotiables in judging',
+    rulesBoxTitle: 'Key expectations for submissions',
     hardRules: [
       {
         num: '01',
-        title: 'Must run air-gapped',
-        desc: 'Both the Jan 16 check and the Jan 17 live demo run on an offline machine via your startup script. Calling external APIs disqualifies the entry; scripts that fail to boot do not pass screening.',
+        title: 'Runs offline with one startup script',
+        desc: 'Both the Jan 16 check and the Jan 17 live demo run on an offline machine using your startup script. All model inference should be served by your own SGLang instance without external API calls.',
       },
       {
         num: '02',
-        title: 'Only the 5-day diff counts',
-        desc: 'Starting from existing code is allowed — declare the repo and baseline commit when forming your team (or mark "from scratch"). Judges only grade work written during the competition.',
+        title: 'Evaluated on work built during the event',
+        desc: 'Building on existing code is welcome — just note your repository and baseline commit when forming your team (or "from scratch" for a new project). Judges focus on what you build during the competition.',
       },
       {
         num: '03',
-        title: 'Hard wipe at 24:00 on Jan 15',
-        desc: 'Submissions close and GPU instances are released and wiped at the exact same moment. Push code continuously and copy weights off the instance ahead of time.',
+        title: 'Back up code and weights before Jan 15, 24:00',
+        desc: 'When submissions close at 24:00 on Jan 15, GPU instances are released and wiped at the same time. Please push your code regularly and back up weights outside the instance ahead of time.',
       },
     ],
 
     scheduleTitle: 'Timeline',
-    scheduleLead: 'Sign-ups run Dec 12 – Jan 4. Build week starts Jan 11, code freezes Jan 15 at 24:00, and finalists demo live on Jan 17 (all times UTC+8).',
+    scheduleLead: 'Sign-ups run Dec 12 – Jan 4. Build week starts Jan 11, submissions close Jan 15 at 24:00, and finalists demo live on Jan 17 (all times UTC+8).',
     schedule: [
       {
         date: 'Dec 12 – Jan 4',
         phase: 'Sign-up & teaming',
-        what: 'Register and form a 4–5 person team on ModelScope. Every member registers an ADP account and fills in the ADP ID; the lead completes RC activation. Teams lock on Jan 4.',
+        what: 'Register and form a 4–5 person team on ModelScope. Every member registers an ADP account and fills in the ADP ID; the lead completes RC activation. Team rosters lock on Jan 4.',
       },
       {
         date: 'Jan 4 – Jan 11',
         phase: 'Verification',
-        what: 'Teams that fail verification fix their info as notified; leads whose accounts cannot be found finish RC activation. Teams without confirmation by Jan 11 cannot compete.',
+        what: 'Teams that need to update their information can follow the email/SMS instructions; leads confirm RC activation so everyone receives confirmation before kickoff.',
       },
       {
         date: 'Jan 11 (Mon) D1',
@@ -271,18 +271,18 @@ const dict = {
       {
         date: 'Jan 12 – Jan 14 (D2–D4)',
         phase: 'Build days',
-        what: 'Lock in your topic and build; nightly Q&A from 20:00–22:00, optional tech talk on D3 evening; start backing up code and weights off the instance on D4.',
+        what: 'Choose your topic and build; nightly Q&A from 20:00–22:00, optional tech talk on D3 evening; start backing up code and weights off the instance on D4.',
       },
       {
         date: 'Jan 15 (Fri) D5 24:00',
-        phase: 'Code freeze & wipe',
-        what: 'Submission deadline at 24:00; instances are released and wiped at the same time. Reminders go out on Jan 14, Jan 15, and 2 hours before the cutoff.',
+        phase: 'Submission & release',
+        what: 'Submissions close at 24:00 and instances are released at the same time. Reminders go out on Jan 14, Jan 15, and 2 hours before the deadline to help everyone back up on time.',
         critical: true,
       },
       {
         date: 'Jan 16 (Sat) D6',
         phase: 'Offline check & screening',
-        what: 'Organizers run every startup script offline, execute the Track 2 benchmark, and have two reviewers score each project. ~30 finalists are announced that night.',
+        what: 'Organizers verify startup scripts offline, run the Track 2 benchmark, and have two reviewers score each project. ~30 finalists are announced that evening.',
       },
       {
         date: 'Jan 17 (Sun) D7',
@@ -292,7 +292,7 @@ const dict = {
       {
         date: 'Before Jan 31',
         phase: 'Showcase',
-        what: 'All valid projects go live on this page and standout write-ups join zero-to-sglang. Offline awards take place in Hangzhou alongside an AMD Developer Day.',
+        what: 'Projects go live on this page and standout write-ups can be featured in zero-to-sglang. Offline awards take place in Hangzhou alongside an AMD Developer Day.',
       },
     ],
 
@@ -304,12 +304,12 @@ const dict = {
       { label: 'Originality', pct: 20, track: 'Track 1' },
       { label: 'Inference opt.', pct: 15, track: 'Track 2', alt: true },
     ],
-    deliverTitle: 'What to submit before Jan 15, 24:00',
+    deliverTitle: 'Submission checklist (due Jan 15, 24:00)',
     deliverables: [
-      { idx: '1', name: 'Git repository & review commit', note: 'Only changes after your baseline commit are graded' },
-      { idx: '2', name: '90-second demo video', note: 'Show what it does and how it runs' },
-      { idx: '3', name: 'README with a one-click startup script', note: 'Used to boot your service and app on the offline test rig' },
-      { idx: '4', name: 'Dockerfile + weights (Track 2 only)', note: 'Must build FROM the unified image with its digest pinned' },
+      { idx: '1', name: 'Git repository & review commit', note: 'Reviews focus on changes made after your baseline commit' },
+      { idx: '2', name: '90-second demo video', note: 'Walk through what you built and how it runs' },
+      { idx: '3', name: 'README with a one-click startup script', note: 'Used to start your service and app in the offline test environment' },
+      { idx: '4', name: 'Dockerfile + weights (Track 2 only)', note: 'Built FROM the unified image with its digest specified' },
     ],
     awardsTitle: 'Six Awards & Perks',
     awardsMain: [
@@ -323,10 +323,10 @@ const dict = {
       { name: 'Popular Award', rule: 'Live audience vote on demo day' },
     ],
     perks:
-      'Prize details will be announced soon. Every finishing team gets a Datawhale × SGLang certificate; screened teams receive swag; winning projects get free deployment on ModelScope and an invite to the Hangzhou awards ceremony.',
+      'Prize details will be announced soon. Every finishing team receives a Datawhale × SGLang certificate; screened teams receive community swag; winning projects get free deployment on ModelScope and an invite to the Hangzhou awards ceremony.',
 
-    prepTitle: 'Four Things to Finish Before Jan 4',
-    prepLead: 'Your whole team must complete all four steps before sign-ups close on Jan 4 — miss one and we cannot issue your GPU on kickoff day.',
+    prepTitle: 'Getting Ready Before Jan 4',
+    prepLead: 'Please complete these four steps with your teammates before registration closes on Jan 4 so your GPU can be provisioned smoothly for kickoff:',
     steps: [
       {
         n: 'Step 1',
@@ -336,17 +336,17 @@ const dict = {
       {
         n: 'Step 2',
         title: 'Fill in every member’s ADP ID on the sign-up form',
-        desc: 'Mandatory for all members. The lead’s ID is used to issue the GPU; members’ IDs are used for certificates and AMD points.',
+        desc: 'Required for all members. The lead’s ID is used to issue the GPU; members’ IDs are used for certificates and AMD points. Please double-check before submitting.',
       },
       {
         n: 'Step 3',
-        title: 'Form a 4–5 person team and pick a lead',
-        desc: 'Registration is only complete once the team is formed and a team_id is generated. No roster or lead changes are allowed after Jan 4.',
+        title: 'Form a 4–5 person team and confirm the lead',
+        desc: 'Registration is complete once the team is formed and a team_id is generated. Team rosters lock after Jan 4, so pick someone who can conveniently manage the account as lead.',
       },
       {
         n: 'Step 4',
-        title: 'Team lead completes RC activation (critical)',
-        desc: 'Without RC activation, AMD cannot locate the lead’s account to provision the GPU. Late activation after kickoff eats into your own build time.',
+        title: 'Team lead completes RC activation',
+        desc: 'RC activation lets AMD locate the team lead’s account and provision the GPU on opening day. We recommend completing it right after registering.',
       },
     ],
     supportTitle: 'Q&A and GPU Support',

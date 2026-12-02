@@ -27,43 +27,42 @@ From January 11 to January 15, each team has exclusive use of one AMD Radeon PRO
 
 All times in this document are in Beijing Time (UTC+8).
 
-## II. What Must Be Done Before the Competition
+## II. Getting Ready Before Kickoff
 
-Before registration closes on January 4, the whole team must complete the following 4 steps; missing any one of them means no compute on the opening day.
+Please complete the following 4 steps with your teammates before registration closes on January 4 so your GPU can be provisioned smoothly on opening day:
 
 1. **Every member registers an ADP account.** ADP is the AMD Developer Program (ADP). Please enter the ADP China site through the ADP jump link on the ModelScope registration page to register. TBD: ADP registration link
 
-2. **Every member fills in the ADP ID on the ModelScope registration form.** This is a required field; please double-check it, as an incorrect ID will cause eligibility verification to fail.
+2. **Every member fills in the ADP ID on the ModelScope registration form.** This is a required field; please double-check it before submitting so verification goes smoothly.
 
-3. **Form a team on ModelScope and confirm the team lead.** A team_id is generated once the team is formed. After January 4, you cannot change teams, change the team lead, or disband and re-form a team, so choose a member who can conveniently manage the account as team lead.
+3. **Form a team on ModelScope and confirm the team lead.** A team_id is generated once the team is formed. Team rosters and leads are finalized after January 4, so we recommend picking a member who can conveniently manage the account as team lead.
 
-4. **The team lead completes RC activation.** Without activation, AMD cannot locate the team lead's account and cannot allocate compute. TBD: RC activation entry and steps, provided by AMD
+4. **The team lead completes RC activation.** Completing RC activation allows AMD to locate the team lead's account and allocate compute on time. TBD: RC activation entry and steps, provided by AMD
 
-### Differences Between the Team Lead and Team Members
+### Roles of the Team Lead and Team Members
 
-|Role|What to do|Purpose of the ADP account|
+|Role|Steps to complete|Purpose of the ADP account|
 |---|---|---|
-|Team lead|Register an ADP account, fill in the ADP ID, complete RC activation|Basis for compute allocation|
-|Team member|Register an ADP account, fill in the ADP ID|Basis for certificates and AMD points|
+|Team lead|Register an ADP account, fill in the ADP ID, complete RC activation|Receive the team's GPU allocation|
+|Team member|Register an ADP account, fill in the ADP ID|Receive certificates and AMD points|
 
-> **Important:** Teams whose team lead's account still cannot be located when the competition starts must wait until the team lead completes the required steps before receiving compute. The team is responsible for any competition time lost as a result.
-> 
-> 
+> **Tip:** If a team lead has not yet completed RC activation when the competition starts, compute will be provisioned once activation is finished. To avoid delaying your team's build schedule, we recommend completing it during registration.
+
 
 ## III. Review and Notifications
 
-After registration closes, AMD verifies eligibility and tests whether compute can be allocated to the team lead's account, notifying you of each step by email or SMS. Please make sure the email address and phone number you provide at registration can receive messages.
+After registration closes, AMD verifies eligibility and confirms that compute can be provisioned to the team lead's account, sending updates by email or SMS. Please make sure the email address and phone number provided at registration can receive messages.
 
-|Time|Notification you receive|Meaning|What you do|
+|Time|Notification you receive|Meaning|Suggested action|
 |---|---|---|---|
-|On 1/4|"Registration Successful", sent to all members|Eligibility verification passed|Wait for the competition; the team lead confirms RC activation is complete|
-|On 1/4|"Registration Failed: Please Correct Your Information"|Registration information did not pass verification|Correct the information as soon as possible following the instructions|
-|1/4–1/11|"Registration Successful"|Passed verification after correction|Wait for the competition|
-|1/4–1/11|"Reminder to Complete Setup", sent to the team lead|The team lead's account cannot be located and compute cannot be allocated yet|The team lead completes RC activation as soon as possible|
-|1/4–1/11|No additional reminder|The team lead's account can be located and everything is normal|No action needed|
-|1/11|"Registration Failed: Eligibility Lost"|No "Registration Successful" has been received by the start of the competition|Cannot participate|
-|1/11|"Compute Allocated" and usage instructions, sent to the team lead|Compute has been allocated to the team lead's account|Follow Section IV to claim it|
-|Before the 1/15 deadline|"Compute Window Closing Reminder"|Compute is about to be released and submissions are about to close|Back up data and finish your submission|
+|On 1/4|"Registration Successful", sent to all members|Eligibility verification passed|Wait for kickoff; the team lead confirms RC activation is complete|
+|On 1/4|"Registration Failed: Please Correct Your Information"|Registration details need an update|Update the information as soon as possible following the instructions|
+|1/4–1/11|"Registration Successful"|Passed verification after update|Wait for kickoff|
+|1/4–1/11|"Reminder to Complete Setup", sent to the team lead|The team lead's account is not yet located for GPU provisioning|The team lead completes RC activation as soon as possible|
+|1/4–1/11|No additional reminder|The team lead's account is confirmed and ready|No extra action needed|
+|1/11|Verification still incomplete at kickoff|Unable to join this batch of GPU provisioning|Reach out to the organizers in the group if you have questions|
+|1/11|"Compute Allocated" and usage instructions, sent to the team lead|Compute has been allocated to the team lead's account|Follow Section IV to access the instance|
+|Before the 1/15 deadline|"Compute Window Closing Reminder"|Compute is about to be released and submissions are closing soon|Back up code and weights, and finish your submission|
 
 ## IV. Claiming Compute on the Opening Day
 
@@ -89,21 +88,21 @@ After the competition starts on January 11, AMD allocates compute in one batch t
 
 - If both are fine, contact the AMD engineers in the WeCom group and provide your team_id.
 
-## V. Usage Rules
+## V. Usage Guidelines and Notes
 
-The compute is for this competition only; it is released at 24:00 on January 15 and all data is wiped, and backing up data before that is the team's own responsibility.
+Compute is provided for development and testing during the hackathon. At 24:00 on January 15, instances are released and cleared, so please back up your work ahead of time.
 
-- **Competition use only.** Do not use the compute for tasks outside the competition.
+- **For hackathon development.** Please use the compute for model deployment, application building, and optimization experiments in this event.
 
-- **1 card per team, exclusive.** Available all day from January 11 to January 15, with no need to shut down.
+- **1 card per team, 24/7 availability.** Exclusive to your team from January 11 to January 15, with no need to shut down.
 
-- **The unified image is the baseline.** All teams and the Track 2 benchmark use the SGLang image provided by AMD as the baseline; the Dockerfile submitted for Track 2 must `FROM` this image and specify the digest.
+- **Unified image as baseline.** All teams and the Track 2 benchmark use the SGLang image provided by AMD as the baseline; Track 2 Dockerfiles should build `FROM` this image with its digest specified.
 
-- **Do not rely on external APIs during development.** Judging and final demos run projects on machines disconnected from the internet, and model inference must run on your own SGLang service.
+- **Self-contained offline inference.** Reviews and final demos run on offline machines, so please serve model inference from your own SGLang instance without relying on external APIs.
 
-- **Back up your own work.** After the release at 24:00 on January 15, all code, weights, and data on the instance are wiped. Push code to the repository regularly and back up weights outside the instance.
+- **Back up regularly.** After instances are released at 24:00 on January 15, all code, weights, and data on them are cleared. We recommend pushing code to your repository regularly and copying weights outside the instance in advance.
 
-- **Usage statistics.** AMD exports usage per account daily for event statistics.
+- **Usage statistics.** AMD exports daily usage per account for overall event statistics.
 
 ### Reminders Before Shutdown
 
@@ -140,9 +139,9 @@ Yes. Compute is allocated only to the team lead's account, so only the team lead
 
 AMD cannot locate the team lead's account and currently cannot allocate compute to your team. The team lead simply needs to complete RC activation as described in Section II; teams with a normal account will not receive this reminder.
 
-**If activation is completed only after the competition starts, can the lost time be made up?**
+**If we finish RC activation after kickoff, can we still get the GPU?**
 
-No. Compute is allocated only after the required steps are completed, and the team is responsible for any competition time lost as a result.
+Yes — compute will be provisioned once the team lead completes RC activation. Because the submission deadline is fixed at 24:00 on January 15 for all teams, we recommend completing activation ahead of time.
 
 **Can the team lead be changed?**
 
