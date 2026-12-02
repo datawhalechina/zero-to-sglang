@@ -6,39 +6,38 @@ const props = defineProps({
 })
 const isEng = props.lang === 'eng'
 
-// All timestamps are explicit Beijing Time (UTC+8) moments, never browser-local time.
+// Explicit Beijing Time (UTC+8) moments.
 const milestones = [
-  { at: Date.parse('2026-12-12T00:00:00+08:00'), ch: '报名开放', eng: 'Registration opens' },
-  { at: Date.parse('2027-01-05T00:00:00+08:00'), ch: '报名截止', eng: 'Registration closes' },
-  { at: Date.parse('2027-01-11T00:00:00+08:00'), ch: '开赛 / 领取算力', eng: 'Kickoff / compute allocation' },
-  { at: Date.parse('2027-01-16T00:00:00+08:00'), ch: '提交截止 / 算力释放', eng: 'Submission deadline / compute release' },
-  { at: Date.parse('2027-01-17T00:00:00+08:00'), ch: '路演与颁奖', eng: 'Demo day and awards' },
-  { at: Date.parse('2027-02-01T00:00:00+08:00'), ch: '作品合集上线', eng: 'Project showcase' },
+  { at: Date.parse('2026-12-12T00:00:00+08:00'), stamp: '12.12', ch: '报名开放', eng: 'Registration opens' },
+  { at: Date.parse('2027-01-05T00:00:00+08:00'), stamp: '01.04 24:00', ch: '报名截止 · 锁队', eng: 'Sign-up closes · teams locked' },
+  { at: Date.parse('2027-01-11T00:00:00+08:00'), stamp: '01.11', ch: '开赛 · 发放算力', eng: 'Kickoff · GPU allocation' },
+  { at: Date.parse('2027-01-16T00:00:00+08:00'), stamp: '01.15 24:00', ch: '截止提交 · 算力释放', eng: 'Submission due · GPUs wiped' },
+  { at: Date.parse('2027-01-17T00:00:00+08:00'), stamp: '01.17', ch: '线上路演与颁奖', eng: 'Online demo day & awards' },
 ]
 
 const t = isEng
   ? {
-      title: 'Next milestone',
-      days: 'DAYS',
-      hours: 'HRS',
-      minutes: 'MIN',
-      seconds: 'SEC',
-      ended: 'The hackathon has concluded. Thank you for joining!',
-      loading: 'Loading countdown…',
-      tz: 'Beijing Time · UTC+8',
+      prefix: 'Until',
+      days: 'd',
+      hours: 'h',
+      minutes: 'm',
+      seconds: 's',
+      ended: 'The hackathon has concluded.',
+      loading: 'Calculating time…',
+      tz: 'UTC+8',
     }
   : {
-      title: '下一个关键节点',
+      prefix: '距离',
+      suffix: '还有',
       days: '天',
       hours: '时',
       minutes: '分',
       seconds: '秒',
-      ended: '本届赛事已结束，感谢参与！',
-      loading: '倒计时加载中…',
-      tz: '北京时间 · UTC+8',
+      ended: '本届比赛已结束。',
+      loading: '正在计算时间…',
+      tz: '北京时间',
     }
 
-// Keep SSR output stable: render a placeholder until the client mounts.
 const now = ref(null)
 let timer = null
 
@@ -52,10 +51,16 @@ onUnmounted(() => {
   if (timer) clearInterval(timer)
 })
 
+const activeIdx = computed(() => {
+  if (now.value === null) return 0
+  return milestones.findIndex((m) => m.at > now.value)
+})
+
 const current = computed(() => {
   if (now.value === null) return { loading: true }
-  const next = milestones.find((m) => m.at > now.value)
-  if (!next) return { ended: true }
+  const idx = activeIdx.value
+  if (idx === -1) return { ended: true }
+  const next = milestones[idx]
   const total = Math.max(0, Math.floor((next.at - now.value) / 1000))
   return {
     loading: false,
@@ -65,15 +70,6 @@ const current = computed(() => {
     hours: Math.floor((total % 86400) / 3600),
     minutes: Math.floor((total % 3600) / 60),
     seconds: total % 60,
-    date: new Date(next.at).toLocaleString(isEng ? 'en-US' : 'zh-CN', {
-      timeZone: 'Asia/Shanghai',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }),
   }
 })
 
@@ -81,37 +77,49 @@ const pad = (n) => String(n).padStart(2, '0')
 </script>
 
 <template>
-  <div class="hk-countdown" aria-live="polite">
-    <div class="hk-countdown__head">
-      <span class="hk-countdown__pulse" aria-hidden="true"></span>
-      <span class="hk-countdown__title">{{ t.title }}</span>
-      <span v-if="!current.loading && !current.ended" class="hk-countdown__name">
-        {{ current.name }}
+  <div class="hk-cd" aria-live="polite">
+    <div class="hk-cd__top">
+      <span v-if="!current.loading && !current.ended" class="hk-cd__caption">
+        {{ t.prefix }} <strong>{{ current.name }}</strong><template v-if="t.suffix"> {{ t.suffix }}</template>
       </span>
+      <span v-else class="hk-cd__caption">{{ current.loading ? t.loading : t.ended }}</span>
+      <span class="hk-cd__tz">{{ t.tz }}</span>
     </div>
 
-    <p v-if="current.loading" class="hk-countdown__message">{{ t.loading }}</p>
-    <p v-else-if="current.ended" class="hk-countdown__message">{{ t.ended }}</p>
-    <template v-else>
-      <div class="hk-countdown__grid">
-        <div class="hk-countdown__unit">
-          <span class="hk-countdown__value">{{ pad(current.days) }}</span>
-          <span class="hk-countdown__label">{{ t.days }}</span>
-        </div>
-        <div class="hk-countdown__unit">
-          <span class="hk-countdown__value">{{ pad(current.hours) }}</span>
-          <span class="hk-countdown__label">{{ t.hours }}</span>
-        </div>
-        <div class="hk-countdown__unit">
-          <span class="hk-countdown__value">{{ pad(current.minutes) }}</span>
-          <span class="hk-countdown__label">{{ t.minutes }}</span>
-        </div>
-        <div class="hk-countdown__unit">
-          <span class="hk-countdown__value">{{ pad(current.seconds) }}</span>
-          <span class="hk-countdown__label">{{ t.seconds }}</span>
-        </div>
+    <div v-if="!current.loading && !current.ended" class="hk-cd__clock">
+      <div class="hk-cd__cell">
+        <span class="hk-cd__val">{{ pad(current.days) }}</span>
+        <span class="hk-cd__unit">{{ t.days }}</span>
       </div>
-      <p class="hk-countdown__date">{{ current.date }} · {{ t.tz }}</p>
-    </template>
+      <span class="hk-cd__sep">:</span>
+      <div class="hk-cd__cell">
+        <span class="hk-cd__val">{{ pad(current.hours) }}</span>
+        <span class="hk-cd__unit">{{ t.hours }}</span>
+      </div>
+      <span class="hk-cd__sep">:</span>
+      <div class="hk-cd__cell">
+        <span class="hk-cd__val">{{ pad(current.minutes) }}</span>
+        <span class="hk-cd__unit">{{ t.minutes }}</span>
+      </div>
+      <span class="hk-cd__sep">:</span>
+      <div class="hk-cd__cell">
+        <span class="hk-cd__val">{{ pad(current.seconds) }}</span>
+        <span class="hk-cd__unit">{{ t.seconds }}</span>
+      </div>
+    </div>
+
+    <ul class="hk-cd__steps">
+      <li
+        v-for="(m, i) in milestones"
+        :key="m.stamp"
+        :class="{
+          'is-done': activeIdx !== -1 && i < activeIdx,
+          'is-active': i === activeIdx,
+        }"
+      >
+        <span class="hk-cd__stamp">{{ m.stamp }}</span>
+        <span class="hk-cd__text">{{ isEng ? m.eng : m.ch }}</span>
+      </li>
+    </ul>
   </div>
 </template>

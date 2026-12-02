@@ -7,8 +7,7 @@ description: Complete event rules for the AMD × SGLang × Datawhale × ModelSco
 
 # The "Build on SGLang" Hackathon · Complete Event Rules
 
-> This page is the authoritative English version of the "Build on SGLang" hackathon rules, last updated 2026-12-01. All times are in Beijing Time (UTC+8).
-> If the rules change, the latest version published on this page and in the event group announcements takes precedence. Entries marked TBD are external links that will be added once the information is confirmed; no links are provided for now.
+> Last updated: 2026-12-01 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Links marked `TBD` will be filled in once confirmed.
 
 
 ## I. Event Overview
