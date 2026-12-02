@@ -13,7 +13,7 @@ const qrSrc = withBase('/hackathon/wecom-qr.png')
 
 const dict = {
   ch: {
-    kicker: 'AMD · SGLang · Datawhale · 魔搭社区 联合举办',
+    kicker: 'SGLang · Datawhale · AMD · 魔搭社区 联合举办',
     titleMain: 'Build on SGLang',
     titleSub: '线上黑客松',
     lead:
@@ -190,7 +190,7 @@ const dict = {
   },
 
   eng: {
-    kicker: 'Co-hosted by AMD · SGLang · Datawhale · ModelScope',
+    kicker: 'Co-hosted by SGLang · Datawhale · AMD · ModelScope',
     titleMain: 'Build on SGLang',
     titleSub: 'Online Hackathon',
     lead:
