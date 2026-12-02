@@ -13,9 +13,6 @@ hero:
       text: Download PDF
       link: https://github.com/datawhalechina/zero-to-sglang/releases/latest/download/zero-to-SGLang_English.pdf
     - theme: alt
-      text: 简体中文
-      link: /ch/
-    - theme: alt
       text: View on GitHub
       link: https://github.com/datawhalechina/zero-to-sglang
     - theme: alt
@@ -39,6 +36,6 @@ A 7-day online hackathon with one exclusive AMD W7900D per team, Jan 11–17, 20
 
 ## English edition
 
-Part 0 and Part I are available in English, with further writing and review in progress. Parts II–IV are under development. You can switch to the [Chinese edition](/ch/) at any time.
+Part 0 and Part I are available in English, with further writing and review in progress. Parts II–IV are under development. You can switch to the Chinese edition at any time with the language button in the top-right corner.
 
 Want to help translate? See the [writing template](https://github.com/datawhalechina/zero-to-sglang/blob/main/course-material/eng/WRITING_TEMPLATE.md) and open a PR.

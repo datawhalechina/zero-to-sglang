@@ -3,12 +3,12 @@ title: 「Build on SGLang」黑客松 · 算力使用须知与领取教学
 description: AMD W7900D 算力发放、ADP 注册、RC 激活、领取步骤、使用规则与故障报修
 ---
 
+<HackathonDocHeader lang="ch" kind="compute" />
+
 # 「Build on SGLang」黑客松 · 算力使用须知与领取教学
 
 > 本页为「Build on SGLang」黑客松算力使用须知的权威版本，最后更新：2026-12-01。所有时间均为北京时间。
 > 须知如有调整，以本页与赛事群公告发布的最新版本为准。页面中标注「【待补充：…】」的外部入口将在信息确认后补齐，暂不提供链接。
-
-<HackathonLangSwitch to="/eng/hackathon/compute" label="English" />
 
 
 ## 一、速览
@@ -164,4 +164,4 @@ AMD 检索不到队长账号，目前没法给你的队伍发算力。队长按�
 
 ---
 
-[返回活动首页](/ch/hackathon/) · [English version](/eng/hackathon/compute)
+[返回活动首页](/ch/hackathon/)

@@ -3,12 +3,12 @@ title: The "Build on SGLang" Hackathon · Compute Usage Guide and Claim Tutorial
 description: AMD Radeon PRO W7900D compute allocation, ADP registration, RC activation, claim steps, usage rules, and failure reporting
 ---
 
+<HackathonDocHeader lang="eng" kind="compute" />
+
 # The "Build on SGLang" Hackathon · Compute Usage Guide and Claim Tutorial
 
 > This page is the authoritative English version of the "Build on SGLang" compute usage guide, last updated 2026-12-01. All times are in Beijing Time (UTC+8).
 > If this guide changes, the latest version published on this page and in the event group announcements takes precedence. Entries marked TBD are external links that will be added once the information is confirmed; no links are provided for now.
-
-<HackathonLangSwitch to="/ch/hackathon/compute" label="简体中文" />
 
 
 ## I. At a Glance
@@ -164,4 +164,4 @@ Yes. Register through the ADP China site; the process is the same as for partici
 
 ---
 
-[Back to event home](/eng/hackathon/) · [简体中文版](/ch/hackathon/compute)
+[Back to event home](/eng/hackathon/)

@@ -19,10 +19,10 @@ const milestones = [
 const t = isEng
   ? {
       title: 'Next milestone',
-      days: 'Days',
-      hours: 'Hours',
-      minutes: 'Minutes',
-      seconds: 'Seconds',
+      days: 'DAYS',
+      hours: 'HRS',
+      minutes: 'MIN',
+      seconds: 'SEC',
       ended: 'The hackathon has concluded. Thank you for joining!',
       loading: 'Loading countdown…',
       tz: 'Beijing Time · UTC+8',
@@ -81,37 +81,37 @@ const pad = (n) => String(n).padStart(2, '0')
 </script>
 
 <template>
-  <section class="hackathon-countdown" aria-live="polite">
-    <div class="hackathon-countdown__head">
-      <span class="hackathon-countdown__pulse" aria-hidden="true"></span>
-      <span class="hackathon-countdown__title">{{ t.title }}</span>
-      <span v-if="!current.loading && !current.ended" class="hackathon-countdown__name">
+  <div class="hk-countdown" aria-live="polite">
+    <div class="hk-countdown__head">
+      <span class="hk-countdown__pulse" aria-hidden="true"></span>
+      <span class="hk-countdown__title">{{ t.title }}</span>
+      <span v-if="!current.loading && !current.ended" class="hk-countdown__name">
         {{ current.name }}
       </span>
     </div>
 
-    <p v-if="current.loading" class="hackathon-countdown__message">{{ t.loading }}</p>
-    <p v-else-if="current.ended" class="hackathon-countdown__message">{{ t.ended }}</p>
+    <p v-if="current.loading" class="hk-countdown__message">{{ t.loading }}</p>
+    <p v-else-if="current.ended" class="hk-countdown__message">{{ t.ended }}</p>
     <template v-else>
-      <div class="hackathon-countdown__grid">
-        <div class="hackathon-countdown__unit">
-          <span class="hackathon-countdown__value">{{ pad(current.days) }}</span>
-          <span class="hackathon-countdown__label">{{ t.days }}</span>
+      <div class="hk-countdown__grid">
+        <div class="hk-countdown__unit">
+          <span class="hk-countdown__value">{{ pad(current.days) }}</span>
+          <span class="hk-countdown__label">{{ t.days }}</span>
         </div>
-        <div class="hackathon-countdown__unit">
-          <span class="hackathon-countdown__value">{{ pad(current.hours) }}</span>
-          <span class="hackathon-countdown__label">{{ t.hours }}</span>
+        <div class="hk-countdown__unit">
+          <span class="hk-countdown__value">{{ pad(current.hours) }}</span>
+          <span class="hk-countdown__label">{{ t.hours }}</span>
         </div>
-        <div class="hackathon-countdown__unit">
-          <span class="hackathon-countdown__value">{{ pad(current.minutes) }}</span>
-          <span class="hackathon-countdown__label">{{ t.minutes }}</span>
+        <div class="hk-countdown__unit">
+          <span class="hk-countdown__value">{{ pad(current.minutes) }}</span>
+          <span class="hk-countdown__label">{{ t.minutes }}</span>
         </div>
-        <div class="hackathon-countdown__unit">
-          <span class="hackathon-countdown__value">{{ pad(current.seconds) }}</span>
-          <span class="hackathon-countdown__label">{{ t.seconds }}</span>
+        <div class="hk-countdown__unit">
+          <span class="hk-countdown__value">{{ pad(current.seconds) }}</span>
+          <span class="hk-countdown__label">{{ t.seconds }}</span>
         </div>
       </div>
-      <p class="hackathon-countdown__date">{{ current.date }} · {{ t.tz }}</p>
+      <p class="hk-countdown__date">{{ current.date }} · {{ t.tz }}</p>
     </template>
-  </section>
+  </div>
 </template>

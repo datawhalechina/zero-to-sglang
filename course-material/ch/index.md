@@ -13,9 +13,6 @@ hero:
       text: 下载 PDF
       link: https://github.com/datawhalechina/zero-to-sglang/releases/latest/download/zero-to-SGLang_Chinese.pdf
     - theme: alt
-      text: English
-      link: /eng/
-    - theme: alt
       text: 查看 GitHub
       link: https://github.com/datawhalechina/zero-to-sglang
     - theme: alt

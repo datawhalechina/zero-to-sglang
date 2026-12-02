@@ -3,12 +3,12 @@ title: The "Build on SGLang" Hackathon · Complete Event Rules
 description: Complete event rules for the AMD × SGLang × Datawhale × ModelScope hackathon, covering the schedule, registration, compute, submission, judging, and awards
 ---
 
+<HackathonDocHeader lang="eng" kind="rules" />
+
 # The "Build on SGLang" Hackathon · Complete Event Rules
 
 > This page is the authoritative English version of the "Build on SGLang" hackathon rules, last updated 2026-12-01. All times are in Beijing Time (UTC+8).
 > If the rules change, the latest version published on this page and in the event group announcements takes precedence. Entries marked TBD are external links that will be added once the information is confirmed; no links are provided for now.
-
-<HackathonLangSwitch to="/ch/hackathon/rules" label="简体中文" />
 
 
 ## I. Event Overview
@@ -230,4 +230,4 @@ If the rules change, the latest version published on the hackathon website and i
 
 ---
 
-[Back to event home](/eng/hackathon/) · [简体中文版](/ch/hackathon/rules)
+[Back to event home](/eng/hackathon/)

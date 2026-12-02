@@ -3,12 +3,12 @@ title: 「Build on SGLang」黑客松 · 完整赛事规则
 description: AMD × SGLang × Datawhale × 魔搭社区黑客松完整赛事规则，含赛程、报名、算力、提交、评审与奖项
 ---
 
+<HackathonDocHeader lang="ch" kind="rules" />
+
 # 「Build on SGLang」黑客松 · 完整赛事规则
 
 > 本页为「Build on SGLang」黑客松规则的权威版本，最后更新：2026-12-01。所有时间均为北京时间。
 > 规则如有调整，以本页与赛事群公告发布的最新版本为准。页面中标注「【待补充：…】」的外部入口将在信息确认后补齐，暂不提供链接。
-
-<HackathonLangSwitch to="/eng/hackathon/rules" label="English" />
 
 
 ## 一、赛事简介
@@ -230,4 +230,4 @@ description: AMD × SGLang × Datawhale × 魔搭社区黑客松完整赛事规�
 
 ---
 
-[返回活动首页](/ch/hackathon/) · [English version](/eng/hackathon/rules)
+[返回活动首页](/ch/hackathon/)
