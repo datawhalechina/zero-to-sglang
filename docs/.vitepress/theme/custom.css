@@ -1,8 +1,5 @@
 /* ==========================================================================
-   Build on SGLang Hackathon — Engineering Grid Theme
-   Supports two live-switchable palettes:
-     - data-palette="amber"  (Option A: SGLang warm orange + carbon slate)
-     - data-palette="cobalt" (Option B: crisp engineering cobalt + slate)
+   Build on SGLang Hackathon — Engineering Grid Theme (SGLang Warm Amber)
    ========================================================================== */
 
 :root {
@@ -20,16 +17,6 @@
   --hk-text: var(--vp-c-text-1);
   --hk-muted: var(--vp-c-text-2);
   --hk-mono: var(--vp-font-family-mono);
-}
-
-.hk-landing[data-palette='cobalt'] {
-  --hk-accent: #2563eb;
-  --hk-accent-strong: #3b82f6;
-  --hk-accent-soft: rgba(37, 99, 235, 0.12);
-  --hk-accent-border: rgba(59, 130, 246, 0.45);
-  --hk-hero-bg: #0a0f1d;
-  --hk-hero-bg-2: #10192e;
-  --hk-hero-glow: rgba(37, 99, 235, 0.22);
 }
 
 /* Only one language control: hide VitePress's built-in locale dropdown. */
@@ -79,60 +66,6 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
-}
-
-/* ---------------------------------------------------------------- palette preview bar */
-.hk-palette-bar {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  background: rgba(12, 14, 20, 0.92);
-  color: #e5e7eb;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
-  backdrop-filter: blur(10px);
-  font-size: 12px;
-}
-.hk-palette-bar__label {
-  margin-right: 4px;
-  font-family: var(--hk-mono);
-  font-size: 11px;
-  color: #9ca3af;
-}
-.hk-palette-bar__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #d1d5db;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.hk-palette-bar__btn.is-active {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-}
-.hk-palette-bar__swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-}
-.hk-palette-bar__swatch--amber {
-  background: #f97316;
-}
-.hk-palette-bar__swatch--cobalt {
-  background: #3b82f6;
 }
 
 /* ---------------------------------------------------------------- layout & shared */

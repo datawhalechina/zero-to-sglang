@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { withBase } from 'vitepress'
 
 const props = defineProps({
@@ -10,28 +10,8 @@ const isEng = props.lang === 'eng'
 const rulesHref = withBase(isEng ? '/eng/hackathon/rules' : '/ch/hackathon/rules')
 const computeHref = withBase(isEng ? '/eng/hackathon/compute' : '/ch/hackathon/compute')
 
-// Palette preview switcher so the team can compare the two colour schemes live.
-const palette = ref('amber')
-function setPalette(p) {
-  palette.value = p
-  try {
-    localStorage.setItem('hk-palette', p)
-  } catch {}
-}
-onMounted(() => {
-  try {
-    const saved = localStorage.getItem('hk-palette')
-    if (saved === 'amber' || saved === 'cobalt') palette.value = saved
-  } catch {}
-})
-
 const dict = {
   ch: {
-    paletteLabel: '配色预览',
-    palettes: [
-      { key: 'amber', name: '方案 A · SGLang 暖橙' },
-      { key: 'cobalt', name: '方案 B · 深海蓝' },
-    ],
     kicker: 'AMD · SGLang · Datawhale · 魔搭社区 联合举办',
     titleMain: 'Build on SGLang',
     titleSub: '线上黑客松',
@@ -207,11 +187,6 @@ const dict = {
   },
 
   eng: {
-    paletteLabel: 'Palette preview',
-    palettes: [
-      { key: 'amber', name: 'Option A · SGLang Amber' },
-      { key: 'cobalt', name: 'Option B · Deep Cobalt' },
-    ],
     kicker: 'Co-hosted by AMD · SGLang · Datawhale · ModelScope',
     titleMain: 'Build on SGLang',
     titleSub: 'Online Hackathon',
@@ -391,23 +366,7 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
 </script>
 
 <template>
-  <div class="hk-landing" :data-palette="palette">
-    <!-- Floating palette comparator -->
-    <div class="hk-palette-bar" role="region" :aria-label="t.paletteLabel">
-      <span class="hk-palette-bar__label">{{ t.paletteLabel }}</span>
-      <button
-        v-for="p in t.palettes"
-        :key="p.key"
-        type="button"
-        class="hk-palette-bar__btn"
-        :class="{ 'is-active': palette === p.key }"
-        @click="setPalette(p.key)"
-      >
-        <span class="hk-palette-bar__swatch" :class="'hk-palette-bar__swatch--' + p.key"></span>
-        {{ p.name }}
-      </button>
-    </div>
-
+  <div class="hk-landing">
     <!-- Hero -->
     <header class="hk-hero">
       <div class="hk-wrap">
