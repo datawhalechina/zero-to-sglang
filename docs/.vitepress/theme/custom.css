@@ -779,6 +779,18 @@
   max-height: 56px;
   object-fit: contain;
 }
+.hk-org__img--wide {
+  max-width: 210px;
+}
+.hk-org__img--dark {
+  display: none;
+}
+.dark .hk-org__img--light {
+  display: none;
+}
+.dark .hk-org__img--dark {
+  display: block;
+}
 .hk-org__wordmark {
   font-size: 21px;
   font-weight: 800;
