@@ -1,6 +1,6 @@
 ---
 title: 「Build on SGLang」黑客松 · 完整赛事规则
-description: AMD × SGLang × Datawhale × 魔搭社区黑客松完整赛事规则，含赛程、报名、算力、提交、评审与奖项
+description: SGLang × Datawhale × AMD × 魔搭社区黑客松完整赛事规则，含赛程、报名、算力、提交、评审与奖项
 ---
 
 <HackathonDocHeader lang="ch" kind="rules" />
@@ -16,7 +16,7 @@ description: AMD × SGLang × Datawhale × 魔搭社区黑客松完整赛事规�
 
 |项目|内容|
 |---|---|
-|名称|AMD × SGLang × Datawhale × 魔搭社区 黑客松「Build on SGLang」|
+|名称|SGLang × Datawhale × AMD × 魔搭社区 黑客松「Build on SGLang」|
 |组织方|SGLang、Datawhale；算力赞助：AMD；合作社区：魔搭 ModelScope|
 |形式|线上，连续 7 天|
 |比赛时间|2027 年 1 月 11 日（周一）至 1 月 17 日（周日）|
@@ -219,7 +219,7 @@ description: AMD × SGLang × Datawhale × 魔搭社区黑客松完整赛事规�
 - **企业微信群**：报名前请先扫码进群，进群后把群昵称改成「单位/学校-姓名」；组队完成、拿到 team_id 后，再改成「team_id-姓名」。
 
 <div class="hk-qr-inline">
-  <img src="./images/wecom-qr.png" alt="赛事企业微信群活码" width="168">
+  <img src="/hackathon/wecom-qr.png" alt="赛事企业微信群活码" width="168">
 </div>
 
 - **答疑时间**：1 月 11 日全天；1 月 11 日至 1 月 15 日每晚 20:00–22:00。AMD 工程师 1 月 8 日至 1 月 17 日在群内答疑。

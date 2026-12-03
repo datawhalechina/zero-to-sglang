@@ -7,7 +7,7 @@ description: AMD Radeon PRO W7900D compute allocation, ADP registration, RC acti
 
 # The "Build on SGLang" Hackathon · Compute Usage Guide and Claim Tutorial
 
-> Last updated: 2026-12-01 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Links marked `TBD` will be filled in once confirmed.
+> Last updated: 2026-12-01 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
 
 
 ## I. At a Glance
@@ -31,13 +31,13 @@ All times in this document are in Beijing Time (UTC+8).
 
 Please join the event WeCom group first (QR code in Section VI), then complete the following 4 steps with your teammates before registration closes on January 4 so your GPU can be provisioned smoothly on opening day:
 
-1. **Every member registers an ADP account.** ADP is the AMD Developer Program (ADP). Please enter the ADP China site through the ADP jump link on the ModelScope registration page to register. TBD: ADP registration link
+1. **Every member registers an ADP account.** ADP is the AMD Developer Program (ADP). Please enter the ADP China site through the ADP jump link on the ModelScope registration page to register. [TBD: ADP registration link]
 
 2. **Every member fills in the ADP ID on the ModelScope registration form.** This is a required field; please double-check it before submitting so verification goes smoothly.
 
 3. **Form a team on ModelScope and confirm the team lead.** A team_id is generated once the team is formed. Team rosters and leads are finalized after January 4, so we recommend picking a member who can conveniently manage the account as team lead.
 
-4. **The team lead completes RC activation.** Completing RC activation allows AMD to locate the team lead's account and allocate compute on time. TBD: RC activation entry and steps, provided by AMD
+4. **The team lead completes RC activation.** Completing RC activation allows AMD to locate the team lead's account and allocate compute on time. [TBD: RC activation entry and steps, provided by AMD]
 
 ### Roles of the Team Lead and Team Members
 
@@ -70,11 +70,11 @@ After the competition starts on January 11, AMD allocates compute in one batch t
 
 1. **The team lead checks the notification.** The team lead receives a "Compute Allocated" email or SMS containing the opening time and usage instructions.
 
-2. **The team lead logs into the ADP account and enters the instance.** TBD: login entry and operation screenshots, provided by AMD
+2. **The team lead logs into the ADP account and enters the instance.** [TBD: login entry and operation screenshots, provided by AMD]
 
-3. **Team members join the instance.** The way to join follows the instructions in the "Compute Allocated" notification. TBD: steps for members to join the instance, provided by AMD
+3. **Team members join the instance.** The way to join follows the instructions in the "Compute Allocated" notification. [TBD: steps for members to join the instance, provided by AMD]
 
-4. **Start the unified SGLang image.** How to start it is covered in the "Kickoff Tutorial", published before January 4. TBD: "Kickoff Tutorial" link
+4. **Start the unified SGLang image.** How to start it is covered in the "Kickoff Tutorial", published before January 4. [TBD: "Kickoff Tutorial" link]
 
 5. **Download models from ModelScope.** Qwen3.8-27B and DaisyRose-27B are recommended, deployed on a single card after quantization.
 
@@ -119,14 +119,14 @@ GPU failures are reported through a support ticket and AMD replaces the card wit
 
 |Issue type|Channel|Response|
 |---|---|---|
-|GPU or instance failure|Ticket form TBD: ticket form link|AMD replaces the card within 2 hours|
+|GPU or instance failure|Ticket form [TBD: ticket form link]|AMD replaces the card within 2 hours|
 |ADP account, RC activation, compute claim|WeCom group, ask the AMD engineers|AMD engineers answer questions in the group from January 8 to January 17|
 |SGLang deployment, image, models|WeCom group|All day on January 11; every evening from 20:00–22:00 between January 11 and January 15|
 
 Scan the QR code below to join the WeCom group before registering. Set your group nickname to "Organization/School-Name" when you join, and change it to "team_id-Name" once your team is formed. When reporting an issue or asking a question, please include your team_id.
 
 <div class="hk-qr-inline">
-  <img src="./images/wecom-qr.png" alt="WeCom group QR code" width="168">
+  <img src="/hackathon/wecom-qr.png" alt="WeCom group QR code" width="168">
 </div>
 
 ## VII. FAQ

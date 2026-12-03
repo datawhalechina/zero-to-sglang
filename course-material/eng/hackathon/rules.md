@@ -1,13 +1,13 @@
 ---
 title: The "Build on SGLang" Hackathon · Complete Event Rules
-description: Complete event rules for the AMD × SGLang × Datawhale × ModelScope hackathon, covering the schedule, registration, compute, submission, judging, and awards
+description: Complete event rules for the SGLang × Datawhale × AMD × ModelScope hackathon, covering the schedule, registration, compute, submission, judging, and awards
 ---
 
 <HackathonDocHeader lang="eng" kind="rules" />
 
 # The "Build on SGLang" Hackathon · Complete Event Rules
 
-> Last updated: 2026-12-01 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Links marked `TBD` will be filled in once confirmed.
+> Last updated: 2026-12-01 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
 
 
 ## I. Event Overview
@@ -16,7 +16,7 @@ description: Complete event rules for the AMD × SGLang × Datawhale × ModelSco
 
 |Item|Details|
 |---|---|
-|Name|AMD × SGLang × Datawhale × ModelScope Hackathon "Build on SGLang"|
+|Name|SGLang × Datawhale × AMD × ModelScope Hackathon "Build on SGLang"|
 |Organizers|SGLang and Datawhale; compute sponsored by AMD; partner community: ModelScope|
 |Format|Online, 7 consecutive days|
 |Competition dates|January 11, 2027 (Monday) to January 17 (Sunday)|
@@ -67,7 +67,7 @@ The event is open to developers in China. Overseas developers can also participa
 
 - When registering, you must agree to these rules and the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute).
 
-Registration entry: TBD: ModelScope registration page link
+Registration entry: [TBD: ModelScope registration page link]
 
 ### Locking After Registration Closes
 
@@ -124,7 +124,7 @@ The submission deadline is 24:00 on Friday, January 15; late submissions are not
 
 4. Teams doing Track 2 also submit: a Dockerfile (`FROM` the unified image with an explicit digest) and the model weights.
 
-Submission entry: TBD: submission form link
+Submission entry: [TBD: submission form link]
 
 ### Project Requirements
 
@@ -174,7 +174,7 @@ The competition has 6 awards in total: 3 special awards plus the top three by to
 
 ### Prizes and Benefits
 
-- **Grand prizes**: Provided by AMD and ModelScope. TBD: prize contents and quantities for each award
+- **Grand prizes**: Provided by AMD and ModelScope. [TBD: prize contents and quantities for each award]
 
 - **ModelScope benefits**: ModelScope also provides merchandise and Moli points; winning projects can be deployed on ModelScope for free.
 
@@ -219,14 +219,14 @@ Event notices and Q&A take place in the WeCom group; please join the group first
 - **WeCom group**: Scan the QR code below to join the group before registering, and set your group nickname to "Organization/School-Name". Once your team is formed and you have a team_id, change it to "team_id-Name".
 
 <div class="hk-qr-inline">
-  <img src="./images/wecom-qr.png" alt="WeCom group QR code" width="168">
+  <img src="/hackathon/wecom-qr.png" alt="WeCom group QR code" width="168">
 </div>
 
 - **Q&A hours**: All day on January 11; every evening from 20:00–22:00 between January 11 and January 15. AMD engineers answer questions in the group from January 8 to January 17.
 
 - **Notification channels**: Event notices are sent through group announcements and email; registration verification results and compute allocation are notified by AMD via email or SMS.
 
-- **GPU failures**: Report them through the ticket form; AMD replaces the card within 2 hours. TBD: ticket form link
+- **GPU failures**: Report them through the ticket form; AMD replaces the card within 2 hours. [TBD: ticket form link]
 
 If the rules change, the latest version published on the hackathon website and in group announcements takes precedence.
 

@@ -126,7 +126,7 @@ GPU 出故障走工单报修，AMD 在 2 小时内换卡；其他问题在企业
 企业微信群二维码如下，请在报名前先进群。进群后先把群昵称改成「单位/学校-姓名」，组队完成后再改成「team_id-姓名」；报修或提问时请带上 team_id。
 
 <div class="hk-qr-inline">
-  <img src="./images/wecom-qr.png" alt="赛事企业微信群活码" width="168">
+  <img src="/hackathon/wecom-qr.png" alt="赛事企业微信群活码" width="168">
 </div>
 
 ## 七、常见问题

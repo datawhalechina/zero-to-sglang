@@ -19,9 +19,11 @@
   --hk-mono: var(--vp-font-family-mono);
 }
 
-/* Only one language control: hide VitePress's built-in locale dropdown. */
+/* Only one language control: hide VitePress's built-in locale dropdown, both in
+   the nav bar and in the mobile menu screen. */
 .VPNavBarTranslations,
-.VPNavBar .translations {
+.VPNavBar .translations,
+.VPNavScreenTranslations {
   display: none !important;
 }
 
@@ -40,12 +42,12 @@
   }
 }
 
-/* Full-width custom pages. */
-.VPPage {
+/* Full-width hackathon landing page (pageClass: hk-page in its frontmatter). */
+.hk-page .VPPage {
   padding: 0 !important;
 }
-.VPPage .container,
-.VPPage .vp-doc {
+.hk-page .VPPage .container,
+.hk-page .VPPage .vp-doc {
   max-width: none !important;
   width: 100% !important;
   padding: 0 !important;
