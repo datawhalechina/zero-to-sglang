@@ -5,8 +5,6 @@ description: AMD W7900D 算力发放、ADP 注册、RC 激活、领取步骤、�
 
 <HackathonDocHeader lang="ch" kind="compute" />
 
-# 「Build on SGLang」黑客松 · 算力使用须知与领取教学
-
 > 最后更新：2026-12-01（北京时间）。内容如有调整，以本页与赛事群公告为准；文中「【待补充】」入口将在确认后补齐。
 
 

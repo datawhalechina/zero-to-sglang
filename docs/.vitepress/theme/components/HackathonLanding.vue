@@ -392,18 +392,18 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
             </h1>
             <p class="hk-hero__lead">{{ t.lead }}</p>
 
+            <div class="hk-hero__actions">
+              <a class="hk-btn hk-btn--lg hk-btn--primary" :href="rulesHref">{{ t.rulesBtn }}</a>
+              <a class="hk-btn hk-btn--lg hk-btn--accent" :href="computeHref">{{ t.computeBtn }}</a>
+              <span class="hk-btn hk-btn--lg hk-btn--primary hk-btn--pending">{{ t.primaryBtn }}</span>
+            </div>
+
             <dl class="hk-facts">
               <div v-for="f in t.facts" :key="f.k" class="hk-facts__item">
                 <dt>{{ f.k }}</dt>
                 <dd>{{ f.v }}</dd>
               </div>
             </dl>
-
-            <div class="hk-hero__actions">
-              <span class="hk-btn hk-btn--primary hk-btn--pending">{{ t.primaryBtn }}</span>
-              <a class="hk-btn hk-btn--ghost" :href="rulesHref">{{ t.rulesBtn }}</a>
-              <a class="hk-btn hk-btn--ghost" :href="computeHref">{{ t.computeBtn }}</a>
-            </div>
           </div>
 
           <aside class="hk-hero__aside">
@@ -616,8 +616,8 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
       <div class="hk-wrap hk-footer__inner">
         <p>{{ t.footerNote }}</p>
         <div class="hk-footer__links">
-          <a class="hk-btn hk-btn--outline" :href="rulesHref">{{ t.rulesBtn }}</a>
-          <a class="hk-btn hk-btn--outline" :href="computeHref">{{ t.computeBtn }}</a>
+          <a class="hk-btn hk-btn--primary" :href="rulesHref">{{ t.rulesBtn }}</a>
+          <a class="hk-btn hk-btn--accent" :href="computeHref">{{ t.computeBtn }}</a>
         </div>
       </div>
     </footer>
