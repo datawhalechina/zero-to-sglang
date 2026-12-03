@@ -1,0 +1,236 @@
+---
+title: The "Build on SGLang" Hackathon · Complete Event Rules
+description: Complete event rules for the SGLang × Datawhale × AMD × ModelScope hackathon, covering the schedule, registration, compute, submission, judging, and awards
+---
+
+<HackathonDocHeader lang="eng" kind="rules" />
+
+# The "Build on SGLang" Hackathon · Complete Event Rules
+
+> Last updated: 2026-12-01 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
+
+
+## I. Event Overview
+
+"Build on SGLang" is a 7-day online hackathon. Each team gets exclusive use of one AMD Radeon PRO W7900D, deploys an open-source large model on that card with SGLang, and then builds an Agent, an application, or inference optimizations on top of the inference service it has set up.
+
+|Item|Details|
+|---|---|
+|Name|SGLang × Datawhale × AMD × ModelScope Hackathon "Build on SGLang"|
+|Organizers|SGLang and Datawhale; compute sponsored by AMD; partner community: ModelScope|
+|Format|Online, 7 consecutive days|
+|Competition dates|January 11, 2027 (Monday) to January 17 (Sunday)|
+|Registration period|December 12, 2026 to January 4, 2027|
+|Scale|About 1,000 participants and 200–250 teams; the number of slots is subject to final available compute capacity|
+|Judges|Core authors of zero-to-sglang and AMD experts|
+
+All times in these rules are in Beijing Time (UTC+8).
+
+## II. Schedule
+
+Registration opens on December 12 and closes on January 4; the competition starts on January 11, submissions close at 24:00 on January 15, and final demos and the awards ceremony take place on January 17.
+
+|Date|Phase|What participants do|
+|---|---|---|
+|12/12 (Sat)|Registration opens|Join the WeCom group first, then register on ModelScope and form a team|
+|12/12–1/4|Registration period|All members register an AMD Developer Program (ADP) account and fill in the ADP ID on the registration form; complete team formation; the team lead completes RC activation|
+|1/4 (Mon)|Registration closes|Registration stops and team information is locked; eligibility verification results arrive the same day|
+|1/4–1/11|Eligibility verification|Teams that fail verification correct their information as instructed; team leads complete any outstanding account steps as reminded|
+|1/11 (Mon) D1|Opening|Opening ceremony and AMD talk; the team lead claims compute, the whole team sets up the environment, gets a small model running, and checks in; Q&A all day, with a live Q&A session 20:00–22:00|
+|1/12 (Tue) D2|Development|Decide on a topic and start developing; Q&A 20:00–22:00|
+|1/13 (Wed) D3|Development|Continue development; an optional themed talk in the evening; Q&A 20:00–22:00|
+|1/14 (Thu) D4|Development|Continue development; back up code and weights; Q&A 20:00–22:00|
+|1/15 (Fri) D5|Submission|Submissions close at 24:00; compute is released at 24:00 and all data is wiped|
+|1/16 (Sat) D6|Judging|The organizing committee runs offline checks, the Track 2 benchmark, and preliminary screening; shortlisted teams are announced in the evening|
+|1/17 (Sun) D7|Final demos|Shortlisted teams present online, the Popularity Award is decided by a live vote, and awards are presented|
+|Before 1/31 (Sun)|Post-event|A showcase of projects goes live on the hackathon website|
+
+An in-person awards ceremony is held in Hangzhou after the event, alongside AMD Developer Day; the exact date will be announced separately.
+
+## III. Registration and Team Formation
+
+Please join the event WeCom group first (QR code in Section XII), then register and form a team on ModelScope. Registration and team formation are both completed on ModelScope. Registration is only complete once a team has been formed successfully, and the deadline is January 4.
+
+### Eligible Participants
+
+The event is open to developers in China. Overseas developers can also participate after registering through the ADP China site, following the same process.
+
+### Registration Requirements
+
+- Each team has 3–5 members, one of whom is the team lead.
+
+- Every member must register an AMD Developer Program (ADP) account and fill in the ADP ID on the ModelScope registration form; this is a required field.
+
+- The team lead's ADP account is the basis for compute allocation, while team members' ADP accounts are the basis for certificates and AMD points.
+
+- The team lead must also complete RC activation; otherwise AMD cannot locate the team lead's account and cannot allocate compute. See the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute) for the steps.
+
+- When registering, you must agree to these rules and the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute).
+
+Registration entry: [TBD: ModelScope registration page link]
+
+### Locking After Registration Closes
+
+Registration stops on January 4. After that, changing teams, changing the team lead, or disbanding and re-forming a team are no longer allowed.
+
+### Eligibility Verification and Notifications
+
+After registration closes, AMD verifies eligibility and tests whether compute can be allocated to the team lead's account. Results are sent by email or SMS, so make sure the email address and phone number you provide at registration are reachable.
+
+|Time|Situation|What you receive|
+|---|---|---|
+|On 1/4|Verification passed|All members receive "Registration Successful"|
+|On 1/4|Verification failed|The team receives "Registration Failed: Please Correct Your Information"|
+|1/4–1/11|Passed after correcting information|"Registration Successful"|
+|1/4–1/11|Team lead's account cannot be located|"Reminder to Complete Setup"; no reminder is sent if the account can be located|
+|1/11|Still no "Registration Successful" received|"Registration Failed: Eligibility Lost"|
+
+## IV. Compute and Models
+
+Each team has exclusive use of one AMD Radeon PRO W7900D (48GB VRAM), available all day from January 11 to January 15, provided by AMD.
+
+- **Allocation**: On January 11, the opening day, AMD allocates compute to the team leads of all successfully registered teams in one batch. If a team lead's account still cannot be located at that time, allocation waits until the required steps are completed, and the team is responsible for any competition time lost as a result.
+
+- **Image**: AMD provides a unified SGLang image, which is the baseline for all teams and for the Track 2 benchmark.
+
+- **Models**: Qwen3.8-27B and DaisyRose-27B are recommended, downloaded from ModelScope and deployed on a single card after quantization. The quantization format will be announced with the "Kickoff Tutorial".
+
+- **Reclamation**: At 24:00 on January 15, compute is released and all data on the instance is wiped, so back up your code and weights in advance.
+
+- **Purpose**: The compute is for this competition only.
+
+For claim steps, usage rules, and how to report failures, see the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute). How to start the image is covered in the "Kickoff Tutorial", published before January 4.
+
+## V. Competition Tracks
+
+The competition has two tracks: Track 1 is the main track, and Track 2 is an optional side track worth 15% of the total score.
+
+|Track|What to do|Role in scoring|
+|---|---|---|
+|Track 1: Agent or application (main track)|Build an Agent or application on your own SGLang service, for example in vertical domains such as healthcare or education|User value, completeness, and creativity, 85% in total|
+|Track 2: Inference optimization (side track)|You may modify the SGLang framework and kernels for quantization, pruning, and inference performance optimization, or file issues or PRs to SGLang|Inference optimization, 15%; skipping it scores 0 for this item|
+
+## VI. Project Submission
+
+The submission deadline is 24:00 on Friday, January 15; late submissions are not accepted.
+
+### Submission Materials
+
+1. A code repository and the commit to be used for judging.
+
+2. A 90-second demo video.
+
+3. Documentation, including a one-click startup script.
+
+4. Teams doing Track 2 also submit: a Dockerfile (`FROM` the unified image with an explicit digest) and the model weights.
+
+Submission entry: [TBD: submission form link]
+
+### Project Requirements
+
+- The project must run via the startup script in an environment disconnected from the internet, and must not rely on external APIs.
+
+- You may build on existing code. When forming a team, register any existing repository and its baseline commit, or write "from scratch" if there is none; judging only considers what is added during the competition period.
+
+- At 24:00 on January 15, compute is released and data is wiped at the same time, so back up your code and weights outside the instance before the deadline. The organizing committee will send reminders on January 14, January 15, and 2 hours before the deadline.
+
+## VII. Judging Process
+
+Judging has four steps: offline check, Track 2 benchmark, preliminary screening, and final demos. The first three are completed on January 16, and the final demos take place on January 17.
+
+1. **Offline check (1/16)**: The organizing committee runs your submitted startup script on a machine disconnected from the internet. Projects that fail to run do not proceed to judging.
+
+2. **Track 2 benchmark (1/16)**: The organizing committee builds an image from your submitted Dockerfile, measures performance with bench_serving and an unpublished prompt set, and measures accuracy with sgl-eval (GSM8K + MMLU, 1,000 questions). A 2-point drop in accuracy from the baseline reduces the score by 50%; a 5-point drop reduces it to zero; results near the thresholds are retested. The benchmark scripts, parameters, and sgl-eval preset will be published with the "Kickoff Tutorial" before January 4, and the published version is authoritative.
+
+3. **Preliminary screening (1/16)**: Each project is scored by 2 screeners against the scoring criteria, and 25 shortlisted teams are announced that evening.
+
+4. **Final demos (1/17)**: Shortlisted teams present online, with 5 minutes of presentation plus 3 minutes of Q&A per team; projects run on the organizing committee's offline machines. The Popularity Award is decided by the audience voting during the live stream of the final demos.
+
+Judges are core authors of zero-to-sglang and AMD experts.
+
+## VIII. Scoring Criteria
+
+The total score is a weighted sum of four dimensions, with user value carrying the highest weight.
+
+|Dimension|Weight|Notes|
+|---|---|---|
+|User value|35%||
+|Completeness|30%||
+|Creativity|20%||
+|Inference optimization|15%|Corresponds to Track 2, scored by benchmark results; 0 if Track 2 is not attempted|
+
+## IX. Awards
+
+The competition has 6 awards in total: 3 special awards plus the top three by total score.
+
+|Award|How it is decided|
+|---|---|
+|First place|1st by total score|
+|Second place|2nd by total score|
+|Third place|3rd by total score|
+|Best Application Award|Chosen by the main scoring criteria|
+|Best Inference Optimization Award|Ranked by the Track 2 benchmark, with valid issues or PRs earning bonus points|
+|Popularity Award|Voted by the audience of the final demos live stream|
+
+### Prizes and Benefits
+
+- **Grand prizes**: Provided by AMD and ModelScope. [TBD: prize contents and quantities for each award]
+
+- **ModelScope benefits**: ModelScope also provides merchandise and Moli points; winning projects can be deployed on ModelScope for free.
+
+- **Participation certificates**: Every team receives one, provided by Datawhale and SGLang.
+
+- **Merchandise**: Given to teams that reach preliminary screening, provided by Datawhale and SGLang.
+
+- **In-person awards ceremony**: Held in Hangzhou after the event, alongside AMD Developer Day; the date will be announced separately.
+
+## X. Fair Play
+
+Projects must be completed by the team during the competition period using the compute provided for the event, and must run independently in an environment disconnected from the internet.
+
+- **No external APIs**: Judging and final demos run projects in an environment disconnected from the internet, and model inference must be served by the team's own SGLang service.
+
+- **Only competition-period additions count**: If you build on existing code, you must truthfully register the baseline commit; judging only considers what is added during the competition period.
+
+- **Compute dedicated to the event**: The compute provided for the competition is for competition use only.
+
+- **Stable teams**: After January 4, you may not change teams, change the team lead, or disband and re-form a team.
+
+- **Unified baseline**: Track 2 Dockerfiles must be built on the unified image.
+
+Teams that violate the above rules may have their participation or awards revoked by the organizing committee.
+
+## XI. Project Showcase and Personal Information
+
+Whether your project is included in zero-to-sglang and whether you are contacted after the event are both up to you.
+
+- **Project showcase**: Before January 31, a showcase of projects goes live on the hackathon website.
+
+- **Inclusion in zero-to-sglang**: When forming a team, you may choose whether to agree to have your project description included; outstanding cases will be included to increase their visibility.
+
+- **Use of registration information**: After registration closes, ModelScope will provide the registration information to AMD, including team_id, ADP ID, email address, phone number, and whether the person is the team lead, for eligibility verification, compute allocation, and event notifications.
+
+- **Post-event contact**: Whether you agree to be contacted after the event is a separate checkbox at registration; contact details are shared with sponsors only for participants who opt in.
+
+## XII. Q&A and Rule Changes
+
+Event notices and Q&A take place in the WeCom group; please join the group first, then register and form a team on ModelScope.
+
+- **WeCom group**: Scan the QR code below to join the group before registering, and set your group nickname to "Organization/School-Name". Once your team is formed and you have a team_id, change it to "team_id-Name".
+
+<div class="hk-qr-inline">
+  <img src="/hackathon/wecom-qr.png" alt="WeCom group QR code" width="168">
+</div>
+
+- **Q&A hours**: All day on January 11; every evening from 20:00–22:00 between January 11 and January 15. AMD engineers answer questions in the group from January 8 to January 17.
+
+- **Notification channels**: Event notices are sent through group announcements and email; registration verification results and compute allocation are notified by AMD via email or SMS.
+
+- **GPU failures**: Report them through the ticket form; AMD replaces the card within 2 hours. [TBD: ticket form link]
+
+If the rules change, the latest version published on the hackathon website and in group announcements takes precedence.
+
+
+---
+
+[Back to event home](/eng/hackathon/)

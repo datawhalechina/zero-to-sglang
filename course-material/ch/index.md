@@ -13,11 +13,11 @@ hero:
       text: 下载 PDF
       link: https://github.com/datawhalechina/zero-to-sglang/releases/latest/download/zero-to-SGLang_Chinese.pdf
     - theme: alt
-      text: English
-      link: /eng/
-    - theme: alt
       text: 查看 GitHub
       link: https://github.com/datawhalechina/zero-to-sglang
+    - theme: alt
+      text: 黑客松 · Build on SGLang
+      link: /ch/hackathon/
 
 features:
   - title: 读懂推理
@@ -29,3 +29,7 @@ features:
   - title: 参与开源
     details: 学会 profiling 和 trace 分析，走通 SGLang 的 PR 全流程
 ---
+
+::: tip 「Build on SGLang」黑客松
+7 天线上赛，每队独占一张 AMD W7900D，2027/1/11–1/17 举行，报名 12/12 开放。[查看赛事详情](/ch/hackathon/)。
+:::
