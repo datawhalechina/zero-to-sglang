@@ -14,6 +14,8 @@ const milestones = [
   { at: Date.parse('2027-01-16T00:00:00+08:00'), stamp: '01.15 24:00', ch: '截止提交 · 算力释放', eng: 'Submission due · GPUs wiped' },
   { at: Date.parse('2027-01-17T00:00:00+08:00'), stamp: '01.17', ch: '线上路演与颁奖', eng: 'Online demo day & awards' },
 ]
+// Demo day runs through the end of Jan 17, so the event is only over on Jan 18.
+const eventEnd = Date.parse('2027-01-18T00:00:00+08:00')
 
 const t = isEng
   ? {
@@ -23,6 +25,7 @@ const t = isEng
       minutes: 'm',
       seconds: 's',
       ended: 'The hackathon has concluded.',
+      live: 'Demo day & awards in progress',
       loading: 'Calculating time…',
       tz: 'UTC+8',
     }
@@ -34,6 +37,7 @@ const t = isEng
       minutes: '分',
       seconds: '秒',
       ended: '本届比赛已结束。',
+      live: '线上路演与颁奖进行中',
       loading: '正在计算时间…',
       tz: '北京时间',
     }
@@ -59,7 +63,7 @@ const activeIdx = computed(() => {
 const current = computed(() => {
   if (now.value === null) return { loading: true }
   const idx = activeIdx.value
-  if (idx === -1) return { ended: true }
+  if (idx === -1) return now.value < eventEnd ? { live: true } : { ended: true }
   const next = milestones[idx]
   const total = Math.max(0, Math.floor((next.at - now.value) / 1000))
   return {
@@ -79,14 +83,14 @@ const pad = (n) => String(n).padStart(2, '0')
 <template>
   <div class="hk-cd" aria-live="polite">
     <div class="hk-cd__top">
-      <span v-if="!current.loading && !current.ended" class="hk-cd__caption">
+      <span v-if="!current.loading && !current.ended && !current.live" class="hk-cd__caption">
         {{ t.prefix }} <strong>{{ current.name }}</strong><template v-if="t.suffix"> {{ t.suffix }}</template>
       </span>
-      <span v-else class="hk-cd__caption">{{ current.loading ? t.loading : t.ended }}</span>
+      <span v-else class="hk-cd__caption">{{ current.loading ? t.loading : current.live ? t.live : t.ended }}</span>
       <span class="hk-cd__tz">{{ t.tz }}</span>
     </div>
 
-    <div v-if="!current.loading && !current.ended" class="hk-cd__clock">
+    <div v-if="!current.loading && !current.ended && !current.live" class="hk-cd__clock">
       <div class="hk-cd__cell">
         <span class="hk-cd__val">{{ pad(current.days) }}</span>
         <span class="hk-cd__unit">{{ t.days }}</span>
@@ -113,8 +117,8 @@ const pad = (n) => String(n).padStart(2, '0')
         v-for="(m, i) in milestones"
         :key="m.stamp"
         :class="{
-          'is-done': activeIdx !== -1 && i < activeIdx,
-          'is-active': i === activeIdx,
+          'is-done': activeIdx === -1 ? current.ended || i < milestones.length - 1 : i < activeIdx,
+          'is-active': i === activeIdx || (current.live && i === milestones.length - 1),
         }"
       >
         <span class="hk-cd__stamp">{{ m.stamp }}</span>

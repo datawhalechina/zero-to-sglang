@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
+import HackathonAwardIcon from './HackathonAwardIcon.vue'
 
 const props = defineProps({
   lang: { type: String, default: 'ch' },
@@ -10,6 +11,10 @@ const isEng = props.lang === 'eng'
 const rulesHref = withBase(isEng ? '/eng/hackathon/rules' : '/ch/hackathon/rules')
 const computeHref = withBase(isEng ? '/eng/hackathon/compute' : '/ch/hackathon/compute')
 const qrSrc = withBase('/hackathon/wecom-qr.png')
+
+// Icons follow the order of awardsMain / awardsSpecial in both languages.
+const mainIcons = ['gold', 'silver', 'bronze']
+const specialIcons = ['app', 'speed', 'vote']
 
 const dict = {
   ch: {
@@ -21,7 +26,7 @@ const dict = {
     facts: [
       { k: '报名', v: '2026.12.12 – 2027.01.04' },
       { k: '比赛', v: '2027.01.11 – 01.17（线上 7 天）' },
-      { k: '组队', v: '4–5 人 / 队，约 200–250 队' },
+      { k: '组队', v: '3–5 人 / 队，约 200–250 队' },
       { k: '评委', v: 'zero-to-sglang 作者 + AMD 专家' },
     ],
     primaryBtn: '12 月 12 日在魔搭开放报名',
@@ -67,7 +72,7 @@ const dict = {
       {
         num: '02',
         title: '评审聚焦赛期新增内容',
-        desc: '支持基于已有代码继续开发，组队时登记已有仓库和 baseline commit 即可（新项目填「从零开始」），评委主要评估赛期 5 天内新增的部分。',
+        desc: '支持基于已有代码继续开发，组队时登记已有仓库和 baseline commit 即可（新项目填「从零开始」），评委只评估赛期 5 天内新增的部分。',
       },
       {
         num: '03',
@@ -82,12 +87,12 @@ const dict = {
       {
         date: '12.12 – 01.04',
         phase: '报名组队',
-        what: '在魔搭报名并完成 4–5 人组队；全员注册 ADP 并填写 ADP ID，队长完成 RC 激活。1 月 4 日报名截止后队伍阵容锁定，当天发送资格核验结果。',
+        what: '先扫码加入赛事企业微信群，再在魔搭报名并完成 3–5 人组队；全员注册 ADP 并填写 ADP ID，队长完成 RC 激活。1 月 4 日报名截止后队伍阵容锁定，当天发送资格核验结果。',
       },
       {
         date: '01.04 – 01.11',
         phase: '资格核验',
-        what: '信息待修正的队伍可按邮件或短信提示补充完善；队长确认 RC 激活状态，确保开赛前收到【报名成功】通知。',
+        what: '信息待修正的队伍可按邮件或短信提示补充完善；队长确认 RC 激活状态，确保开赛前收到【报名成功】通知；到 1 月 11 日仍未收到【报名成功】的队伍失去参赛资格。',
       },
       {
         date: '01.11（周一）D1',
@@ -108,7 +113,7 @@ const dict = {
       {
         date: '01.16（周六）D6',
         phase: '初筛 & 评测',
-        what: '组委会进行离线启动验证、方向二 benchmark 测试与初筛评审（每份作品由 2 位评委独立打分），当晚公布约 30 支入围队伍。',
+        what: '组委会进行离线启动验证、方向二 benchmark 测试与初筛评审（每份作品由 2 位评委独立打分），当晚公布 25 支入围队伍。',
       },
       {
         date: '01.17（周日）D7',
@@ -152,7 +157,7 @@ const dict = {
       '奖品详情将于近期公布。所有完赛队伍均可获得 Datawhale × SGLang 联合参赛证书；进入初筛的队伍获赠社区周边；获奖作品可免费部署在魔搭，并受邀参加杭州线下颁奖。',
 
     prepTitle: '开赛前需要准备的 4 件事',
-    prepLead: '请在 1 月 4 日报名截止前和队友一起完成下面 4 步，确保开赛当天算力能顺利发放到位：',
+    prepLead: '请先扫码加入赛事企业微信群，然后在 1 月 4 日报名截止前和队友一起完成下面 4 步，确保开赛当天算力能顺利发放到位：',
     steps: [
       {
         n: 'Step 1',
@@ -166,7 +171,7 @@ const dict = {
       },
       {
         n: 'Step 3',
-        title: '完成 4–5 人组队并确认队长',
+        title: '完成 3–5 人组队并确认队长',
         desc: '组队成功后即完成报名并生成 team_id。1 月 4 日截止后队伍阵容将锁定，建议由方便操作账号的同学担任队长。',
       },
       {
@@ -177,9 +182,9 @@ const dict = {
     ],
     supportTitle: '答疑与故障处理',
     qrCaption: '扫码加入赛事企业微信群',
-    qrHint: '进群后请将群昵称改为「team_id-姓名」',
+    qrHint: '报名前先进群，昵称先改为「单位/学校-姓名」，组队后改为「team_id-姓名」',
     supportItems: [
-      { k: '企业微信群', v: '赛事通知与日常答疑都在群里，可扫码右侧二维码进群；组队完成后请把群昵称改为「team_id-姓名」。' },
+      { k: '企业微信群', v: '赛事通知与日常答疑都在群里，请在报名前先扫码右侧二维码进群，并把群昵称改为「单位/学校-姓名」；组队完成后再改为「team_id-姓名」。' },
       { k: 'SGLang 与赛题答疑', v: '1 月 11 日全天；1 月 11 日至 1 月 15 日每晚 20:00–22:00。' },
       { k: 'AMD 账号与算力答疑', v: 'AMD 工程师 1 月 8 日至 1 月 17 日在群内驻场答疑。' },
       { k: 'GPU 故障换卡', v: '填故障工单报修（链接待公布），AMD 在 2 小时内换卡。' },
@@ -198,7 +203,7 @@ const dict = {
     facts: [
       { k: 'Sign-up', v: 'Dec 12, 2026 – Jan 4, 2027' },
       { k: 'Build week', v: 'Jan 11 – Jan 17, 2027 (7 days online)' },
-      { k: 'Teams', v: '4–5 per team · ~200–250 teams' },
+      { k: 'Teams', v: '3–5 per team · ~200–250 teams' },
       { k: 'Judges', v: 'zero-to-sglang authors + AMD engineers' },
     ],
     primaryBtn: 'Sign-ups open Dec 12 on ModelScope',
@@ -244,7 +249,7 @@ const dict = {
       {
         num: '02',
         title: 'Evaluated on work built during the event',
-        desc: 'Building on existing code is welcome — just note your repository and baseline commit when forming your team (or "from scratch" for a new project). Judges focus on what you build during the competition.',
+        desc: 'Building on existing code is welcome — just note your repository and baseline commit when forming your team (or "from scratch" for a new project). Judges only evaluate what you build during the competition.',
       },
       {
         num: '03',
@@ -259,12 +264,12 @@ const dict = {
       {
         date: 'Dec 12 – Jan 4',
         phase: 'Sign-up & teaming',
-        what: 'Register and form a 4–5 person team on ModelScope. Every member registers an ADP account and fills in the ADP ID; the lead completes RC activation. Team rosters lock on Jan 4.',
+        what: 'Join the event WeCom group first, then register and form a 3–5 person team on ModelScope. Every member registers an ADP account and fills in the ADP ID; the lead completes RC activation. Team rosters lock on Jan 4.',
       },
       {
         date: 'Jan 4 – Jan 11',
         phase: 'Verification',
-        what: 'Teams that need to update their information can follow the email/SMS instructions; leads confirm RC activation so everyone receives confirmation before kickoff.',
+        what: 'Teams that need to update their information can follow the email/SMS instructions; leads confirm RC activation so everyone receives confirmation before kickoff. Teams that have not received "Registration Successful" by Jan 11 lose eligibility.',
       },
       {
         date: 'Jan 11 (Mon) D1',
@@ -285,7 +290,7 @@ const dict = {
       {
         date: 'Jan 16 (Sat) D6',
         phase: 'Offline check & screening',
-        what: 'Organizers verify startup scripts offline, run the Track 2 benchmark, and have two reviewers score each project. ~30 finalists are announced that evening.',
+        what: 'Organizers verify startup scripts offline, run the Track 2 benchmark, and have two reviewers score each project. 25 finalists are announced that evening.',
       },
       {
         date: 'Jan 17 (Sun) D7',
@@ -329,7 +334,7 @@ const dict = {
       'Prize details will be announced soon. Every finishing team receives a Datawhale × SGLang certificate; screened teams receive community swag; winning projects get free deployment on ModelScope and an invite to the Hangzhou awards ceremony.',
 
     prepTitle: 'Getting Ready Before Jan 4',
-    prepLead: 'Please complete these four steps with your teammates before registration closes on Jan 4 so your GPU can be provisioned smoothly for kickoff:',
+    prepLead: 'Join the event WeCom group first, then complete these four steps with your teammates before registration closes on Jan 4 so your GPU can be provisioned smoothly for kickoff:',
     steps: [
       {
         n: 'Step 1',
@@ -343,7 +348,7 @@ const dict = {
       },
       {
         n: 'Step 3',
-        title: 'Form a 4–5 person team and confirm the lead',
+        title: 'Form a 3–5 person team and confirm the lead',
         desc: 'Registration is complete once the team is formed and a team_id is generated. Team rosters lock after Jan 4, so pick someone who can conveniently manage the account as lead.',
       },
       {
@@ -354,9 +359,9 @@ const dict = {
     ],
     supportTitle: 'Q&A and GPU Support',
     qrCaption: 'Scan to join the WeCom group',
-    qrHint: 'Rename yourself to "team_id-Name" after joining',
+    qrHint: 'Join before registering as "Organization/School-Name"; switch to "team_id-Name" once your team is formed',
     supportItems: [
-      { k: 'WeCom group', v: 'All announcements and Q&A happen in the event WeCom group — scan the QR code on the right to join, and rename yourself to "team_id-Name".' },
+      { k: 'WeCom group', v: 'All announcements and Q&A happen in the event WeCom group — scan the QR code on the right to join before you register and set your nickname to "Organization/School-Name", then change it to "team_id-Name" once your team is formed.' },
       { k: 'SGLang & project Q&A', v: 'All day on Jan 11, plus 20:00–22:00 every night from Jan 11 to Jan 15.' },
       { k: 'ADP & GPU support', v: 'AMD engineers are on duty in the group from Jan 8 through Jan 17.' },
       { k: 'Faulty GPU replacement', v: 'File a ticket via the repair form (link coming soon); AMD swaps broken cards within 2 hours.' },
@@ -547,15 +552,21 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
             <div class="hk-panel-title">{{ t.awardsTitle }}</div>
             <div class="hk-awards__cols">
               <ul class="hk-awards__list">
-                <li v-for="a in t.awardsMain" :key="a.name">
-                  <strong>{{ a.name }}</strong>
-                  <span>{{ a.rule }}</span>
+                <li v-for="(a, i) in t.awardsMain" :key="a.name">
+                  <HackathonAwardIcon :kind="mainIcons[i]" />
+                  <div>
+                    <strong>{{ a.name }}</strong>
+                    <span>{{ a.rule }}</span>
+                  </div>
                 </li>
               </ul>
               <ul class="hk-awards__list">
-                <li v-for="a in t.awardsSpecial" :key="a.name">
-                  <strong>{{ a.name }}</strong>
-                  <span>{{ a.rule }}</span>
+                <li v-for="(a, i) in t.awardsSpecial" :key="a.name">
+                  <HackathonAwardIcon :kind="specialIcons[i]" />
+                  <div>
+                    <strong>{{ a.name }}</strong>
+                    <span>{{ a.rule }}</span>
+                  </div>
                 </li>
               </ul>
             </div>

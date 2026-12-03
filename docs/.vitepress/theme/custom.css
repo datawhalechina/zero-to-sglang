@@ -25,6 +25,21 @@
   display: none !important;
 }
 
+/* Eight nav links plus the language pill do not fit below 1280px, so tablets
+   and small laptops get the hamburger menu VitePress already uses on phones. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .VPNavBar .VPNavBarMenu,
+  .VPNavBar .VPNavBarExtra {
+    display: none !important;
+  }
+  .VPNavBar .VPNavBarHamburger {
+    display: flex !important;
+  }
+  .VPNavScreen {
+    display: block !important;
+  }
+}
+
 /* Full-width custom pages. */
 .VPPage {
   padding: 0 !important;
@@ -685,8 +700,79 @@
   list-style: none;
 }
 .hk-awards__list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
   padding: 10px 0;
   border-bottom: 1px solid var(--hk-border);
+}
+.hk-award-icon {
+  --aw: var(--hk-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--aw) 38%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--aw) 11%, transparent);
+  color: var(--aw);
+}
+.hk-award-icon--gold {
+  --aw: #c88a04;
+}
+.hk-award-icon--silver {
+  --aw: #76808d;
+}
+.hk-award-icon--bronze {
+  --aw: #b0623a;
+}
+.dark .hk-award-icon--gold {
+  --aw: #f0b429;
+}
+.dark .hk-award-icon--silver {
+  --aw: #b8c1cc;
+}
+.dark .hk-award-icon--bronze {
+  --aw: #d98a5f;
+}
+.dark .hk-award-icon {
+  background: color-mix(in srgb, var(--aw) 16%, transparent);
+}
+.hk-award-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hk-award-icon__ribbon {
+  fill: color-mix(in srgb, var(--aw) 55%, transparent);
+  stroke-width: 1.2;
+}
+.hk-award-icon__disc {
+  fill: color-mix(in srgb, var(--aw) 22%, var(--hk-card));
+}
+.hk-award-icon__ring {
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.hk-award-icon__fill {
+  fill: color-mix(in srgb, var(--aw) 24%, transparent);
+}
+.hk-award-icon__dot {
+  fill: currentColor;
+  stroke: none;
+}
+.hk-award-icon text {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--hk-mono);
+  font-size: 10.5px;
+  font-weight: 800;
 }
 .hk-awards__list li:last-child {
   border-bottom: 0;

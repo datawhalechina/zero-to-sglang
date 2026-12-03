@@ -29,7 +29,7 @@ All times in this document are in Beijing Time (UTC+8).
 
 ## II. Getting Ready Before Kickoff
 
-Please complete the following 4 steps with your teammates before registration closes on January 4 so your GPU can be provisioned smoothly on opening day:
+Please join the event WeCom group first (QR code in Section VI), then complete the following 4 steps with your teammates before registration closes on January 4 so your GPU can be provisioned smoothly on opening day:
 
 1. **Every member registers an ADP account.** ADP is the AMD Developer Program (ADP). Please enter the ADP China site through the ADP jump link on the ModelScope registration page to register. TBD: ADP registration link
 
@@ -46,7 +46,7 @@ Please complete the following 4 steps with your teammates before registration cl
 |Team lead|Register an ADP account, fill in the ADP ID, complete RC activation|Receive the team's GPU allocation|
 |Team member|Register an ADP account, fill in the ADP ID|Receive certificates and AMD points|
 
-> **Tip:** If a team lead has not yet completed RC activation when the competition starts, compute will be provisioned once activation is finished. To avoid delaying your team's build schedule, we recommend completing it during registration.
+> **Important:** Teams whose team lead's account still cannot be located when the competition starts must wait until the team lead completes the required steps before receiving compute. The team is responsible for any competition time lost as a result.
 
 
 ## III. Review and Notifications
@@ -60,7 +60,7 @@ After registration closes, AMD verifies eligibility and confirms that compute ca
 |1/4–1/11|"Registration Successful"|Passed verification after update|Wait for kickoff|
 |1/4–1/11|"Reminder to Complete Setup", sent to the team lead|The team lead's account is not yet located for GPU provisioning|The team lead completes RC activation as soon as possible|
 |1/4–1/11|No additional reminder|The team lead's account is confirmed and ready|No extra action needed|
-|1/11|Verification still incomplete at kickoff|Unable to join this batch of GPU provisioning|Reach out to the organizers in the group if you have questions|
+|1/11|"Registration Failed: Eligibility Lost"|No "Registration Successful" has been received by the start of the competition|Cannot participate|
 |1/11|"Compute Allocated" and usage instructions, sent to the team lead|Compute has been allocated to the team lead's account|Follow Section IV to access the instance|
 |Before the 1/15 deadline|"Compute Window Closing Reminder"|Compute is about to be released and submissions are closing soon|Back up code and weights, and finish your submission|
 
@@ -123,7 +123,7 @@ GPU failures are reported through a support ticket and AMD replaces the card wit
 |ADP account, RC activation, compute claim|WeCom group, ask the AMD engineers|AMD engineers answer questions in the group from January 8 to January 17|
 |SGLang deployment, image, models|WeCom group|All day on January 11; every evening from 20:00–22:00 between January 11 and January 15|
 
-Scan the QR code below to join the WeCom group. When reporting an issue or asking a question, please include your team_id, and change your group nickname to "team_id-Name".
+Scan the QR code below to join the WeCom group before registering. Set your group nickname to "Organization/School-Name" when you join, and change it to "team_id-Name" once your team is formed. When reporting an issue or asking a question, please include your team_id.
 
 <div class="hk-qr-inline">
   <img src="./images/wecom-qr.png" alt="WeCom group QR code" width="168">
@@ -143,9 +143,9 @@ Yes. Compute is allocated only to the team lead's account, so only the team lead
 
 AMD cannot locate the team lead's account and currently cannot allocate compute to your team. The team lead simply needs to complete RC activation as described in Section II; teams with a normal account will not receive this reminder.
 
-**If we finish RC activation after kickoff, can we still get the GPU?**
+**If activation is completed only after the competition starts, can the lost time be made up?**
 
-Yes — compute will be provisioned once the team lead completes RC activation. Because the submission deadline is fixed at 24:00 on January 15 for all teams, we recommend completing activation ahead of time.
+No. Compute is allocated only after the required steps are completed, and the team is responsible for any competition time lost as a result.
 
 **Can the team lead be changed?**
 
