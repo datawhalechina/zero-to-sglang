@@ -5,8 +5,6 @@ description: SGLang × Datawhale × AMD × 魔搭社区黑客松完整赛事规�
 
 <HackathonDocHeader lang="ch" kind="rules" />
 
-# 「Build on SGLang」黑客松 · 完整赛事规则
-
 > 最后更新：2026-12-01（北京时间）。规则如有调整，以本页与赛事群公告为准；文中「【待补充】」入口将在确认后补齐。
 
 

@@ -144,8 +144,44 @@
 .hk-btn:hover {
   text-decoration: none;
 }
+.hk-btn--lg {
+  padding: 12px 22px;
+  font-size: 15px;
+}
 .hk-btn--primary {
   background: var(--hk-accent);
+  color: #fff;
+}
+/* The filled button is the main entry on every hackathon page. */
+a.hk-btn--primary {
+  box-shadow: 0 8px 20px -10px rgba(234, 88, 12, 0.85);
+}
+a.hk-btn--primary:hover {
+  background: var(--hk-accent-strong);
+  color: #fff;
+}
+/* Second entry: amber tint and border, on light surfaces and on the dark hero. */
+.hk-btn--accent {
+  border-color: var(--hk-accent-border);
+  background: var(--hk-accent-soft);
+  color: var(--hk-accent);
+}
+.hk-btn--accent:hover {
+  border-color: var(--hk-accent);
+  background: rgba(234, 88, 12, 0.2);
+  color: var(--hk-accent);
+}
+.dark .hk-btn--accent,
+.dark .hk-btn--accent:hover {
+  color: var(--hk-accent-strong);
+}
+.hk-hero .hk-btn--accent {
+  border-color: var(--hk-accent-strong);
+  background: rgba(249, 115, 22, 0.16);
+  color: #fff;
+}
+.hk-hero .hk-btn--accent:hover {
+  background: rgba(249, 115, 22, 0.3);
   color: #fff;
 }
 .hk-btn--pending {
@@ -263,6 +299,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin: 0 0 24px;
+}
+.hk-hero__main > :last-child,
+.hk-dochero > :last-child {
+  margin-bottom: 0 !important;
 }
 
 /* ---------------------------------------------------------------- countdown */
@@ -931,31 +972,49 @@
   gap: 10px;
 }
 
-/* ---------------------------------------------------------------- doc bar */
-.hk-docbar {
-  margin-bottom: 20px;
-  border: 1px solid var(--hk-border);
-  border-radius: 6px;
-  background: var(--hk-surface);
+/* ---------------------------------------------------------------- doc hero */
+/* The landing hero as a card at the top of the rules and compute pages. The
+   .vp-doc prefix outranks VitePress's own prose styles for h1, p and a. */
+.vp-doc .hk-dochero {
+  margin: 0 0 28px;
+  padding: 30px 32px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background:
+    radial-gradient(520px 260px at 14% 0%, var(--hk-hero-glow), transparent 70%),
+    linear-gradient(180deg, var(--hk-hero-bg) 0%, var(--hk-hero-bg-2) 100%);
 }
-.hk-docbar__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
-  font-size: 13px;
+.vp-doc .hk-dochero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 4.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  color: #fff;
 }
-.hk-docbar__title {
-  font-family: var(--hk-mono);
-  font-size: 12px;
-  color: var(--hk-muted);
+.vp-doc .hk-dochero .hk-hero__top {
+  margin-bottom: 14px;
 }
-.hk-docbar__home,
-.hk-docbar__other {
+.vp-doc .hk-dochero .hk-hero__lead {
+  max-width: none;
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #d1d5db;
+}
+.vp-doc .hk-dochero .hk-facts {
+  margin: 0 0 22px;
+}
+.vp-doc .hk-dochero a.hk-btn {
   font-weight: 600;
   text-decoration: none;
+  color: #f3f4f6;
+}
+.vp-doc .hk-dochero a.hk-btn:hover {
+  color: #fff;
+}
+.vp-doc .hk-dochero .hk-hero__actions {
+  margin: 0 0 22px;
 }
 
 /* ---------------------------------------------------------------- responsive */
@@ -985,6 +1044,16 @@
 @media (max-width: 640px) {
   .hk-wrap {
     width: calc(100% - 32px);
+  }
+  .vp-doc .hk-dochero {
+    padding: 24px 18px 22px;
+  }
+  /* One column: every fact but the last keeps its divider, on the dark hero. */
+  .hk-facts .hk-facts__item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .hk-facts .hk-facts__item:last-child {
+    border-bottom: 0;
   }
   .hk-tracks,
   .hk-facts,

@@ -5,8 +5,6 @@ description: AMD Radeon PRO W7900D compute allocation, ADP registration, RC acti
 
 <HackathonDocHeader lang="eng" kind="compute" />
 
-# The "Build on SGLang" Hackathon · Compute Usage Guide and Claim Tutorial
-
 > Last updated: 2026-12-01 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
 
 
