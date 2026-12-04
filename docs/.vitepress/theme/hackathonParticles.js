@@ -14,8 +14,8 @@
 const TAU = Math.PI * 2
 const CAMERA = 7
 const MAX_DELAY = 0.7
-const SCATTER_TIME = 1.15
-const GATHER_TIME = 1.9
+const SCATTER_TIME = 0.6
+const GATHER_TIME = 1.05
 
 const ACCENT = [249, 115, 22]
 const ACCENT_SOFT = [253, 186, 116]
@@ -27,9 +27,9 @@ const GOLD = [240, 180, 41]
 // spanW / spanH: how much of the world the canvas shows.
 // shell: inner radius, outer radius and vertical squash of the scattered cloud.
 const VARIANTS = {
-  hero: { count: 4200, dust: 160, rings: true, fitW: 4.9, fitH: 1.8, spanW: 5.7, spanH: 4.5, hold: 3.4, shell: [1.8, 3.0, 0.62] },
-  card: { count: 1500, dust: 50, rings: false, fitW: 4.6, fitH: 1.9, spanW: 5.3, spanH: 3.0, hold: 3.2, shell: [1.4, 2.5, 0.5] },
-  gpu: { count: 0, dust: 70, rings: false, fitW: 0, fitH: 0, spanW: 5.5, spanH: 3.1, hold: 11, shell: [1.9, 3.1, 0.55] },
+  hero: { count: 4200, dust: 160, rings: true, fitW: 4.9, fitH: 1.8, spanW: 5.7, spanH: 4.5, hold: 1.5, shell: [1.8, 3.0, 0.62] },
+  card: { count: 1500, dust: 50, rings: false, fitW: 4.6, fitH: 1.9, spanW: 5.3, spanH: 3.0, hold: 1.5, shell: [1.4, 2.5, 0.5] },
+  gpu: { count: 0, dust: 70, rings: false, fitW: 0, fitH: 0, spanW: 6.2, spanH: 3.6, hold: 11, shell: [1.9, 3.1, 0.55] },
 }
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
@@ -477,10 +477,12 @@ export function startParticles(canvas, { variant = 'hero', logos = [], onChange 
     const cx = w / 2
     const cy = h / 2
     const sway = model ? -0.5 + 0.42 * Math.sin(time * 0.4) : 0.16 * Math.sin(time * 0.5)
-    const tilt = (model ? 0.4 : 0.05 + 0.04 * Math.sin(time * 0.37)) + my * 0.25
-    if (orbits) drawOrbits(cx, cy, scale, dpr, sway + mx * 0.45, tilt)
+    // The graphics card follows the pointer less, so it stays inside its card.
+    const tilt = (model ? 0.4 : 0.05 + 0.04 * Math.sin(time * 0.37)) + my * (model ? 0.1 : 0.25)
+    const lean = mx * (model ? 0.3 : 0.45)
+    if (orbits) drawOrbits(cx, cy, scale, dpr, sway + lean, tilt)
 
-    const yaw = sway + twist + mx * 0.45
+    const yaw = sway + twist + lean
     const sy0 = Math.sin(yaw)
     const cy0 = Math.cos(yaw)
     const sp = Math.sin(tilt)

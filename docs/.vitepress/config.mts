@@ -1,6 +1,7 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { hackathonAppearanceScript } from './theme/hackathonAppearance.js'
 
 // 1. 获取环境变量并判断
 // 如果环境变量 EDGEONE 等于 '1'，说明在 EdgeOne 环境，使用根路径 '/'
@@ -228,6 +229,8 @@ export default defineConfig({
 
   head: [
     ['meta', { name: 'theme-color', content: '#2563eb' }],
+    // Hackathon pages default to dark; runs before VitePress reads the stored theme.
+    ['script', {}, hackathonAppearanceScript],
   ],
 
   markdown: {

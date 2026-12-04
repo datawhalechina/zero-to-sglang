@@ -20,8 +20,8 @@ function onError(org) {
 
 <template>
   <section class="hk-orgs" :class="{ 'hk-orgs--compact': compact }">
-    <div class="hk-orgs__grid">
-      <div v-for="org in orgs" :key="org.key" class="hk-org">
+    <div class="hk-orgs__grid hk-grid">
+      <div v-for="org in orgs" :key="org.key" class="hk-org hk-float" data-tilt>
         <span class="hk-org__role">{{ org.role }}</span>
         <div class="hk-org__logo">
           <template v-if="!failed[org.key]">
