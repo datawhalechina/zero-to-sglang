@@ -83,7 +83,7 @@ const otherHref = computed(() =>
 <template>
   <header class="hk-hero hk-dochero">
     <div class="hk-dochero__fx">
-      <HackathonParticles variant="card" />
+      <HackathonParticles variant="card" :lang="locale" />
     </div>
     <div class="hk-hero__top">
       <span class="hk-hero__kicker">{{ t.kicker }}</span>
