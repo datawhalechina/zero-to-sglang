@@ -1,6 +1,8 @@
 <script setup>
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
+import HackathonParticles from './HackathonParticles.vue'
+import HackathonThemeToggle from './HackathonThemeToggle.vue'
 
 const props = defineProps({
   lang: { type: String, default: 'ch' },
@@ -81,8 +83,12 @@ const otherHref = computed(() =>
 
 <template>
   <header class="hk-hero hk-dochero">
+    <div class="hk-dochero__fx">
+      <HackathonParticles variant="card" :lang="locale" />
+    </div>
     <div class="hk-hero__top">
       <span class="hk-hero__kicker">{{ t.kicker }}</span>
+      <HackathonThemeToggle :lang="locale" />
     </div>
 
     <h1>

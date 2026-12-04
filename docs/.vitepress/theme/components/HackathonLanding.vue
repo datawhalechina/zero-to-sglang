@@ -1,7 +1,10 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import HackathonAwardIcon from './HackathonAwardIcon.vue'
+import HackathonParticles from './HackathonParticles.vue'
+import HackathonThemeToggle from './HackathonThemeToggle.vue'
+import { startTilt } from '../hackathonTilt.js'
 
 const props = defineProps({
   lang: { type: String, default: 'ch' },
@@ -13,7 +16,7 @@ const computeHref = withBase(isEng ? '/eng/hackathon/compute' : '/ch/hackathon/c
 const qrSrc = withBase('/hackathon/wecom-qr.png')
 
 // Icons follow the order of awardsMain / awardsSpecial in both languages.
-const mainIcons = ['gold', 'silver', 'bronze']
+const mainIcons = ['silver', 'bronze']
 const specialIcons = ['app', 'speed', 'vote']
 
 const dict = {
@@ -127,7 +130,7 @@ const dict = {
       },
     ],
 
-    judgeTitle: '评分标准、提交物与奖项',
+    judgeTitle: '评分标准与提交物',
     segmentsTitle: '总分 100% 构成',
     segments: [
       { label: '用户价值', pct: 35, track: '主线' },
@@ -143,18 +146,26 @@ const dict = {
       { idx: '4', name: 'Dockerfile + 模型权重（仅方向二）', note: 'Dockerfile 请基于统一镜像构建并写明 digest' },
     ],
     awardsTitle: '6 个奖项与参赛权益',
+    awardGrand: {
+      tag: '大奖',
+      name: '第一名',
+      rule: '总评分第 1',
+      cash: '¥8,000',
+      extra: 'AMD 9700 显卡一张',
+      fxLabel: 'AMD 9700 显卡',
+    },
     awardsMain: [
-      { name: '第一名', rule: '总评分第 1' },
-      { name: '第二名', rule: '总评分第 2' },
-      { name: '第三名', rule: '总评分第 3' },
+      { name: '第二名', rule: '总评分第 2', prize: '¥5,000 + AMD credit' },
+      { name: '第三名', rule: '总评分第 3', prize: '¥3,000 + AMD credit' },
     ],
+    awardsSpecialTitle: '特别奖项',
     awardsSpecial: [
-      { name: '最佳应用奖', rule: '按主线评分评选' },
-      { name: '最佳推理优化奖', rule: '按方向二 benchmark 排名，有效 issue / PR 加分' },
-      { name: '人气奖', rule: '路演直播观众投票' },
+      { name: '最佳应用奖', rule: '按主评分评选', prize: '¥5,000 + 魔搭积分' },
+      { name: '最佳推理优化奖', rule: '按方向二 benchmark 排名，有效的 issue / PR 加分', prize: '¥5,000 + 魔搭积分' },
+      { name: '人气奖', rule: '路演直播观众投票', prize: '¥3,000 + 魔搭积分' },
     ],
     perks:
-      '奖品详情将于近期公布。所有完赛队伍均可获得 Datawhale × SGLang 联合参赛证书；进入初筛的队伍获赠社区周边；获奖作品可免费部署在魔搭，并受邀参加杭州线下颁奖。',
+      '所有完赛队伍均可获得 Datawhale × SGLang 联合参赛证书；进入初筛的队伍获赠社区周边；获奖作品可免费部署在魔搭，并受邀参加杭州线下颁奖。',
 
     prepTitle: '开赛前需要准备的 4 件事',
     prepLead: '请先扫码加入赛事企业微信群，然后在 1 月 4 日报名截止前和队友一起完成下面 4 步，确保开赛当天算力能顺利发放到位：',
@@ -304,7 +315,7 @@ const dict = {
       },
     ],
 
-    judgeTitle: 'Scoring, Deliverables & Prizes',
+    judgeTitle: 'Scoring & Deliverables',
     segmentsTitle: 'How the 100 points break down',
     segments: [
       { label: 'User value', pct: 35, track: 'Track 1' },
@@ -320,18 +331,26 @@ const dict = {
       { idx: '4', name: 'Dockerfile + weights (Track 2 only)', note: 'Built FROM the unified image with its digest specified' },
     ],
     awardsTitle: 'Six Awards & Perks',
+    awardGrand: {
+      tag: 'Grand Prize',
+      name: '1st Place',
+      rule: 'Highest total score',
+      cash: '¥8,000',
+      extra: 'one AMD 9700 graphics card',
+      fxLabel: 'AMD 9700 graphics card',
+    },
     awardsMain: [
-      { name: '1st Place', rule: 'Highest total score' },
-      { name: '2nd Place', rule: '2nd highest total score' },
-      { name: '3rd Place', rule: '3rd highest total score' },
+      { name: '2nd Place', rule: '2nd highest total score', prize: '¥5,000 + AMD credit' },
+      { name: '3rd Place', rule: '3rd highest total score', prize: '¥3,000 + AMD credit' },
     ],
+    awardsSpecialTitle: 'Special awards',
     awardsSpecial: [
-      { name: 'Best Application', rule: 'Top Track 1 score' },
-      { name: 'Best Inference Optimization', rule: 'Top Track 2 benchmark rank; valid SGLang issues/PRs add bonus' },
-      { name: 'Popular Award', rule: 'Live audience vote on demo day' },
+      { name: 'Best Application', rule: 'Top Track 1 score', prize: '¥5,000 + ModelScope points' },
+      { name: 'Best Inference Optimization', rule: 'Top Track 2 benchmark rank; valid SGLang issues/PRs add bonus', prize: '¥5,000 + ModelScope points' },
+      { name: 'Popular Award', rule: 'Live audience vote on demo day', prize: '¥3,000 + ModelScope points' },
     ],
     perks:
-      'Prize details will be announced soon. Every finishing team receives a Datawhale × SGLang certificate; screened teams receive community swag; winning projects get free deployment on ModelScope and an invite to the Hangzhou awards ceremony.',
+      'Every finishing team receives a Datawhale × SGLang certificate; screened teams receive community swag; winning projects get free deployment on ModelScope and an invite to the Hangzhou awards ceremony.',
 
     prepTitle: 'Getting Ready Before Jan 4',
     prepLead: 'Join the event WeCom group first, then complete these four steps with your teammates before registration closes on Jan 4 so your GPU can be provisioned smoothly for kickoff:',
@@ -373,15 +392,53 @@ const dict = {
 }
 
 const t = computed(() => (isEng ? dict.eng : dict.ch))
+
+const root = ref(null)
+let revealer = null
+let stopTilt = () => {}
+
+// Blocks marked .hk-reveal rise in the first time they scroll into view. Only
+// blocks below the fold are hidden, and only once this runs, so the page stays
+// fully visible without JavaScript.
+function startReveal() {
+  if (!('IntersectionObserver' in window)) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  revealer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.replace('is-wait', 'is-in')
+        revealer.unobserve(entry.target)
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  )
+  for (const el of root.value.querySelectorAll('.hk-reveal')) {
+    if (el.getBoundingClientRect().top < window.innerHeight) continue
+    el.classList.add('is-wait')
+    revealer.observe(el)
+  }
+}
+
+onMounted(() => {
+  if (!root.value) return
+  startReveal()
+  stopTilt = startTilt(root.value)
+})
+onBeforeUnmount(() => {
+  if (revealer) revealer.disconnect()
+  stopTilt()
+})
 </script>
 
 <template>
-  <div class="hk-landing">
+  <div ref="root" class="hk-landing">
     <!-- Hero -->
     <header class="hk-hero">
       <div class="hk-wrap">
         <div class="hk-hero__top">
           <span class="hk-hero__kicker">{{ t.kicker }}</span>
+          <HackathonThemeToggle :lang="lang" />
         </div>
 
         <div class="hk-hero__grid">
@@ -406,30 +463,32 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
             </dl>
           </div>
 
-          <aside class="hk-hero__aside">
-            <HackathonCountdown :lang="lang" />
-          </aside>
+          <div class="hk-hero__fx">
+            <HackathonParticles variant="hero" :lang="lang" />
+          </div>
+        </div>
+
+        <div class="hk-hero__countdown">
+          <HackathonCountdown :lang="lang" />
         </div>
       </div>
     </header>
 
     <!-- Organizers strip right under hero -->
-    <div class="hk-orgstrip">
-      <div class="hk-wrap">
-        <HackathonOrgs :lang="lang" compact />
-      </div>
+    <div class="hk-wrap">
+      <HackathonOrgs :lang="lang" compact />
     </div>
 
     <!-- Tracks -->
     <section class="hk-section">
       <div class="hk-wrap">
-        <div class="hk-head">
+        <div class="hk-head hk-reveal">
           <h2>{{ t.tracksTitle }}</h2>
           <p>{{ t.tracksLead }}</p>
         </div>
 
-        <div class="hk-tracks">
-          <article class="hk-track hk-track--primary">
+        <div class="hk-tracks hk-grid hk-grid--2 hk-reveal">
+          <article class="hk-track hk-float" data-tilt>
             <div class="hk-track__top">
               <span class="hk-track__tag">{{ t.track1.tag }}</span>
               <span class="hk-track__pct">{{ t.track1.weight }}</span>
@@ -439,7 +498,7 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
             <div class="hk-track__foot">{{ t.track1.breakdown }}</div>
           </article>
 
-          <article class="hk-track">
+          <article class="hk-track hk-float" data-tilt>
             <div class="hk-track__top">
               <span class="hk-track__tag">{{ t.track2.tag }}</span>
               <span class="hk-track__pct">{{ t.track2.weight }}</span>
@@ -453,13 +512,13 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
     </section>
 
     <!-- Compute spec + 3 hard rules -->
-    <section class="hk-section hk-section--alt">
+    <section class="hk-section">
       <div class="hk-wrap">
-        <div class="hk-head">
+        <div class="hk-head hk-reveal">
           <h2>{{ t.envTitle }}</h2>
         </div>
 
-        <div class="hk-env">
+        <div class="hk-env hk-grid hk-grid--2 hk-reveal">
           <div class="hk-spec">
             <div class="hk-panel-title">{{ t.envSpecTitle }}</div>
             <dl class="hk-spec__list">
@@ -489,12 +548,12 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
     <!-- Schedule table -->
     <section class="hk-section">
       <div class="hk-wrap">
-        <div class="hk-head">
+        <div class="hk-head hk-reveal">
           <h2>{{ t.scheduleTitle }}</h2>
           <p>{{ t.scheduleLead }}</p>
         </div>
 
-        <div class="hk-sched">
+        <div class="hk-sched hk-reveal">
           <div
             v-for="row in t.schedule"
             :key="row.date + row.phase"
@@ -509,15 +568,15 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
       </div>
     </section>
 
-    <!-- Scoring + Deliverables + Awards -->
-    <section class="hk-section hk-section--alt">
+    <!-- Scoring + Deliverables -->
+    <section class="hk-section">
       <div class="hk-wrap">
-        <div class="hk-head">
+        <div class="hk-head hk-reveal">
           <h2>{{ t.judgeTitle }}</h2>
         </div>
 
         <!-- 100% stacked bar -->
-        <div class="hk-seg">
+        <div class="hk-seg hk-reveal">
           <div class="hk-panel-title">{{ t.segmentsTitle }}</div>
           <div class="hk-seg__bar">
             <div
@@ -534,65 +593,91 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
           </div>
         </div>
 
-        <div class="hk-judge-grid">
-          <div class="hk-deliver">
-            <div class="hk-panel-title">{{ t.deliverTitle }}</div>
-            <ol class="hk-deliver__list">
-              <li v-for="d in t.deliverables" :key="d.idx">
-                <span class="hk-deliver__idx">{{ d.idx }}</span>
-                <div>
-                  <strong>{{ d.name }}</strong>
-                  <span>{{ d.note }}</span>
-                </div>
-              </li>
-            </ol>
-          </div>
+        <div class="hk-deliver hk-reveal">
+          <div class="hk-panel-title">{{ t.deliverTitle }}</div>
+          <ol class="hk-deliver__list hk-grid hk-grid--4">
+            <li v-for="d in t.deliverables" :key="d.idx" class="hk-deliver__item hk-float" data-tilt>
+              <span class="hk-deliver__idx">0{{ d.idx }}</span>
+              <strong>{{ d.name }}</strong>
+              <span class="hk-deliver__note">{{ d.note }}</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
 
-          <div class="hk-awards">
-            <div class="hk-panel-title">{{ t.awardsTitle }}</div>
-            <div class="hk-awards__cols">
-              <ul class="hk-awards__list">
-                <li v-for="(a, i) in t.awardsMain" :key="a.name">
-                  <HackathonAwardIcon :kind="mainIcons[i]" />
-                  <div>
-                    <strong>{{ a.name }}</strong>
-                    <span>{{ a.rule }}</span>
-                  </div>
-                </li>
-              </ul>
-              <ul class="hk-awards__list">
-                <li v-for="(a, i) in t.awardsSpecial" :key="a.name">
-                  <HackathonAwardIcon :kind="specialIcons[i]" />
-                  <div>
-                    <strong>{{ a.name }}</strong>
-                    <span>{{ a.rule }}</span>
-                  </div>
-                </li>
-              </ul>
+    <!-- Awards -->
+    <section class="hk-section hk-awards">
+      <div class="hk-wrap">
+        <div class="hk-head hk-reveal">
+          <h2>{{ t.awardsTitle }}</h2>
+        </div>
+
+        <!-- Grand prize: always dark, so the particle graphics card can glow. -->
+        <div class="hk-grand hk-reveal" data-tilt="2.5">
+          <div class="hk-grand__body">
+            <div class="hk-grand__head">
+              <HackathonAwardIcon kind="gold" />
+              <div>
+                <span class="hk-grand__tag">{{ t.awardGrand.tag }}</span>
+                <strong>{{ t.awardGrand.name }}</strong>
+                <span class="hk-grand__rule">{{ t.awardGrand.rule }}</span>
+              </div>
             </div>
-            <p class="hk-awards__perks">{{ t.perks }}</p>
+            <p class="hk-grand__prize">
+              <b>{{ t.awardGrand.cash }}</b>
+              <span><i>+</i>{{ t.awardGrand.extra }}</span>
+            </p>
+          </div>
+          <div class="hk-grand__fx">
+            <HackathonParticles variant="gpu" :lang="lang" />
+            <span class="hk-grand__fxcap">{{ t.awardGrand.fxLabel }}</span>
           </div>
         </div>
+
+        <ul class="hk-prizes hk-prizes--main hk-grid hk-grid--2 hk-reveal">
+          <li v-for="(a, i) in t.awardsMain" :key="a.name" class="hk-prize hk-float" data-tilt>
+            <HackathonAwardIcon :kind="mainIcons[i]" />
+            <div class="hk-prize__text">
+              <strong>{{ a.name }}</strong>
+              <span>{{ a.rule }}</span>
+            </div>
+            <em class="hk-prize__amount">{{ a.prize }}</em>
+          </li>
+        </ul>
+
+        <div class="hk-awards__sub">{{ t.awardsSpecialTitle }}</div>
+        <ul class="hk-prizes hk-prizes--special hk-grid hk-grid--3 hk-reveal">
+          <li v-for="(a, i) in t.awardsSpecial" :key="a.name" class="hk-prize hk-float" data-tilt>
+            <HackathonAwardIcon :kind="specialIcons[i]" />
+            <div class="hk-prize__text">
+              <strong>{{ a.name }}</strong>
+              <span>{{ a.rule }}</span>
+            </div>
+            <em class="hk-prize__amount">{{ a.prize }}</em>
+          </li>
+        </ul>
+        <p class="hk-awards__perks">{{ t.perks }}</p>
       </div>
     </section>
 
     <!-- 4 pre-kickoff steps + Q&A -->
     <section class="hk-section">
       <div class="hk-wrap">
-        <div class="hk-head">
+        <div class="hk-head hk-reveal">
           <h2>{{ t.prepTitle }}</h2>
           <p>{{ t.prepLead }}</p>
         </div>
 
-        <div class="hk-steps">
-          <div v-for="s in t.steps" :key="s.n" class="hk-step">
+        <div class="hk-steps hk-grid hk-grid--4 hk-reveal">
+          <div v-for="s in t.steps" :key="s.n" class="hk-step hk-float" data-tilt>
             <span class="hk-step__n">{{ s.n }}</span>
             <h3>{{ s.title }}</h3>
             <p>{{ s.desc }}</p>
           </div>
         </div>
 
-        <div class="hk-support">
+        <div class="hk-support hk-reveal">
           <div class="hk-support__main">
             <div class="hk-panel-title">{{ t.supportTitle }}</div>
             <dl class="hk-support__grid">

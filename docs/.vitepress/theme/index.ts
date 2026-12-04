@@ -6,6 +6,7 @@ import HackathonDocHeader from './components/HackathonDocHeader.vue'
 import HackathonLanding from './components/HackathonLanding.vue'
 import HackathonLangToggle from './components/HackathonLangToggle.vue'
 import HackathonOrgs from './components/HackathonOrgs.vue'
+import { useHackathonAppearance } from './useHackathonAppearance.js'
 import './custom.css'
 
 export default {
@@ -16,6 +17,9 @@ export default {
     h(DefaultTheme.Layout, null, {
       'nav-bar-content-after': () => h(HackathonLangToggle),
     }),
+  setup() {
+    useHackathonAppearance()
+  },
   enhanceApp({ app }) {
     app.component('HackathonCountdown', HackathonCountdown)
     app.component('HackathonDocHeader', HackathonDocHeader)
