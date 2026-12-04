@@ -161,18 +161,18 @@ The total score is a weighted sum of four dimensions, with user value carrying t
 
 The competition has 6 awards in total: 3 special awards plus the top three by total score.
 
-|Award|How it is decided|
-|---|---|
-|First place|1st by total score|
-|Second place|2nd by total score|
-|Third place|3rd by total score|
-|Best Application Award|Chosen by the main scoring criteria|
-|Best Inference Optimization Award|Ranked by the Track 2 benchmark, with valid issues or PRs earning bonus points|
-|Popularity Award|Voted by the audience of the final demos live stream|
+|Award|How it is decided|Prize|
+|---|---|---|
+|First place (grand prize)|1st by total score|RMB 8,000 + one AMD 9700 graphics card|
+|Second place|2nd by total score|RMB 5,000 + AMD credit|
+|Third place|3rd by total score|RMB 3,000 + AMD credit|
+|Best Application Award|Chosen by the main scoring criteria|RMB 5,000 + ModelScope points|
+|Best Inference Optimization Award|Ranked by the Track 2 benchmark, with valid issues or PRs earning bonus points|RMB 5,000 + ModelScope points|
+|Popularity Award|Voted by the audience of the final demos live stream|RMB 3,000 + ModelScope points|
 
 ### Prizes and Benefits
 
-- **Grand prizes**: Provided by AMD and ModelScope. [TBD: prize contents and quantities for each award]
+- **Cash and prizes**: The cash and prizes for each award are listed in the table above, provided by AMD and ModelScope.
 
 - **ModelScope benefits**: ModelScope also provides merchandise and Moli points; winning projects can be deployed on ModelScope for free.
 

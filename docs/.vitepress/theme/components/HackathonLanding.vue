@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import HackathonAwardIcon from './HackathonAwardIcon.vue'
+import HackathonParticles from './HackathonParticles.vue'
 
 const props = defineProps({
   lang: { type: String, default: 'ch' },
@@ -13,7 +14,7 @@ const computeHref = withBase(isEng ? '/eng/hackathon/compute' : '/ch/hackathon/c
 const qrSrc = withBase('/hackathon/wecom-qr.png')
 
 // Icons follow the order of awardsMain / awardsSpecial in both languages.
-const mainIcons = ['gold', 'silver', 'bronze']
+const mainIcons = ['silver', 'bronze']
 const specialIcons = ['app', 'speed', 'vote']
 
 const dict = {
@@ -143,18 +144,25 @@ const dict = {
       { idx: '4', name: 'Dockerfile + 模型权重（仅方向二）', note: 'Dockerfile 请基于统一镜像构建并写明 digest' },
     ],
     awardsTitle: '6 个奖项与参赛权益',
+    awardGrand: {
+      tag: '大奖',
+      name: '第一名',
+      rule: '总评分第 1',
+      cash: '¥8,000',
+      extra: 'AMD 9700 显卡一张',
+    },
     awardsMain: [
-      { name: '第一名', rule: '总评分第 1' },
-      { name: '第二名', rule: '总评分第 2' },
-      { name: '第三名', rule: '总评分第 3' },
+      { name: '第二名', rule: '总评分第 2', prize: '¥5,000 + AMD credit' },
+      { name: '第三名', rule: '总评分第 3', prize: '¥3,000 + AMD credit' },
     ],
+    awardsSpecialTitle: '特别奖项',
     awardsSpecial: [
-      { name: '最佳应用奖', rule: '按主线评分评选' },
-      { name: '最佳推理优化奖', rule: '按方向二 benchmark 排名，有效 issue / PR 加分' },
-      { name: '人气奖', rule: '路演直播观众投票' },
+      { name: '最佳应用奖', rule: '按主评分评选', prize: '¥5,000 + 魔搭积分' },
+      { name: '最佳推理优化奖', rule: '按方向二 benchmark 排名，有效的 issue / PR 加分', prize: '¥5,000 + 魔搭积分' },
+      { name: '人气奖', rule: '路演直播观众投票', prize: '¥3,000 + 魔搭积分' },
     ],
     perks:
-      '奖品详情将于近期公布。所有完赛队伍均可获得 Datawhale × SGLang 联合参赛证书；进入初筛的队伍获赠社区周边；获奖作品可免费部署在魔搭，并受邀参加杭州线下颁奖。',
+      '所有完赛队伍均可获得 Datawhale × SGLang 联合参赛证书；进入初筛的队伍获赠社区周边；获奖作品可免费部署在魔搭，并受邀参加杭州线下颁奖。',
 
     prepTitle: '开赛前需要准备的 4 件事',
     prepLead: '请先扫码加入赛事企业微信群，然后在 1 月 4 日报名截止前和队友一起完成下面 4 步，确保开赛当天算力能顺利发放到位：',
@@ -320,18 +328,25 @@ const dict = {
       { idx: '4', name: 'Dockerfile + weights (Track 2 only)', note: 'Built FROM the unified image with its digest specified' },
     ],
     awardsTitle: 'Six Awards & Perks',
+    awardGrand: {
+      tag: 'Grand Prize',
+      name: '1st Place',
+      rule: 'Highest total score',
+      cash: '¥8,000',
+      extra: 'one AMD 9700 graphics card',
+    },
     awardsMain: [
-      { name: '1st Place', rule: 'Highest total score' },
-      { name: '2nd Place', rule: '2nd highest total score' },
-      { name: '3rd Place', rule: '3rd highest total score' },
+      { name: '2nd Place', rule: '2nd highest total score', prize: '¥5,000 + AMD credit' },
+      { name: '3rd Place', rule: '3rd highest total score', prize: '¥3,000 + AMD credit' },
     ],
+    awardsSpecialTitle: 'Special awards',
     awardsSpecial: [
-      { name: 'Best Application', rule: 'Top Track 1 score' },
-      { name: 'Best Inference Optimization', rule: 'Top Track 2 benchmark rank; valid SGLang issues/PRs add bonus' },
-      { name: 'Popular Award', rule: 'Live audience vote on demo day' },
+      { name: 'Best Application', rule: 'Top Track 1 score', prize: '¥5,000 + ModelScope points' },
+      { name: 'Best Inference Optimization', rule: 'Top Track 2 benchmark rank; valid SGLang issues/PRs add bonus', prize: '¥5,000 + ModelScope points' },
+      { name: 'Popular Award', rule: 'Live audience vote on demo day', prize: '¥3,000 + ModelScope points' },
     ],
     perks:
-      'Prize details will be announced soon. Every finishing team receives a Datawhale × SGLang certificate; screened teams receive community swag; winning projects get free deployment on ModelScope and an invite to the Hangzhou awards ceremony.',
+      'Every finishing team receives a Datawhale × SGLang certificate; screened teams receive community swag; winning projects get free deployment on ModelScope and an invite to the Hangzhou awards ceremony.',
 
     prepTitle: 'Getting Ready Before Jan 4',
     prepLead: 'Join the event WeCom group first, then complete these four steps with your teammates before registration closes on Jan 4 so your GPU can be provisioned smoothly for kickoff:',
@@ -406,9 +421,13 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
             </dl>
           </div>
 
-          <aside class="hk-hero__aside">
-            <HackathonCountdown :lang="lang" />
-          </aside>
+          <div class="hk-hero__fx">
+            <HackathonParticles variant="hero" />
+          </div>
+        </div>
+
+        <div class="hk-hero__countdown">
+          <HackathonCountdown :lang="lang" />
         </div>
       </div>
     </header>
@@ -550,26 +569,42 @@ const t = computed(() => (isEng ? dict.eng : dict.ch))
 
           <div class="hk-awards">
             <div class="hk-panel-title">{{ t.awardsTitle }}</div>
-            <div class="hk-awards__cols">
-              <ul class="hk-awards__list">
-                <li v-for="(a, i) in t.awardsMain" :key="a.name">
-                  <HackathonAwardIcon :kind="mainIcons[i]" />
-                  <div>
-                    <strong>{{ a.name }}</strong>
-                    <span>{{ a.rule }}</span>
-                  </div>
-                </li>
-              </ul>
-              <ul class="hk-awards__list">
-                <li v-for="(a, i) in t.awardsSpecial" :key="a.name">
-                  <HackathonAwardIcon :kind="specialIcons[i]" />
-                  <div>
-                    <strong>{{ a.name }}</strong>
-                    <span>{{ a.rule }}</span>
-                  </div>
-                </li>
-              </ul>
+            <div class="hk-grand">
+              <HackathonAwardIcon kind="gold" />
+              <div class="hk-grand__body">
+                <div class="hk-grand__head">
+                  <span class="hk-grand__tag">{{ t.awardGrand.tag }}</span>
+                  <strong>{{ t.awardGrand.name }}</strong>
+                  <span class="hk-grand__rule">{{ t.awardGrand.rule }}</span>
+                </div>
+                <p class="hk-grand__prize">
+                  <b>{{ t.awardGrand.cash }}</b><i>+</i>{{ t.awardGrand.extra }}
+                </p>
+              </div>
             </div>
+
+            <ul class="hk-awards__list hk-awards__list--main">
+              <li v-for="(a, i) in t.awardsMain" :key="a.name">
+                <HackathonAwardIcon :kind="mainIcons[i]" />
+                <div>
+                  <strong>{{ a.name }}</strong>
+                  <em class="hk-awards__prize">{{ a.prize }}</em>
+                  <span>{{ a.rule }}</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="hk-awards__sub">{{ t.awardsSpecialTitle }}</div>
+            <ul class="hk-awards__list">
+              <li v-for="(a, i) in t.awardsSpecial" :key="a.name">
+                <HackathonAwardIcon :kind="specialIcons[i]" />
+                <div>
+                  <strong>{{ a.name }}</strong>
+                  <em class="hk-awards__prize">{{ a.prize }}</em>
+                  <span>{{ a.rule }}</span>
+                </div>
+              </li>
+            </ul>
             <p class="hk-awards__perks">{{ t.perks }}</p>
           </div>
         </div>

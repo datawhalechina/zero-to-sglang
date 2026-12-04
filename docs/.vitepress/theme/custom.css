@@ -231,11 +231,70 @@ a.hk-btn--primary:hover {
   font-weight: 600;
   color: var(--hk-accent-strong);
 }
+.hk-hero {
+  overflow: hidden;
+}
 .hk-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
-  gap: 44px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 32px;
+  align-items: stretch;
+}
+.hk-hero__main,
+.hk-hero__top,
+.hk-hero__countdown {
+  position: relative;
+  z-index: 1;
+}
+/* Particle figure: the right column of the hero on wide screens. */
+.hk-hero__fx {
+  position: relative;
+  min-height: 400px;
+  pointer-events: none;
+}
+.hk-particles {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hk-hero__fx .hk-particles {
+  position: absolute;
+  top: -64px;
+  left: -40px;
+  width: calc(100% + 100px);
+  height: calc(100% + 76px);
+}
+.hk-hero__countdown {
+  margin-top: 36px;
+}
+@media (min-width: 961px) {
+  /* As a full-width band the countdown puts the clock beside the milestones. */
+  .hk-hero__countdown .hk-cd {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas: 'top steps' 'clock steps';
+    grid-template-rows: auto 1fr;
+    column-gap: 28px;
+    align-items: start;
+    background: rgba(12, 14, 20, 0.55);
+    backdrop-filter: blur(6px);
+  }
+  .hk-hero__countdown .hk-cd__top {
+    grid-area: top;
+  }
+  .hk-hero__countdown .hk-cd__clock {
+    grid-area: clock;
+  }
+  .hk-hero__countdown .hk-cd__steps {
+    grid-area: steps;
+    margin: 0;
+    padding-left: 28px;
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .hk-hero__countdown .hk-cd__steps li:first-child {
+    padding-top: 0;
+  }
 }
 .hk-hero h1 {
   margin: 0 0 16px;
@@ -732,11 +791,6 @@ a.hk-btn--primary:hover {
   font-size: 12.5px;
   color: var(--hk-muted);
 }
-.hk-awards__cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
 .hk-awards__list {
   margin: 0;
   padding: 0;
@@ -828,6 +882,135 @@ a.hk-btn--primary:hover {
   display: block;
   margin-top: 2px;
   font-size: 12.5px;
+  color: var(--hk-muted);
+}
+.hk-awards__list--main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+.hk-awards__list--main li {
+  border-bottom: 0;
+}
+.hk-awards__prize {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--hk-mono);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--hk-accent);
+}
+.dark .hk-awards__prize {
+  color: var(--hk-accent-strong);
+}
+.hk-awards__sub {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hk-border);
+  font-family: var(--hk-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--hk-muted);
+}
+/* Grand prize: the one card in the block that is meant to stand out. */
+.hk-grand {
+  --gold: #c88a04;
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 18px 20px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: 8px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--gold) 18%, transparent),
+    color-mix(in srgb, var(--hk-accent) 9%, transparent) 62%,
+    transparent
+  );
+  box-shadow: 0 14px 34px -22px color-mix(in srgb, var(--gold) 90%, transparent);
+}
+.dark .hk-grand {
+  --gold: #f0b429;
+}
+.hk-grand::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 34%;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--gold) 26%, transparent), transparent);
+  transform: skewX(-18deg);
+  animation: hk-grand-sheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes hk-grand-sheen {
+  0%,
+  55% {
+    left: -40%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hk-grand::after {
+    display: none;
+  }
+}
+.hk-grand .hk-award-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+}
+.hk-grand .hk-award-icon svg {
+  width: 40px;
+  height: 40px;
+}
+.hk-grand__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.hk-grand__tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--gold);
+  font-family: var(--hk-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #1a1204;
+}
+.hk-grand__head strong {
+  font-size: 16px;
+}
+.hk-grand__rule {
+  font-size: 12.5px;
+  color: var(--hk-muted);
+}
+.hk-grand__prize {
+  margin: 8px 0 0;
+  font-size: clamp(19px, 2.2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--hk-text);
+}
+.hk-grand__prize b {
+  color: var(--gold);
+}
+.hk-grand__prize i {
+  margin: 0 0.38em;
+  font-style: normal;
+  font-weight: 600;
   color: var(--hk-muted);
 }
 .hk-awards__perks {
@@ -984,6 +1167,25 @@ a.hk-btn--primary:hover {
     radial-gradient(520px 260px at 14% 0%, var(--hk-hero-glow), transparent 70%),
     linear-gradient(180deg, var(--hk-hero-bg) 0%, var(--hk-hero-bg-2) 100%);
 }
+.vp-doc .hk-dochero {
+  position: relative;
+  overflow: hidden;
+}
+.vp-doc .hk-dochero > :not(.hk-dochero__fx) {
+  position: relative;
+  z-index: 1;
+}
+/* Small pyramid in the empty space to the right of the title. */
+.hk-dochero__fx {
+  position: absolute;
+  top: -22px;
+  right: -18px;
+  width: min(48%, 320px);
+  height: 196px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
+  mask-image: linear-gradient(90deg, transparent, #000 38%);
+}
 .vp-doc .hk-dochero h1 {
   margin: 0 0 14px;
   font-size: clamp(28px, 4.4vw, 40px);
@@ -1019,6 +1221,26 @@ a.hk-btn--primary:hover {
 
 /* ---------------------------------------------------------------- responsive */
 @media (max-width: 960px) {
+  .hk-hero__fx {
+    position: absolute;
+    top: 0;
+    right: -60px;
+    z-index: 0;
+    width: min(92vw, 520px);
+    height: 360px;
+    min-height: 0;
+    opacity: 0.55;
+    -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 60%);
+    mask-image: linear-gradient(90deg, transparent 4%, #000 60%);
+  }
+  .hk-hero__fx .hk-particles {
+    position: static;
+    width: 100%;
+    height: 100%;
+  }
+  .hk-hero__countdown {
+    margin-top: 28px;
+  }
   .hk-hero__grid,
   .hk-env,
   .hk-judge-grid,
@@ -1048,6 +1270,22 @@ a.hk-btn--primary:hover {
   .vp-doc .hk-dochero {
     padding: 24px 18px 22px;
   }
+  .hk-dochero__fx {
+    width: 78%;
+    opacity: 0.5;
+  }
+  .hk-awards__list--main {
+    grid-template-columns: 1fr;
+  }
+  .hk-grand {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 14px;
+  }
+  .hk-grand .hk-award-icon {
+    width: 48px;
+    height: 48px;
+  }
   /* One column: every fact but the last keeps its divider, on the dark hero. */
   .hk-facts .hk-facts__item {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -1057,7 +1295,6 @@ a.hk-btn--primary:hover {
   }
   .hk-tracks,
   .hk-facts,
-  .hk-awards__cols,
   .hk-support__grid,
   .hk-orgs__grid,
   .hk-steps {
