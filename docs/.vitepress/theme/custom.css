@@ -1543,3 +1543,155 @@ a.hk-btn--primary:hover {
     height: auto;
   }
 }
+
+/* ==========================================================================
+   Image click-to-zoom lightbox (issue #125)
+   ========================================================================== */
+
+.vp-doc img:not([data-no-zoom]):not(.no-zoom) {
+  cursor: zoom-in;
+}
+.vp-doc a img,
+.hk-page img,
+.vp-doc .hk-dochero img,
+.vp-doc .hk-orgs img,
+.vp-doc .hk-support img,
+.vp-doc .hk-qr-inline img {
+  cursor: auto;
+}
+
+.img-zoom__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 14, 20, 0.88);
+  backdrop-filter: blur(4px);
+  user-select: none;
+  touch-action: none;
+}
+
+.img-zoom__stage {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 56px 24px 64px;
+}
+
+.img-zoom__img {
+  max-width: 92vw;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  transition: transform 0.14s ease-out;
+  cursor: zoom-in;
+  will-change: transform;
+}
+.img-zoom__img.is-zoomed {
+  cursor: grab;
+}
+.img-zoom__img.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.img-zoom__toolbar {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 202;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(20, 24, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.img-zoom__btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #f3f4f6;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.img-zoom__btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.img-zoom__btn:focus-visible {
+  outline: 2px solid var(--hk-accent);
+  outline-offset: 1px;
+}
+.img-zoom__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.img-zoom__pct {
+  min-width: 54px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+.img-zoom__sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.img-zoom__footer {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 202;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: min(90vw, 720px);
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: rgba(20, 24, 34, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+.img-zoom__caption {
+  color: #f3f4f6;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.img-zoom__hint {
+  color: #9ca3af;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.img-zoom-fade-enter-active,
+.img-zoom-fade-leave-active {
+  transition: opacity 0.16s ease;
+}
+.img-zoom-fade-enter-from,
+.img-zoom-fade-leave-to {
+  opacity: 0;
+}
