@@ -5,7 +5,7 @@ description: AMD Radeon PRO W7900D compute allocation, ADP registration, RC acti
 
 <HackathonDocHeader lang="eng" kind="compute" />
 
-> Last updated: 2026-12-01 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
+> Last updated: 2026-12-05 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
 
 
 ## I. At a Glance
@@ -19,7 +19,7 @@ From January 11 to January 15, each team has exclusive use of one AMD Radeon PRO
 |Availability|Allocated at the start of the competition on January 11 (Monday), until 24:00 on January 15 (Friday); available all day, no need to shut down|
 |Who receives it|The team lead's ADP account|
 |Runtime environment|The unified SGLang image provided by AMD|
-|Recommended models|Qwen3.8-27B and DaisyRose-27B, downloaded from ModelScope and deployed on a single card after quantization|
+|Recommended models|Qwen4-35B and DaisyRose-27B, downloaded from ModelScope and deployed on a single card after quantization|
 |Expiration|Released at 24:00 on January 15; all data on the instance is wiped|
 |Provider|Compute is provided by AMD|
 
@@ -74,7 +74,7 @@ After the competition starts on January 11, AMD allocates compute in one batch t
 
 4. **Start the unified SGLang image.** How to start it is covered in the "Kickoff Tutorial", published before January 4. [TBD: "Kickoff Tutorial" link]
 
-5. **Download models from ModelScope.** Qwen3.8-27B and DaisyRose-27B are recommended, deployed on a single card after quantization.
+5. **Download models from ModelScope.** Qwen4-35B and DaisyRose-27B are recommended, deployed on a single card after quantization.
 
 6. **Get a small model running and check in.** Complete the Day 1 check-in using the check-in script provided by the organizing committee.
 

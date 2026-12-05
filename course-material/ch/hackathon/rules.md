@@ -5,7 +5,7 @@ description: SGLang × Datawhale × AMD × 魔搭社区黑客松完整赛事规�
 
 <HackathonDocHeader lang="ch" kind="rules" />
 
-> 最后更新：2026-12-01（北京时间）。规则如有调整，以本页与赛事群公告为准；文中「【待补充】」入口将在确认后补齐。
+> 最后更新：2026-12-05（北京时间）。规则如有调整，以本页与赛事群公告为准；文中「【待补充】」入口将在确认后补齐。
 
 
 ## 一、赛事简介
@@ -15,7 +15,7 @@ description: SGLang × Datawhale × AMD × 魔搭社区黑客松完整赛事规�
 |项目|内容|
 |---|---|
 |名称|SGLang × Datawhale × AMD × 魔搭社区 黑客松「Build on SGLang」|
-|组织方|SGLang、Datawhale；算力赞助：AMD；合作社区：魔搭 ModelScope|
+|组织方|SGLang、Datawhale；算力赞助：AMD；技术合作社区：魔搭 ModelScope|
 |形式|线上，连续 7 天|
 |比赛时间|2027 年 1 月 11 日（周一）至 1 月 17 日（周日）|
 |报名时间|2026 年 12 月 12 日至 2027 年 1 月 4 日|
@@ -91,7 +91,7 @@ description: SGLang × Datawhale × AMD × 魔搭社区黑客松完整赛事规�
 
 - **镜像**：AMD 提供统一的 SGLang 镜像，所有队伍和方向二 benchmark 都以它为基准。
 
-- **模型**：推荐 Qwen3.8-27B 和 DaisyRose-27B，从魔搭下载，量化后单卡部署。量化格式随《开赛教学》公布。
+- **模型**：推荐 Qwen4-35B 和 DaisyRose-27B，从魔搭下载，量化后单卡部署。量化格式随《开赛教学》公布。
 
 - **回收**：1 月 15 日 24:00 算力释放，实例上的数据全部清空，请提前备份代码和权重。
 
@@ -169,6 +169,12 @@ description: SGLang × Datawhale × AMD × 魔搭社区黑客松完整赛事规�
 |最佳应用奖|按主评分评选|5,000 元 + 魔搭积分|
 |最佳推理优化奖|按方向二 benchmark 排名，有效的 issue 或 PR 加分|5,000 元 + 魔搭积分|
 |人气奖|路演直播观众投票|3,000 元 + 魔搭积分|
+
+### 最佳推理优化奖的评选
+
+最佳推理优化奖按方向二 benchmark 的排名评出，向 SGLang 提交的有效 issue 或 PR 加分。
+
+方向二 benchmark（1/16）：组委会用你提交的 Dockerfile 构建镜像，用 bench_serving 和未公开的 prompt 集测性能，用 sgl-eval 测精度（GSM8K + MMLU，1000 题）。精度比基准掉 2 点，得分扣 50%；掉 5 点，得分扣完；落在临界区间的会复测。benchmark 脚本、参数和 sgl-eval preset 随《开赛教学》在 1 月 4 日前公布，以公布版本为准。
 
 ### 奖品与权益
 

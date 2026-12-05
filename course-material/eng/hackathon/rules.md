@@ -5,7 +5,7 @@ description: Complete event rules for the SGLang × Datawhale × AMD × ModelSco
 
 <HackathonDocHeader lang="eng" kind="rules" />
 
-> Last updated: 2026-12-01 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
+> Last updated: 2026-12-05 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
 
 
 ## I. Event Overview
@@ -15,7 +15,7 @@ description: Complete event rules for the SGLang × Datawhale × AMD × ModelSco
 |Item|Details|
 |---|---|
 |Name|SGLang × Datawhale × AMD × ModelScope Hackathon "Build on SGLang"|
-|Organizers|SGLang and Datawhale; compute sponsored by AMD; partner community: ModelScope|
+|Organizers|SGLang and Datawhale; compute sponsored by AMD; technical community partner: ModelScope|
 |Format|Online, 7 consecutive days|
 |Competition dates|January 11, 2027 (Monday) to January 17 (Sunday)|
 |Registration period|December 12, 2026 to January 4, 2027|
@@ -91,7 +91,7 @@ Each team has exclusive use of one AMD Radeon PRO W7900D (48GB VRAM), available 
 
 - **Image**: AMD provides a unified SGLang image, which is the baseline for all teams and for the Track 2 benchmark.
 
-- **Models**: Qwen3.8-27B and DaisyRose-27B are recommended, downloaded from ModelScope and deployed on a single card after quantization. The quantization format will be announced with the "Kickoff Tutorial".
+- **Models**: Qwen4-35B and DaisyRose-27B are recommended, downloaded from ModelScope and deployed on a single card after quantization. The quantization format will be announced with the "Kickoff Tutorial".
 
 - **Reclamation**: At 24:00 on January 15, compute is released and all data on the instance is wiped, so back up your code and weights in advance.
 
@@ -169,6 +169,12 @@ The competition has 6 awards in total: 3 special awards plus the top three by to
 |Best Application Award|Chosen by the main scoring criteria|RMB 5,000 + ModelScope points|
 |Best Inference Optimization Award|Ranked by the Track 2 benchmark, with valid issues or PRs earning bonus points|RMB 5,000 + ModelScope points|
 |Popularity Award|Voted by the audience of the final demos live stream|RMB 3,000 + ModelScope points|
+
+### How the Best Inference Optimization Award Is Decided
+
+The Best Inference Optimization Award goes to the top team in the Track 2 benchmark ranking, with valid issues or PRs submitted to SGLang earning bonus points.
+
+Track 2 benchmark (1/16): The organizing committee builds an image from your submitted Dockerfile, measures performance with bench_serving and an unpublished prompt set, and measures accuracy with sgl-eval (GSM8K + MMLU, 1,000 questions). A 2-point drop in accuracy from the baseline reduces the score by 50%; a 5-point drop reduces it to zero; results near the thresholds are retested. The benchmark scripts, parameters, and sgl-eval preset will be published with the "Kickoff Tutorial" before January 4, and the published version is authoritative.
 
 ### Prizes and Benefits
 

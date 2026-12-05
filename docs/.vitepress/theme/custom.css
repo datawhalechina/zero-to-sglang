@@ -669,12 +669,12 @@ a.hk-btn--primary:hover {
   height: 38px;
 }
 .hk-org__logo img {
-  max-width: 140px;
+  max-width: min(140px, 100%);
   max-height: 34px;
   object-fit: contain;
 }
 .hk-org__img--wide {
-  max-width: 175px !important;
+  max-width: min(175px, 100%) !important;
 }
 .hk-org__img--dark {
   display: none;
