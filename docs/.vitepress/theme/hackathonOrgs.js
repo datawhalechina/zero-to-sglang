@@ -38,7 +38,7 @@ export function hackathonOrgs(isEng) {
     {
       key: 'modelscope',
       name: 'ModelScope',
-      role: isEng ? 'Community partner' : '合作社区',
+      role: isEng ? 'Technical community partner' : '技术合作社区',
       light: `${modelscope}.svg`,
       dark: `${modelscope}-dark.svg`,
       // The single-line wordmark reads better as particles, in both languages.

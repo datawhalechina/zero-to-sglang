@@ -228,6 +228,7 @@ export default defineConfig({
   ignoreDeadLinks: true,
 
   head: [
+    ['link', { rel: 'icon', type: 'image/png', href: `${base}favicon.png` }],
     ['meta', { name: 'theme-color', content: '#2563eb' }],
     // Hackathon pages default to dark; runs before VitePress reads the stored theme.
     ['script', {}, hackathonAppearanceScript],
