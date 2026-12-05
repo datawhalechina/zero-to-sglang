@@ -163,7 +163,7 @@ The competition has 6 awards in total: 3 special awards plus the top three by to
 
 |Award|How it is decided|Prize|
 |---|---|---|
-|First place (grand prize)|1st by total score|RMB 8,000 + one AMD 9700 graphics card|
+|First place (grand prize)|1st by total score|RMB 8,000 + AMD Radeon™ RX 9070 XT 16GB graphics card (the prize actually awarded prevails)|
 |Second place|2nd by total score|RMB 5,000 + AMD credit|
 |Third place|3rd by total score|RMB 3,000 + AMD credit|
 |Best Application Award|Chosen by the main scoring criteria|RMB 5,000 + ModelScope points|

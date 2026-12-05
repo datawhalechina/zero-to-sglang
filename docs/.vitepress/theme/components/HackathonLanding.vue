@@ -151,8 +151,10 @@ const dict = {
       name: '第一名',
       rule: '总评分第 1',
       cash: '¥8,000',
-      extra: 'AMD 9700 显卡一张',
-      fxLabel: 'AMD 9700 显卡',
+      // \u00a0 keeps the model name on one line when the prize wraps.
+      extra: 'AMD Radeon™ RX\u00a09070\u00a0XT\u00a016GB\u00a0显卡',
+      note: '奖品以实际发放为准',
+      fxLabel: 'Radeon™ RX 9070 XT 16GB',
     },
     awardsMain: [
       { name: '第二名', rule: '总评分第 2', prize: '¥5,000 + AMD credit' },
@@ -336,8 +338,9 @@ const dict = {
       name: '1st Place',
       rule: 'Highest total score',
       cash: '¥8,000',
-      extra: 'one AMD 9700 graphics card',
-      fxLabel: 'AMD 9700 graphics card',
+      extra: 'AMD Radeon™ RX\u00a09070\u00a0XT\u00a016GB graphics card',
+      note: 'The prize actually awarded prevails.',
+      fxLabel: 'Radeon™ RX 9070 XT 16GB',
     },
     awardsMain: [
       { name: '2nd Place', rule: '2nd highest total score', prize: '¥5,000 + AMD credit' },
@@ -628,6 +631,7 @@ onBeforeUnmount(() => {
               <b>{{ t.awardGrand.cash }}</b>
               <span><i>+</i>{{ t.awardGrand.extra }}</span>
             </p>
+            <p class="hk-grand__note">{{ t.awardGrand.note }}</p>
           </div>
           <div class="hk-grand__fx">
             <HackathonParticles variant="gpu" :lang="lang" />
