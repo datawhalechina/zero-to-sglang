@@ -17,7 +17,11 @@ const qrSrc = withBase('/hackathon/wecom-qr.png')
 
 // Icons follow the order of awardsMain / awardsSpecial in both languages.
 const mainIcons = ['silver', 'bronze']
-const specialIcons = ['app', 'speed', 'vote']
+const specialIcons = ['app', 'vote']
+// Bar heights (%) of the benchmark chart on the optimization award: a flat
+// baseline, then the climb. Decorative, not measured data.
+const optBars = [30, 34, 31, 36, 33, 44, 52, 49, 60, 66, 63, 74, 82, 79, 90, 100]
+const OPT_BASELINE_BARS = 5
 
 const dict = {
   ch: {
@@ -157,14 +161,21 @@ const dict = {
       fxLabel: 'Radeon™ RX 9070 XT 16GB',
     },
     awardsMain: [
-      { name: '第二名', rule: '总评分第 2', prize: '¥5,000 + AMD credit' },
-      { name: '第三名', rule: '总评分第 3', prize: '¥3,000 + AMD credit' },
+      { name: '第二名', rule: '总评分第 2', prize: '¥5,000 + AMD 开发者云积分' },
+      { name: '第三名', rule: '总评分第 3', prize: '¥3,000 + AMD 开发者云积分' },
     ],
     awardsSpecialTitle: '特别奖项',
+    awardOpt: {
+      tag: '方向二 · 推理优化',
+      name: '最佳推理优化奖',
+      rule: '按方向二 benchmark 排名，有效的 issue / PR 加分',
+      cash: '¥5,000',
+      extras: ['AMD 开发者云积分', '魔搭魔粒'],
+      fxLabel: 'bench_serving · sgl-eval',
+    },
     awardsSpecial: [
-      { name: '最佳应用奖', rule: '评委单独评选：场景真实、解决痛点、可立即上线、使用前景强', prize: '¥5,000 + 魔搭积分' },
-      { name: '最佳推理优化奖', rule: '按方向二 benchmark 排名，有效的 issue / PR 加分', prize: '¥5,000 + 魔搭积分' },
-      { name: '人气奖', rule: '路演直播观众投票', prize: '¥3,000 + 魔搭积分' },
+      { name: '最佳应用奖', rule: '评委单独评选：场景真实、解决痛点、可立即上线、使用前景强', prize: '¥5,000 + 魔搭魔粒' },
+      { name: '人气奖', rule: '路演直播观众投票', prize: '¥3,000 + 魔搭魔粒' },
     ],
     perks:
       '所有完赛队伍均可获得 Datawhale × SGLang 联合参赛证书；进入初筛的队伍获赠社区周边；获奖作品可免费部署在魔搭，并受邀参加杭州线下颁奖。',
@@ -343,14 +354,21 @@ const dict = {
       fxLabel: 'Radeon™ RX 9070 XT 16GB',
     },
     awardsMain: [
-      { name: '2nd Place', rule: '2nd highest total score', prize: '¥5,000 + AMD credit' },
-      { name: '3rd Place', rule: '3rd highest total score', prize: '¥3,000 + AMD credit' },
+      { name: '2nd Place', rule: '2nd highest total score', prize: '¥5,000 + AMD Developer Cloud credits' },
+      { name: '3rd Place', rule: '3rd highest total score', prize: '¥3,000 + AMD Developer Cloud credits' },
     ],
     awardsSpecialTitle: 'Special awards',
+    awardOpt: {
+      tag: 'Track 2 · Optimization',
+      name: 'Best Inference Optimization',
+      rule: 'Top Track 2 benchmark rank; valid SGLang issues/PRs add bonus',
+      cash: '¥5,000',
+      extras: ['AMD Developer Cloud credits', 'ModelScope Moli points'],
+      fxLabel: 'bench_serving · sgl-eval',
+    },
     awardsSpecial: [
-      { name: 'Best Application', rule: 'Judged separately: real scenario, real pain point, ready to go live, strong adoption prospects', prize: '¥5,000 + ModelScope points' },
-      { name: 'Best Inference Optimization', rule: 'Top Track 2 benchmark rank; valid SGLang issues/PRs add bonus', prize: '¥5,000 + ModelScope points' },
-      { name: 'Popular Award', rule: 'Live audience vote on demo day', prize: '¥3,000 + ModelScope points' },
+      { name: 'Best Application', rule: 'Judged separately: real scenario, real pain point, ready to go live, strong adoption prospects', prize: '¥5,000 + ModelScope Moli points' },
+      { name: 'Popular Award', rule: 'Live audience vote on demo day', prize: '¥3,000 + ModelScope Moli points' },
     ],
     perks:
       'Every finishing team receives a Datawhale × SGLang certificate; screened teams receive community swag; winning projects get free deployment on ModelScope and an invite to the Hangzhou awards ceremony.',
@@ -651,7 +669,38 @@ onBeforeUnmount(() => {
         </ul>
 
         <div class="hk-awards__sub">{{ t.awardsSpecialTitle }}</div>
-        <ul class="hk-prizes hk-prizes--special hk-grid hk-grid--3 hk-reveal">
+
+        <!-- Optimization award: the featured special award, with a benchmark chart. -->
+        <div class="hk-opt hk-reveal" data-tilt="2.5">
+          <div class="hk-opt__body">
+            <div class="hk-opt__head">
+              <HackathonAwardIcon kind="speed" />
+              <div>
+                <span class="hk-opt__tag">{{ t.awardOpt.tag }}</span>
+                <strong>{{ t.awardOpt.name }}</strong>
+                <span class="hk-opt__rule">{{ t.awardOpt.rule }}</span>
+              </div>
+            </div>
+            <p class="hk-opt__prize">
+              <b>{{ t.awardOpt.cash }}</b>
+              <span v-for="extra in t.awardOpt.extras" :key="extra"><i>+</i>{{ extra }}</span>
+            </p>
+          </div>
+          <div class="hk-opt__fx" aria-hidden="true">
+            <div class="hk-opt__bars">
+              <i
+                v-for="(h, n) in optBars"
+                :key="n"
+                :class="{ 'is-base': n < OPT_BASELINE_BARS }"
+                :style="{ '--h': h, '--i': n }"
+              ></i>
+              <span class="hk-opt__base">baseline</span>
+            </div>
+            <span class="hk-opt__fxcap">{{ t.awardOpt.fxLabel }}</span>
+          </div>
+        </div>
+
+        <ul class="hk-prizes hk-prizes--special hk-grid hk-grid--2 hk-reveal">
           <li v-for="(a, i) in t.awardsSpecial" :key="a.name" class="hk-prize hk-float" data-tilt>
             <HackathonAwardIcon :kind="specialIcons[i]" />
             <div class="hk-prize__text">

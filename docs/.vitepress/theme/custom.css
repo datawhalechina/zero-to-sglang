@@ -353,6 +353,7 @@ a.hk-btn--primary:hover {
 /* Engineering grid, brightest behind the figure and gone at the edges. */
 .hk-hero::before,
 .hk-grand::before,
+.hk-opt::before,
 .hk-footer::before {
   content: '';
   position: absolute;
@@ -1226,6 +1227,179 @@ a.hk-btn--primary:hover {
 .hk-landing .hk-awards__sub + .hk-prizes {
   margin-top: 12px;
 }
+
+/* The featured special award: always dark like the grand prize, in the accent
+   colour, with a benchmark chart where the grand prize has its graphics card. */
+.hk-opt {
+  --hk-card: #14161f;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  min-height: 214px;
+  margin-top: 12px;
+  padding: 30px 36px;
+  overflow: hidden;
+  border: 1px solid rgba(249, 115, 22, 0.5);
+  border-radius: 14px;
+  background:
+    radial-gradient(460px 260px at 100% 100%, rgba(249, 115, 22, 0.22), transparent 70%),
+    radial-gradient(380px 220px at 0% 0%, rgba(249, 115, 22, 0.1), transparent 70%),
+    linear-gradient(135deg, var(--hk-hero-bg), #151926);
+  box-shadow:
+    0 0 0 1px rgba(249, 115, 22, 0.1),
+    0 30px 56px -38px rgba(249, 115, 22, 0.7);
+  color: #f3f4f6;
+}
+.hk-landing .hk-opt + .hk-prizes {
+  margin-top: 16px;
+}
+.hk-opt__body {
+  position: relative;
+  z-index: 1;
+}
+.hk-opt__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hk-opt .hk-award-icon {
+  --aw: var(--hk-accent-strong);
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 11px;
+  background: rgba(249, 115, 22, 0.14);
+}
+.hk-opt .hk-award-icon svg {
+  width: 34px;
+  height: 34px;
+}
+.hk-opt__tag {
+  display: table;
+  margin-bottom: 7px;
+  padding: 2px 10px;
+  border: 1px solid rgba(249, 115, 22, 0.6);
+  border-radius: 999px;
+  font-family: var(--hk-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fdba74;
+}
+.hk-opt__head strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+}
+.hk-opt__rule {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+.hk-landing .hk-opt__prize {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 18px;
+  margin: 22px 0 0;
+  line-height: 1.1;
+}
+.hk-opt__prize b {
+  flex: 0 0 100%;
+  font-size: clamp(42px, 5.2vw, 62px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--hk-accent-strong);
+  text-shadow: 0 6px 26px rgba(249, 115, 22, 0.4);
+}
+.hk-opt__prize span {
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 800;
+  white-space: nowrap;
+  color: #fff;
+}
+.hk-opt__prize i {
+  margin-right: 0.35em;
+  font-style: normal;
+  color: var(--hk-accent-strong);
+}
+/* The benchmark chart: grey baseline bars, then the climb. */
+.hk-opt__fx {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: stretch;
+  min-height: 150px;
+  pointer-events: none;
+}
+.hk-opt__bars {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 136px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.hk-opt__bars i {
+  flex: 1;
+  height: calc(var(--h) * 1%);
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, #fdba74, #f97316 45%, rgba(249, 115, 22, 0.22));
+  box-shadow: 0 0 14px rgba(249, 115, 22, 0.35);
+  transform-origin: bottom;
+  animation: hk-opt-rise 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 90ms);
+}
+.hk-opt__bars i.is-base {
+  background: linear-gradient(180deg, rgba(150, 160, 178, 0.75), rgba(150, 160, 178, 0.16));
+  box-shadow: none;
+}
+.hk-opt__bars::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 37%;
+  left: 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.34);
+}
+.hk-opt__base {
+  position: absolute;
+  bottom: calc(37% + 5px);
+  left: 0;
+  font-family: var(--hk-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
+}
+.hk-opt__fxcap {
+  margin-top: 9px;
+  font-family: var(--hk-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: rgba(253, 186, 116, 0.82);
+}
+@keyframes hk-opt-rise {
+  0%,
+  100% {
+    transform: scaleY(0.86);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hk-opt__bars i {
+    animation: none;
+  }
+}
 .hk-landing .hk-awards__perks {
   max-width: 820px;
   margin: 22px 0 0;
@@ -1459,8 +1633,7 @@ a.hk-btn--primary:hover {
   .hk-hero__countdown {
     margin-top: 28px;
   }
-  .hk-env,
-  .hk-prizes--special {
+  .hk-env {
     grid-template-columns: 1fr;
   }
   .hk-orgs__grid,
@@ -1488,6 +1661,7 @@ a.hk-btn--primary:hover {
   }
   .hk-tracks,
   .hk-prizes--main,
+  .hk-prizes--special,
   .hk-steps,
   .hk-deliver__list,
   .hk-facts,
@@ -1498,6 +1672,23 @@ a.hk-btn--primary:hover {
   .hk-support__qr {
     border-top: 1px solid var(--hk-border);
     border-left: 0;
+  }
+  /* The optimization award stacks the same way, chart below the words. */
+  .hk-opt {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    min-height: 0;
+    padding: 24px 20px 22px;
+  }
+  .hk-opt__fx {
+    min-height: 0;
+  }
+  .hk-opt__bars {
+    height: 96px;
+  }
+  .hk-opt .hk-award-icon {
+    width: 48px;
+    height: 48px;
   }
   /* Grand prize stacks: the words, then the graphics card below them. */
   .hk-grand {
