@@ -162,7 +162,7 @@ const dict = {
     ],
     awardsSpecialTitle: '特别奖项',
     awardsSpecial: [
-      { name: '最佳应用奖', rule: '按主评分评选', prize: '¥5,000 + 魔搭积分' },
+      { name: '最佳应用奖', rule: '评委单独评选：场景真实、解决痛点、可立即上线、使用前景强', prize: '¥5,000 + 魔搭积分' },
       { name: '最佳推理优化奖', rule: '按方向二 benchmark 排名，有效的 issue / PR 加分', prize: '¥5,000 + 魔搭积分' },
       { name: '人气奖', rule: '路演直播观众投票', prize: '¥3,000 + 魔搭积分' },
     ],
@@ -348,7 +348,7 @@ const dict = {
     ],
     awardsSpecialTitle: 'Special awards',
     awardsSpecial: [
-      { name: 'Best Application', rule: 'Top Track 1 score', prize: '¥5,000 + ModelScope points' },
+      { name: 'Best Application', rule: 'Judged separately: real scenario, real pain point, ready to go live, strong adoption prospects', prize: '¥5,000 + ModelScope points' },
       { name: 'Best Inference Optimization', rule: 'Top Track 2 benchmark rank; valid SGLang issues/PRs add bonus', prize: '¥5,000 + ModelScope points' },
       { name: 'Popular Award', rule: 'Live audience vote on demo day', prize: '¥3,000 + ModelScope points' },
     ],

@@ -5,7 +5,7 @@ description: Complete event rules for the SGLang × Datawhale × AMD × ModelSco
 
 <HackathonDocHeader lang="eng" kind="rules" />
 
-> Last updated: 2026-12-05 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
+> Last updated: 2026-12-07 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
 
 
 ## I. Event Overview
@@ -148,14 +148,56 @@ Judges are core authors of zero-to-sglang and AMD experts.
 
 ## VIII. Scoring Criteria
 
-The total score is a weighted sum of four dimensions, with user value carrying the highest weight.
+The total score is a weighted sum of four dimensions, with user value carrying the highest weight. Judges score the first three dimensions against the definitions below; inference optimization is scored by benchmark results.
 
 |Dimension|Weight|Notes|
 |---|---|---|
-|User value|35%||
-|Completeness|30%||
-|Creativity|20%||
+|User value|35%|Whose problem the project solves, and how well it solves it|
+|Completeness|30%|Whether it runs, whether it can be reproduced and deployed, and the quality of the code|
+|Creativity|20%|Whether the topic and the approach are new|
 |Inference optimization|15%|Corresponds to Track 2, scored by benchmark results; 0 if Track 2 is not attempted|
+
+### User Value (35%)
+
+Judges look at three things:
+
+- **A specific user and scenario**: You can say who uses it and in what situation, rather than "for everyone".
+
+- **A real problem**: Users actually run into this problem today, and it is worth solving.
+
+- **Actually solved**: Completing the task with your project takes less effort, or gives a better result, than what users do today.
+
+### Completeness (30%)
+
+Judges look at three things:
+
+- **It runs**: On a machine disconnected from the internet, the startup script runs the core flow from start to finish.
+
+- **Reproducible and deployable**: Features do not rely on pre-recorded or hard-coded results; someone else can reproduce the project from the documentation and deploy it.
+
+- **Code quality**: The code is clean and tidy, maintainable, and robust.
+
+For projects built on existing code, only the part added during the competition period counts.
+
+### Creativity (20%)
+
+Judges look at two things:
+
+- **A new topic**: The topic or angle is uncommon and shows your own thinking.
+
+- **A new use**: The project does something new with the capabilities of a self-hosted SGLang service, such as structured output, tool calling, or batched concurrency, rather than wrapping a UI around generic chat.
+
+### Inference Optimization (15%)
+
+Judges do not score this dimension. It depends only on the Track 2 benchmark results; see Section VII for how the benchmark is run.
+
+- **Performance**: The better the throughput and latency measured by bench_serving, the higher the score.
+
+- **Accuracy**: If the accuracy measured by sgl-eval drops from the baseline, the score is reduced under the rules in Section VII.
+
+- **Skipping Track 2**: Without a Track 2 Dockerfile and model weights, this dimension scores 0, which does not affect the other three dimensions.
+
+How results convert to a score will be published with the "Kickoff Tutorial" before January 4, and the published version is authoritative.
 
 ## IX. Awards
 
@@ -166,15 +208,39 @@ The competition has 6 awards in total: 3 special awards plus the top three by to
 |First place (grand prize)|1st by total score|RMB 8,000 + AMD Radeon™ RX 9070 XT 16GB graphics card (the prize actually awarded prevails)|
 |Second place|2nd by total score|RMB 5,000 + AMD credit|
 |Third place|3rd by total score|RMB 3,000 + AMD credit|
-|Best Application Award|Chosen by the main scoring criteria|RMB 5,000 + ModelScope points|
+|Best Application Award|Judged separately after the final demos, on the scenario, the pain point, readiness to go live, and adoption prospects|RMB 5,000 + ModelScope points|
 |Best Inference Optimization Award|Ranked by the Track 2 benchmark, with valid issues or PRs earning bonus points|RMB 5,000 + ModelScope points|
 |Popularity Award|Voted by the audience of the final demos live stream|RMB 3,000 + ModelScope points|
+
+### How the Best Application Award Is Decided
+
+The Best Application Award goes to a project with a real scenario that solves a user pain point, can be deployed and go live immediately, and has strong prospects of being used. It is judged separately from the total score and does not consider creativity or inference optimization.
+
+After the final demos, judges score the 25 shortlisted teams separately on the four points below, and the team with the highest score wins:
+
+- **A real scenario**: The target users and the usage scenario are clear and real.
+
+- **Solves a pain point**: The project solves a pain point that users actually have.
+
+- **Ready to deploy and go live**: The project can be deployed and serve users right after the competition without major rework. Winning projects can be deployed on ModelScope for free.
+
+- **Adoption prospects**: Once live, the project has strong prospects of being used.
 
 ### How the Best Inference Optimization Award Is Decided
 
 The Best Inference Optimization Award goes to the top team in the Track 2 benchmark ranking, with valid issues or PRs submitted to SGLang earning bonus points.
 
 Track 2 benchmark (1/16): The organizing committee builds an image from your submitted Dockerfile, measures performance with bench_serving and an unpublished prompt set, and measures accuracy with sgl-eval (GSM8K + MMLU, 1,000 questions). A 2-point drop in accuracy from the baseline reduces the score by 50%; a 5-point drop reduces it to zero; results near the thresholds are retested. The benchmark scripts, parameters, and sgl-eval preset will be published with the "Kickoff Tutorial" before January 4, and the published version is authoritative.
+
+### How the Popularity Award Is Decided
+
+The Popularity Award is decided by the audience voting during the live stream of the final demos. The candidates are the 25 shortlisted teams.
+
+- Voting takes place during the final demos live stream on January 17, and the team with the most votes wins.
+
+- If votes are tied, the team with the higher total score wins.
+
+- The organizing committee may remove abnormal votes, such as votes from vote manipulation.
 
 ### Prizes and Benefits
 
