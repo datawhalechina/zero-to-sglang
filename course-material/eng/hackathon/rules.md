@@ -206,11 +206,17 @@ The competition has 6 awards in total: 3 special awards plus the top three by to
 |Award|How it is decided|Prize|
 |---|---|---|
 |First place (grand prize)|1st by total score|RMB 8,000 + AMD Radeon™ RX 9070 XT 16GB graphics card (the prize actually awarded prevails)|
-|Second place|2nd by total score|RMB 5,000 + AMD credit|
-|Third place|3rd by total score|RMB 3,000 + AMD credit|
-|Best Application Award|Judged separately after the final demos, on the scenario, the pain point, readiness to go live, and adoption prospects|RMB 5,000 + ModelScope points|
-|Best Inference Optimization Award|Ranked by the Track 2 benchmark, with valid issues or PRs earning bonus points|RMB 5,000 + ModelScope points|
-|Popularity Award|Voted by the audience of the final demos live stream|RMB 3,000 + ModelScope points|
+|Second place|2nd by total score|RMB 5,000 + AMD Developer Cloud credits|
+|Third place|3rd by total score|RMB 3,000 + AMD Developer Cloud credits|
+|Best Inference Optimization Award|Ranked by the Track 2 benchmark, with valid issues or PRs earning bonus points|RMB 5,000 + AMD Developer Cloud credits + ModelScope Moli points|
+|Best Application Award|Judged separately after the final demos, on the scenario, the pain point, readiness to go live, and adoption prospects|RMB 5,000 + ModelScope Moli points|
+|Popularity Award|Voted by the audience of the final demos live stream|RMB 3,000 + ModelScope Moli points|
+
+### How the Best Inference Optimization Award Is Decided
+
+The Best Inference Optimization Award goes to the top team in the Track 2 benchmark ranking, with valid issues or PRs submitted to SGLang earning bonus points.
+
+Track 2 benchmark (1/16): The organizing committee builds an image from your submitted Dockerfile, measures performance with bench_serving and an unpublished prompt set, and measures accuracy with sgl-eval (GSM8K + MMLU, 1,000 questions). A 2-point drop in accuracy from the baseline reduces the score by 50%; a 5-point drop reduces it to zero; results near the thresholds are retested. The benchmark scripts, parameters, and sgl-eval preset will be published with the "Kickoff Tutorial" before January 4, and the published version is authoritative.
 
 ### How the Best Application Award Is Decided
 
@@ -225,12 +231,6 @@ After the final demos, judges score the 25 shortlisted teams separately on the f
 - **Ready to deploy and go live**: The project can be deployed and serve users right after the competition without major rework. Winning projects can be deployed on ModelScope for free.
 
 - **Adoption prospects**: Once live, the project has strong prospects of being used.
-
-### How the Best Inference Optimization Award Is Decided
-
-The Best Inference Optimization Award goes to the top team in the Track 2 benchmark ranking, with valid issues or PRs submitted to SGLang earning bonus points.
-
-Track 2 benchmark (1/16): The organizing committee builds an image from your submitted Dockerfile, measures performance with bench_serving and an unpublished prompt set, and measures accuracy with sgl-eval (GSM8K + MMLU, 1,000 questions). A 2-point drop in accuracy from the baseline reduces the score by 50%; a 5-point drop reduces it to zero; results near the thresholds are retested. The benchmark scripts, parameters, and sgl-eval preset will be published with the "Kickoff Tutorial" before January 4, and the published version is authoritative.
 
 ### How the Popularity Award Is Decided
 
