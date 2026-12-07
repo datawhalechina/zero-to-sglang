@@ -10,6 +10,8 @@ const props = defineProps({
   // gpu:  the point-cloud graphics card on the grand-prize card.
   variant: { type: String, default: 'hero' },
   lang: { type: String, default: 'ch' },
+  // Offsets the graphics card's sway, so two cards on one page don't move in step.
+  phase: { type: Number, default: 0 },
 })
 
 // The order the logos play in.
@@ -30,6 +32,7 @@ let stop = () => {}
 onMounted(() => {
   stop = startParticles(canvas.value, {
     variant: props.variant,
+    phase: props.phase,
     logos: props.variant === 'gpu' ? [] : logos,
     onChange(index, visible) {
       if (visible) caption.value = logos[index]
