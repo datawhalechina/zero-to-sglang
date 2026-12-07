@@ -1320,13 +1320,18 @@ a.hk-btn--primary:hover {
 .hk-opt__prize span {
   font-size: clamp(17px, 2vw, 22px);
   font-weight: 800;
-  white-space: nowrap;
   color: #fff;
 }
 .hk-opt__prize i {
   margin-right: 0.35em;
   font-style: normal;
   color: var(--hk-accent-strong);
+}
+.hk-landing .hk-opt__note {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #9ca3af;
 }
 /* The benchmark chart: grey baseline bars, then the climb. */
 .hk-opt__fx {

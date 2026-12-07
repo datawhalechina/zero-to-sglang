@@ -170,7 +170,7 @@ const dict = {
       name: '最佳推理优化奖',
       rule: '按方向二 benchmark 排名，有效的 issue / PR 加分',
       cash: '¥5,000',
-      extras: ['AMD 开发者云积分', '魔搭魔粒'],
+      extras: ['AMD Radeon™ RX\u00a09070\u00a0XT\u00a016GB\u00a0显卡', '魔搭魔粒'],
       fxLabel: 'bench_serving · sgl-eval',
     },
     awardsSpecial: [
@@ -363,7 +363,7 @@ const dict = {
       name: 'Best Inference Optimization',
       rule: 'Top Track 2 benchmark rank; valid SGLang issues/PRs add bonus',
       cash: '¥5,000',
-      extras: ['AMD Developer Cloud credits', 'ModelScope Moli points'],
+      extras: ['AMD Radeon™ RX\u00a09070\u00a0XT\u00a016GB graphics card', 'ModelScope Moli points'],
       fxLabel: 'bench_serving · sgl-eval',
     },
     awardsSpecial: [
@@ -685,6 +685,7 @@ onBeforeUnmount(() => {
               <b>{{ t.awardOpt.cash }}</b>
               <span v-for="extra in t.awardOpt.extras" :key="extra"><i>+</i>{{ extra }}</span>
             </p>
+            <p class="hk-opt__note">{{ t.awardGrand.note }}</p>
           </div>
           <div class="hk-opt__fx" aria-hidden="true">
             <div class="hk-opt__bars">

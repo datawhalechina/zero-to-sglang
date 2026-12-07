@@ -208,7 +208,7 @@ The competition has 6 awards in total: 3 special awards plus the top three by to
 |First place (grand prize)|1st by total score|RMB 8,000 + AMD Radeon™ RX 9070 XT 16GB graphics card (the prize actually awarded prevails)|
 |Second place|2nd by total score|RMB 5,000 + AMD Developer Cloud credits|
 |Third place|3rd by total score|RMB 3,000 + AMD Developer Cloud credits|
-|Best Inference Optimization Award|Ranked by the Track 2 benchmark, with valid issues or PRs earning bonus points|RMB 5,000 + AMD Developer Cloud credits + ModelScope Moli points|
+|Best Inference Optimization Award|Ranked by the Track 2 benchmark, with valid issues or PRs earning bonus points|RMB 5,000 + AMD Radeon™ RX 9070 XT 16GB graphics card + ModelScope Moli points (the prize actually awarded prevails)|
 |Best Application Award|Judged separately after the final demos, on the scenario, the pain point, readiness to go live, and adoption prospects|RMB 5,000 + ModelScope Moli points|
 |Popularity Award|Voted by the audience of the final demos live stream|RMB 3,000 + ModelScope Moli points|
 
