@@ -166,7 +166,6 @@ const dict = {
     ],
     awardsSpecialTitle: '特别奖项',
     awardOpt: {
-      tag: '方向二 · 推理优化',
       name: '最佳推理优化奖',
       rule: '按方向二 benchmark 排名，有效的 issue / PR 加分',
       cash: '¥5,000',
@@ -359,7 +358,6 @@ const dict = {
     ],
     awardsSpecialTitle: 'Special awards',
     awardOpt: {
-      tag: 'Track 2 · Optimization',
       name: 'Best Inference Optimization',
       rule: 'Top Track 2 benchmark rank; valid SGLang issues/PRs add bonus',
       cash: '¥5,000',
@@ -676,7 +674,6 @@ onBeforeUnmount(() => {
             <div class="hk-opt__head">
               <HackathonAwardIcon kind="speed" />
               <div>
-                <span class="hk-opt__tag">{{ t.awardOpt.tag }}</span>
                 <strong>{{ t.awardOpt.name }}</strong>
                 <span class="hk-opt__rule">{{ t.awardOpt.rule }}</span>
               </div>
@@ -688,6 +685,9 @@ onBeforeUnmount(() => {
             <p class="hk-opt__note">{{ t.awardGrand.note }}</p>
           </div>
           <div class="hk-opt__fx" aria-hidden="true">
+            <div class="hk-opt__gpu">
+              <HackathonParticles variant="gpu" :lang="lang" :phase="2.6" />
+            </div>
             <div class="hk-opt__bars">
               <i
                 v-for="(h, n) in optBars"

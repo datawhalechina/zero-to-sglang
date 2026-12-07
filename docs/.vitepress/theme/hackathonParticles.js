@@ -193,7 +193,7 @@ function buildGpu() {
   return { data: p, n: p.length / 7, fans }
 }
 
-export function startParticles(canvas, { variant = 'hero', logos = [], onChange } = {}) {
+export function startParticles(canvas, { variant = 'hero', logos = [], onChange, phase = 0 } = {}) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return () => {}
 
@@ -476,7 +476,7 @@ export function startParticles(canvas, { variant = 'hero', logos = [], onChange 
     const scale = Math.min(w / V.spanW, h / (V.rings && !orbits ? 2.7 : V.spanH))
     const cx = w / 2
     const cy = h / 2
-    const sway = model ? -0.5 + 0.42 * Math.sin(time * 0.4) : 0.16 * Math.sin(time * 0.5)
+    const sway = model ? -0.5 + 0.42 * Math.sin(time * 0.4 + phase) : 0.16 * Math.sin(time * 0.5)
     // The graphics card follows the pointer less, so it stays inside its card.
     const tilt = (model ? 0.4 : 0.05 + 0.04 * Math.sin(time * 0.37)) + my * (model ? 0.1 : 0.25)
     const lean = mx * (model ? 0.3 : 0.45)
