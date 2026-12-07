@@ -21,7 +21,7 @@ export function hackathonOrgs(isEng) {
       name: 'Datawhale',
       role: isEng ? 'Co-organizer' : '主办',
       light: '/hackathon/logos/Datawhale/datawhale-light.png',
-      dark: '/hackathon/logos/Datawhale/datawhale-dark.png',
+      dark: '/hackathon/logos/Datawhale/datawhale-blue.png',
       fx: '/hackathon/logos/Datawhale/datawhale-light.png',
       aspect: 668 / 94,
       wide: true,
