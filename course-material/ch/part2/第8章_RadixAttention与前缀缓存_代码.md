@@ -306,7 +306,7 @@ def _try_allocate_one(self, req: PendingReq) -> Tuple[BaseCacheHandle, int] | No
     return handle, table_idx
 ```
 
-**上面的两次检查分别发生在加锁前后：第一次判断当前资源是否足够，第二次确认加锁带来的状态变化没有使预算分配空间失效**。理解这一点后，再看 `available_size` 的含义会更清楚：它表示当前已淘汰的前缀缓存和空闲页对应的 token 数量：
+**上面的两次检查分别发生在加锁前后：第一次判断当前资源是否足够，第二次确认加锁带来的状态变化没有使预算分配空间失效**。理解这一点后，再看 `available_size` 的含义会更清楚：它表示当前可淘汰的前缀缓存和空闲页对应的 token 数量：
 
 ```python
 @property
