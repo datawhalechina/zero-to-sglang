@@ -65,7 +65,7 @@ description: SGLang × Datawhale × AMD × 魔搭社区黑客松完整赛事规�
 
 - 报名时需要同意本规则和[《算力使用须知与领取教学》](/ch/hackathon/compute)。
 
-报名入口：【待补充：魔搭报名页链接】
+报名入口：[魔搭报名页](https://modelscope.cn/events/451)
 
 ### 报名截止后的锁定
 

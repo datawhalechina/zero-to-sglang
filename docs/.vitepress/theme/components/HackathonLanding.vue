@@ -14,6 +14,8 @@ const isEng = props.lang === 'eng'
 const rulesHref = withBase(isEng ? '/eng/hackathon/rules' : '/ch/hackathon/rules')
 const computeHref = withBase(isEng ? '/eng/hackathon/compute' : '/ch/hackathon/compute')
 const qrSrc = withBase('/hackathon/wecom-qr.png')
+// Sign-up and team formation both happen on the ModelScope event page.
+const registerHref = 'https://modelscope.cn/events/451'
 
 // Icons follow the order of awardsMain / awardsSpecial in both languages.
 const mainIcons = ['silver', 'bronze']
@@ -36,7 +38,7 @@ const dict = {
       { k: '组队', v: '3–5 人 / 队，约 200–250 队' },
       { k: '评委', v: 'zero-to-sglang 作者 + AMD 专家' },
     ],
-    primaryBtn: '12 月 12 日在魔搭开放报名',
+    primaryBtn: '前往魔搭报名 →',
     rulesBtn: '完整赛事规则 →',
     computeBtn: '算力怎么领 →',
 
@@ -229,7 +231,7 @@ const dict = {
       { k: 'Teams', v: '3–5 per team · ~200–250 teams' },
       { k: 'Judges', v: 'zero-to-sglang authors + AMD engineers' },
     ],
-    primaryBtn: 'Sign-ups open Dec 12 on ModelScope',
+    primaryBtn: 'Register on ModelScope →',
     rulesBtn: 'Read full rules →',
     computeBtn: 'GPU setup guide →',
 
@@ -469,9 +471,9 @@ onBeforeUnmount(() => {
             <p class="hk-hero__lead">{{ t.lead }}</p>
 
             <div class="hk-hero__actions">
-              <a class="hk-btn hk-btn--lg hk-btn--primary" :href="rulesHref">{{ t.rulesBtn }}</a>
+              <a class="hk-btn hk-btn--lg hk-btn--primary" :href="registerHref" target="_blank" rel="noopener">{{ t.primaryBtn }}</a>
+              <a class="hk-btn hk-btn--lg hk-btn--accent" :href="rulesHref">{{ t.rulesBtn }}</a>
               <a class="hk-btn hk-btn--lg hk-btn--accent" :href="computeHref">{{ t.computeBtn }}</a>
-              <span class="hk-btn hk-btn--lg hk-btn--primary hk-btn--pending">{{ t.primaryBtn }}</span>
             </div>
 
             <dl class="hk-facts">
@@ -755,7 +757,8 @@ onBeforeUnmount(() => {
       <div class="hk-wrap hk-footer__inner">
         <p>{{ t.footerNote }}</p>
         <div class="hk-footer__links">
-          <a class="hk-btn hk-btn--primary" :href="rulesHref">{{ t.rulesBtn }}</a>
+          <a class="hk-btn hk-btn--primary" :href="registerHref" target="_blank" rel="noopener">{{ t.primaryBtn }}</a>
+          <a class="hk-btn hk-btn--accent" :href="rulesHref">{{ t.rulesBtn }}</a>
           <a class="hk-btn hk-btn--accent" :href="computeHref">{{ t.computeBtn }}</a>
         </div>
       </div>

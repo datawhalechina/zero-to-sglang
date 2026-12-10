@@ -311,13 +311,6 @@ a.hk-btn--primary:hover {
   background: rgba(249, 115, 22, 0.3);
   color: #fff;
 }
-.hk-btn--pending {
-  border-color: var(--hk-accent-border);
-  background: rgba(255, 255, 255, 0.05);
-  color: #f3f4f6;
-  font-family: var(--hk-mono);
-  font-size: 13px;
-}
 .hk-btn--ghost {
   border-color: rgba(255, 255, 255, 0.22);
   background: transparent;

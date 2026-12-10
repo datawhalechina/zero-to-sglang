@@ -29,7 +29,7 @@ All times in this document are in Beijing Time (UTC+8).
 
 Please join the event WeCom group first (QR code in Section VI), then complete the following 4 steps with your teammates before registration closes on January 4 so your GPU can be provisioned smoothly on opening day:
 
-1. **Every member registers an ADP account.** ADP is the AMD Developer Program (ADP). Please enter the ADP China site through the ADP jump link on the ModelScope registration page to register. [TBD: ADP registration link]
+1. **Every member registers an ADP account.** ADP is the AMD Developer Program (ADP). Please enter the ADP China site through the ADP jump link on the [ModelScope registration page](https://modelscope.cn/events/451) to register. [TBD: ADP registration link]
 
 2. **Every member fills in the ADP ID on the ModelScope registration form.** This is a required field; please double-check it before submitting so verification goes smoothly.
 
