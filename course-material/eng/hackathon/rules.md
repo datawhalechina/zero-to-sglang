@@ -65,7 +65,7 @@ The event is open to developers in China. Overseas developers can also participa
 
 - When registering, you must agree to these rules and the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute).
 
-Registration entry: [TBD: ModelScope registration page link]
+Registration entry: [ModelScope registration page](https://modelscope.cn/events/451)
 
 ### Locking After Registration Closes
 
