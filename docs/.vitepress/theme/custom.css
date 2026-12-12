@@ -1494,6 +1494,35 @@ a.hk-btn--primary:hover {
   color: var(--hk-muted);
 }
 
+/* Step 1's ADP sign-up entry: a scannable code next to the same link. */
+.hk-step__adp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--hk-accent);
+  text-decoration: none;
+}
+.hk-step__adp:hover {
+  color: var(--hk-accent);
+  text-decoration: underline;
+}
+.dark .hk-step__adp,
+.dark .hk-step__adp:hover {
+  color: var(--hk-accent-strong);
+}
+.hk-step__adp img {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  padding: 3px;
+  border: 1px solid var(--hk-border);
+  border-radius: 6px;
+  background: #fff;
+}
 .hk-qr-inline {
   margin: 10px 0 16px;
 }

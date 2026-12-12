@@ -16,6 +16,10 @@ const computeHref = withBase(isEng ? '/eng/hackathon/compute' : '/ch/hackathon/c
 const qrSrc = withBase('/hackathon/wecom-qr.png')
 // Sign-up and team formation both happen on the ModelScope event page.
 const registerHref = 'https://modelscope.cn/events/451'
+// The event's own ADP sign-up link; the source parameter attributes sign-ups to
+// this hackathon, so every entry point uses this exact URL.
+const adpHref = 'https://developer.amd.com.cn/?source=ePa621OIL'
+const adpQrSrc = withBase('/hackathon/adp-qr.png')
 
 // Icons follow the order of awardsMain / awardsSpecial in both languages.
 const mainIcons = ['silver', 'bronze']
@@ -69,7 +73,7 @@ const dict = {
       { k: '可用时段', v: '1 月 11 日开赛发放 — 1 月 15 日 24:00 释放（全天可用，无需关机）' },
       { k: '基础镜像', v: 'AMD 提供的统一 SGLang 镜像（方向二 Dockerfile 需基于该镜像构建并写明 digest）' },
       { k: '推荐模型', v: 'Qwen4-35B、DaisyRose-27B，从魔搭下载，量化后单卡即可部署' },
-      { k: '发放方式', v: '1 月 11 日开赛当天统一发放至队长的 ADP 账号' },
+      { k: '发放方式', v: '1 月 11 日开赛当天统一发放至队长的 ADP 账号；领取方式在资格审核期间邮件通知' },
     ],
     rulesBoxTitle: '作品与环境的几项约定',
     hardRules: [
@@ -81,7 +85,7 @@ const dict = {
       {
         num: '02',
         title: '评审聚焦赛期新增内容',
-        desc: '支持基于已有代码继续开发，组队时登记已有仓库和 baseline commit 即可（新项目填「从零开始」），评委只评估赛期 5 天内新增的部分。',
+        desc: '支持基于已有代码继续开发，在说明文档里写明赛前已有的部分即可，评委只评估赛期 5 天内新增的部分。',
       },
       {
         num: '03',
@@ -96,17 +100,17 @@ const dict = {
       {
         date: '12.12 – 01.04',
         phase: '报名组队',
-        what: '先扫码加入赛事企业微信群，再在魔搭报名并完成 3–5 人组队；全员注册 ADP 并填写 ADP ID，队长完成 RC 激活。1 月 4 日报名截止后队伍阵容锁定，当天发送资格核验结果。',
+        what: '先扫码加入赛事企业微信群，再在魔搭报名并完成 3–5 人组队；全员注册 ADP 并填写 ADP ID。1 月 4 日报名截止后队伍阵容锁定，当天发送资格核验结果。',
       },
       {
         date: '01.04 – 01.11',
         phase: '资格核验',
-        what: '信息待修正的队伍可按邮件或短信提示补充完善；队长确认 RC 激活状态，确保开赛前收到【报名成功】通知；到 1 月 11 日仍未收到【报名成功】的队伍失去参赛资格。',
+        what: '所有队伍会收到邮件，包含审核结果和算力使用教程；信息待修正的队伍按提示补充完善，确保开赛前收到【报名成功】通知；到 1 月 11 日仍未收到【报名成功】的队伍失去参赛资格。',
       },
       {
         date: '01.11（周一）D1',
         phase: '开幕 & 打卡',
-        what: '开幕式与 AMD 技术分享；队长登录 ADP 领取算力，全队配置环境、跑通小模型并完成 D1 打卡。全天群内答疑，20:00–22:00 直播答疑。',
+        what: '开幕式与 AMD 技术分享；队长按算力使用教程领取算力，全队配置环境、跑通小模型并完成 D1 打卡。全天群内答疑，20:00–22:00 直播答疑。',
       },
       {
         date: '01.12 – 01.14（D2–D4）',
@@ -182,12 +186,13 @@ const dict = {
       '所有完赛队伍均可获得 Datawhale × SGLang 联合参赛证书；进入初筛的队伍获赠社区周边；获奖作品可免费部署在魔搭，并受邀参加杭州线下颁奖。',
 
     prepTitle: '开赛前需要准备的 4 件事',
-    prepLead: '请先扫码加入赛事企业微信群，然后在 1 月 4 日报名截止前和队友一起完成下面 4 步，确保开赛当天算力能顺利发放到位：',
+    prepLead: '请先扫码加入赛事企业微信群，在 1 月 4 日报名截止前和队友一起完成前 3 步，并留意随后的审核邮件，确保开赛当天算力能顺利发放到位：',
     steps: [
       {
         n: 'Step 1',
         title: '全员注册 ADP 账号',
-        desc: '从魔搭报名页上的跳转链接进入 AMD 开发者计划（ADP）国内站注册。海外开发者同样通过 ADP 国内站注册，流程一致。',
+        desc: '通过赛事专属链接进入 AMD 开发者计划（ADP）国内站注册。海外开发者同样通过 ADP 国内站注册，流程一致。',
+        adp: '扫码或点击注册 ADP →',
       },
       {
         n: 'Step 2',
@@ -201,8 +206,8 @@ const dict = {
       },
       {
         n: 'Step 4',
-        title: '队长完成 RC 激活',
-        desc: '完成 RC 激活后，AMD 才能检索到队长账号并在开赛当天按时发放算力；建议队长在报名阶段一并完成。',
+        title: '留意审核邮件与算力使用教程',
+        desc: '1 月 4 日至 1 月 11 日资格审核期间，所有队伍都会收到邮件，包含审核结果和算力使用教程；算力的领取方式以教程为准，请保持报名邮箱畅通。',
       },
     ],
     supportTitle: '答疑与故障处理',
@@ -262,7 +267,7 @@ const dict = {
       { k: 'Window', v: 'Allocated Jan 11 kickoff — released Jan 15 at 24:00 (24/7 uptime)' },
       { k: 'Base image', v: 'Unified SGLang image from AMD (Track 2 Dockerfiles should build FROM this image@digest)' },
       { k: 'Suggested models', v: 'Qwen4-35B or DaisyRose-27B from ModelScope, quantized on a single GPU' },
-      { k: 'Delivery', v: 'Issued to the team lead’s ADP account on opening day' },
+      { k: 'Delivery', v: 'Issued to the team lead’s ADP account on opening day; how to claim it is emailed during eligibility verification' },
     ],
     rulesBoxTitle: 'Key expectations for submissions',
     hardRules: [
@@ -274,7 +279,7 @@ const dict = {
       {
         num: '02',
         title: 'Evaluated on work built during the event',
-        desc: 'Building on existing code is welcome — just note your repository and baseline commit when forming your team (or "from scratch" for a new project). Judges only evaluate what you build during the competition.',
+        desc: 'Building on existing code is welcome — just state in your README which parts existed before the competition. Judges only evaluate what you build during the competition.',
       },
       {
         num: '03',
@@ -289,17 +294,17 @@ const dict = {
       {
         date: 'Dec 12 – Jan 4',
         phase: 'Sign-up & teaming',
-        what: 'Join the event WeCom group first, then register and form a 3–5 person team on ModelScope. Every member registers an ADP account and fills in the ADP ID; the lead completes RC activation. Team rosters lock on Jan 4.',
+        what: 'Join the event WeCom group first, then register and form a 3–5 person team on ModelScope. Every member registers an ADP account and fills in the ADP ID. Team rosters lock on Jan 4.',
       },
       {
         date: 'Jan 4 – Jan 11',
         phase: 'Verification',
-        what: 'Teams that need to update their information can follow the email/SMS instructions; leads confirm RC activation so everyone receives confirmation before kickoff. Teams that have not received "Registration Successful" by Jan 11 lose eligibility.',
+        what: 'Every team receives an email with the verification result and a compute usage tutorial. Teams that need to update their information follow the instructions so everyone receives confirmation before kickoff. Teams that have not received "Registration Successful" by Jan 11 lose eligibility.',
       },
       {
         date: 'Jan 11 (Mon) D1',
         phase: 'Kickoff & check-in',
-        what: 'Opening ceremony and AMD talk; leads claim GPUs, teams set up the environment, run a small model, and submit the D1 check-in. All-day Q&A plus a 20:00–22:00 live session.',
+        what: 'Opening ceremony and AMD talk; leads claim GPUs by following the compute usage tutorial, teams set up the environment, run a small model, and submit the D1 check-in. All-day Q&A plus a 20:00–22:00 live session.',
       },
       {
         date: 'Jan 12 – Jan 14 (D2–D4)',
@@ -339,7 +344,7 @@ const dict = {
     ],
     deliverTitle: 'Submission checklist (due Jan 15, 24:00)',
     deliverables: [
-      { idx: '1', name: 'Git repository & review commit', note: 'Reviews focus on changes made after your baseline commit' },
+      { idx: '1', name: 'Git repository & review commit', note: 'Reviews focus on what you build during the competition' },
       { idx: '2', name: '90-second demo video', note: 'Walk through what you built and how it runs' },
       { idx: '3', name: 'README with a one-click startup script', note: 'Used to start your service and app in the offline test environment' },
       { idx: '4', name: 'Dockerfile + weights (Track 2 only)', note: 'Built FROM the unified image with its digest specified' },
@@ -374,12 +379,13 @@ const dict = {
       'Every finishing team receives a Datawhale × SGLang certificate; screened teams receive community swag; winning projects get free deployment on ModelScope and an invite to the Hangzhou awards ceremony.',
 
     prepTitle: 'Getting Ready Before Jan 4',
-    prepLead: 'Join the event WeCom group first, then complete these four steps with your teammates before registration closes on Jan 4 so your GPU can be provisioned smoothly for kickoff:',
+    prepLead: 'Join the event WeCom group first, complete the first three steps with your teammates before registration closes on Jan 4, then watch for the verification email, so your GPU can be provisioned smoothly for kickoff:',
     steps: [
       {
         n: 'Step 1',
         title: 'Every member registers an ADP account',
-        desc: 'Follow the link on the ModelScope sign-up page to register on the AMD Developer Program (ADP) China portal. Overseas participants use the same portal and flow.',
+        desc: 'Use the event link to register on the AMD Developer Program (ADP) China portal. Overseas participants use the same portal and flow.',
+        adp: 'Scan or click to register for ADP →',
       },
       {
         n: 'Step 2',
@@ -393,8 +399,8 @@ const dict = {
       },
       {
         n: 'Step 4',
-        title: 'Team lead completes RC activation',
-        desc: 'RC activation lets AMD locate the team lead’s account and provision the GPU on opening day. We recommend completing it right after registering.',
+        title: 'Watch for the verification email',
+        desc: 'During eligibility verification (Jan 4 – Jan 11), every team receives an email with the verification result and a compute usage tutorial. Claim your GPU by following the tutorial, and keep your sign-up email reachable.',
       },
     ],
     supportTitle: 'Q&A and GPU Support',
@@ -730,6 +736,10 @@ onBeforeUnmount(() => {
             <span class="hk-step__n">{{ s.n }}</span>
             <h3>{{ s.title }}</h3>
             <p>{{ s.desc }}</p>
+            <a v-if="s.adp" class="hk-step__adp" :href="adpHref" target="_blank" rel="noopener">
+              <img :src="adpQrSrc" alt="" loading="lazy" />
+              <span>{{ s.adp }}</span>
+            </a>
           </div>
         </div>
 

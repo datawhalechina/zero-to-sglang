@@ -5,7 +5,7 @@ description: Complete event rules for the SGLang × Datawhale × AMD × ModelSco
 
 <HackathonDocHeader lang="eng" kind="rules" />
 
-> Last updated: 2026-12-07 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
+> Last updated: 2026-12-12 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
 
 
 ## I. Event Overview
@@ -31,9 +31,9 @@ Registration opens on December 12 and closes on January 4; the competition start
 |Date|Phase|What participants do|
 |---|---|---|
 |12/12 (Sat)|Registration opens|Join the WeCom group first, then register on ModelScope and form a team|
-|12/12–1/4|Registration period|All members register an AMD Developer Program (ADP) account and fill in the ADP ID on the registration form; complete team formation; the team lead completes RC activation|
+|12/12–1/4|Registration period|All members register an AMD Developer Program (ADP) account and fill in the ADP ID on the registration form; complete team formation|
 |1/4 (Mon)|Registration closes|Registration stops and team information is locked; eligibility verification results arrive the same day|
-|1/4–1/11|Eligibility verification|Teams that fail verification correct their information as instructed; team leads complete any outstanding account steps as reminded|
+|1/4–1/11|Eligibility verification|Every team receives an email with the verification result and a compute usage tutorial; teams that fail verification correct their information as instructed|
 |1/11 (Mon) D1|Opening|Opening ceremony and AMD talk; the team lead claims compute, the whole team sets up the environment, gets a small model running, and checks in; Q&A all day, with a live Q&A session 20:00–22:00|
 |1/12 (Tue) D2|Development|Decide on a topic and start developing; Q&A 20:00–22:00|
 |1/13 (Wed) D3|Development|Continue development; an optional themed talk in the evening; Q&A 20:00–22:00|
@@ -51,17 +51,17 @@ Please join the event WeCom group first (QR code in Section XII), then register 
 
 ### Eligible Participants
 
-The event is open to developers in China. Overseas developers can also participate after registering through the ADP China site, following the same process.
+The event is open to developers in China. Overseas developers can also participate after registering on the ADP China site through the [event link](https://developer.amd.com.cn/?source=ePa621OIL), following the same process.
 
 ### Registration Requirements
 
 - Each team has 3–5 members, one of whom is the team lead.
 
-- Every member must register an AMD Developer Program (ADP) account and fill in the ADP ID on the ModelScope registration form; this is a required field.
+- Every member must register an AMD Developer Program (ADP) account through the [event link](https://developer.amd.com.cn/?source=ePa621OIL) and fill in the ADP ID on the ModelScope registration form; this is a required field.
 
 - The team lead's ADP account is the basis for compute allocation, while team members' ADP accounts are the basis for certificates and AMD points.
 
-- The team lead must also complete RC activation; otherwise AMD cannot locate the team lead's account and cannot allocate compute. See the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute) for the steps.
+- How to claim compute will be emailed to all teams, together with the verification result, during eligibility verification from January 4 to January 11; the email includes a compute usage tutorial.
 
 - When registering, you must agree to these rules and the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute).
 
@@ -73,21 +73,21 @@ Registration stops on January 4. After that, changing teams, changing the team l
 
 ### Eligibility Verification and Notifications
 
-After registration closes, AMD verifies eligibility and tests whether compute can be allocated to the team lead's account. Results are sent by email or SMS, so make sure the email address and phone number you provide at registration are reachable.
+After registration closes, AMD verifies eligibility and tests whether compute can be allocated to the team lead's account. Results are sent by email or SMS, so make sure the email address and phone number you provide at registration are reachable. During verification (January 4 to January 11), every team receives an email with the verification result and a compute usage tutorial.
 
 |Time|Situation|What you receive|
 |---|---|---|
 |On 1/4|Verification passed|All members receive "Registration Successful"|
 |On 1/4|Verification failed|The team receives "Registration Failed: Please Correct Your Information"|
 |1/4–1/11|Passed after correcting information|"Registration Successful"|
-|1/4–1/11|Team lead's account cannot be located|"Reminder to Complete Setup"; no reminder is sent if the account can be located|
+|1/4–1/11|Team lead's account still has steps to complete|"Reminder to Complete Setup"; no reminder is sent if the account is in order|
 |1/11|Still no "Registration Successful" received|"Registration Failed: Eligibility Lost"|
 
 ## IV. Compute and Models
 
 Each team has exclusive use of one AMD Radeon PRO W7900D (48GB VRAM), available all day from January 11 to January 15, provided by AMD.
 
-- **Allocation**: On January 11, the opening day, AMD allocates compute to the team leads of all successfully registered teams in one batch. If a team lead's account still cannot be located at that time, allocation waits until the required steps are completed, and the team is responsible for any competition time lost as a result.
+- **Allocation**: On January 11, the opening day, AMD allocates compute to the team leads of all successfully registered teams in one batch. If a team has not completed the steps in the compute usage tutorial by then, allocation waits until they are completed, and the team is responsible for any competition time lost as a result.
 
 - **Image**: AMD provides a unified SGLang image, which is the baseline for all teams and for the Track 2 benchmark.
 
@@ -97,7 +97,7 @@ Each team has exclusive use of one AMD Radeon PRO W7900D (48GB VRAM), available 
 
 - **Purpose**: The compute is for this competition only.
 
-For claim steps, usage rules, and how to report failures, see the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute). How to start the image is covered in the "Kickoff Tutorial", published before January 4.
+For usage rules and how to report failures, see the [Compute Usage Guide and Claim Tutorial](/eng/hackathon/compute); to claim compute, follow the compute usage tutorial sent with the verification email. How to start the image is covered in the "Kickoff Tutorial", published before January 4.
 
 ## V. Competition Tracks
 
@@ -128,7 +128,7 @@ Submission entry: [TBD: submission form link]
 
 - The project must run via the startup script in an environment disconnected from the internet, and must not rely on external APIs.
 
-- You may build on existing code. When forming a team, register any existing repository and its baseline commit, or write "from scratch" if there is none; judging only considers what is added during the competition period.
+- You may build on existing code. State in your documentation which parts existed before the competition; judging only considers what is added during the competition period.
 
 - At 24:00 on January 15, compute is released and data is wiped at the same time, so back up your code and weights outside the instance before the deadline. The organizing committee will send reminders on January 14, January 15, and 2 hours before the deadline.
 
@@ -260,7 +260,7 @@ Projects must be completed by the team during the competition period using the c
 
 - **No external APIs**: Judging and final demos run projects in an environment disconnected from the internet, and model inference must be served by the team's own SGLang service.
 
-- **Only competition-period additions count**: If you build on existing code, you must truthfully register the baseline commit; judging only considers what is added during the competition period.
+- **Only competition-period additions count**: If you build on existing code, you must truthfully state in your documentation which parts existed before the competition; judging only considers what is added during the competition period.
 
 - **Compute dedicated to the event**: The compute provided for the competition is for competition use only.
 
