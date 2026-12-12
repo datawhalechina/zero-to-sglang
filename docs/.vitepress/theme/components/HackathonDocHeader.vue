@@ -30,7 +30,7 @@ const copy = {
     },
     compute: {
       titleSub: '算力使用须知',
-      lead: '每支队伍独占一张 AMD Radeon PRO W7900D。算力在开赛当天发到队长的 ADP 账号，前提是队长在开赛前完成 ADP 注册和 RC 激活。',
+      lead: '每支队伍独占一张 AMD Radeon PRO W7900D。算力在开赛当天发到队长的 ADP 账号；领取方式在 1 月 4 日至 1 月 11 日资格审核期间邮件通知。',
       facts: [
         { k: '显卡', v: 'W7900D，单卡 48GB 显存' },
         { k: '配额', v: '每队 1 张，独占' },
@@ -57,7 +57,7 @@ const copy = {
     },
     compute: {
       titleSub: 'Compute Guide',
-      lead: "Each team has exclusive use of one AMD Radeon PRO W7900D. Compute goes to the team lead's ADP account on the opening day, provided the lead has finished ADP registration and RC activation beforehand.",
+      lead: "Each team has exclusive use of one AMD Radeon PRO W7900D. Compute goes to the team lead's ADP account on the opening day; how to claim it is emailed during eligibility verification from January 4 to January 11.",
       facts: [
         { k: 'GPU', v: 'W7900D, 48GB VRAM per card' },
         { k: 'Quota', v: '1 card per team, exclusive' },
