@@ -62,7 +62,7 @@ const dict = {
       weight: '15%',
       title: '改框架做推理优化',
       body:
-        '可以修改 SGLang 框架与 kernel，做量化、剪枝和推理性能优化，也可以向 SGLang 社区提交有效的 issue 或 PR。按 benchmark 实测结果计分，未参与则该项计 0 分。',
+        '可以修改 SGLang 框架与 kernel，做推理性能优化，也可以向 SGLang 社区提交有效的 issue 或 PR。模型与量化统一为镜像自带的 Qwen4-35B Q4（4-bit）权重，不得更换或修改。按 benchmark 实测结果计分，未参与则该项计 0 分。',
       breakdown: 'bench_serving 测吞吐延迟 + sgl-eval 测 1000 题精度（掉 2 点扣 50%，掉 5 点扣完）',
     },
 
@@ -70,9 +70,10 @@ const dict = {
     envSpecTitle: '每支队伍的算力配置',
     envSpecs: [
       { k: '显卡配额', v: 'AMD Radeon PRO W7900D × 1 张（48GB 显存，单队独占）' },
+      { k: '实例配置', v: '每队 1 个实例：内存 100GB，本地硬盘约 300GB，持久盘 25GB；实例里另有 1 张 W7900D 运行 AMD 预置的 Local Agent' },
       { k: '可用时段', v: '1 月 11 日开赛发放 — 1 月 15 日 24:00 释放（全天可用，无需关机）' },
       { k: '基础镜像', v: 'AMD 提供的统一 SGLang 镜像（方向二 Dockerfile 需基于该镜像构建并写明 digest）' },
-      { k: '推荐模型', v: 'Qwen4-35B、DaisyRose-27B，从魔搭下载，量化后单卡即可部署' },
+      { k: '推荐模型', v: 'Qwen4-35B、DaisyRose-27B，从魔搭下载，量化后单卡即可部署；方向二统一为 Qwen4-35B Q4' },
       { k: '发放方式', v: '1 月 11 日开赛当天统一发放至队长的 ADP 账号；领取方式在资格审核期间邮件通知' },
     ],
     rulesBoxTitle: '作品与环境的几项约定',
@@ -153,7 +154,7 @@ const dict = {
       { idx: '1', name: '代码仓库与评审 commit', note: '评审关注赛期内新增的代码实现' },
       { idx: '2', name: '90 秒演示视频', note: '展示作品核心功能与实际运行效果' },
       { idx: '3', name: '说明文档（含一键启动脚本）', note: '用于在离线评测环境中一键拉起服务与应用' },
-      { idx: '4', name: 'Dockerfile + 模型权重（仅方向二）', note: 'Dockerfile 请基于统一镜像构建并写明 digest' },
+      { idx: '4', name: 'Dockerfile（仅方向二）', note: '基于统一镜像构建并写明 digest；模型与量化固定，无需提交权重' },
     ],
     awardsTitle: '6 个奖项与参赛权益',
     awardGrand: {
@@ -256,7 +257,7 @@ const dict = {
       weight: '15%',
       title: 'Optimize the Inference Engine',
       body:
-        'Modify the SGLang framework or kernels — quantization, pruning, scheduling, or operator speedups. Valid issues and PRs upstreamed to SGLang also count. Skipping Track 2 simply scores 0 on this 15% slice.',
+        'Modify the SGLang framework or kernels — scheduling or operator speedups. Valid issues and PRs upstreamed to SGLang also count. The model and quantization are fixed to the Qwen4-35B Q4 (4-bit) weights shipped in the unified image; they may not be swapped or modified. Skipping Track 2 simply scores 0 on this 15% slice.',
       breakdown: 'Throughput/latency via bench_serving + 1,000-question accuracy via sgl-eval (-50% at -2 pts, 0 at -5 pts)',
     },
 
@@ -264,9 +265,10 @@ const dict = {
     envSpecTitle: 'What each team receives',
     envSpecs: [
       { k: 'GPU quota', v: '1 × AMD Radeon PRO W7900D (48GB VRAM, exclusive to your team)' },
+      { k: 'Instance', v: '1 instance per team: 100GB memory, ~300GB local disk, 25GB persistent disk; a second W7900D in the instance runs the Local Agent preinstalled by AMD' },
       { k: 'Window', v: 'Allocated Jan 11 kickoff — released Jan 15 at 24:00 (24/7 uptime)' },
       { k: 'Base image', v: 'Unified SGLang image from AMD (Track 2 Dockerfiles should build FROM this image@digest)' },
-      { k: 'Suggested models', v: 'Qwen4-35B or DaisyRose-27B from ModelScope, quantized on a single GPU' },
+      { k: 'Suggested models', v: 'Qwen4-35B or DaisyRose-27B from ModelScope, quantized on a single GPU; Track 2 is fixed to Qwen4-35B Q4' },
       { k: 'Delivery', v: 'Issued to the team lead’s ADP account on opening day; how to claim it is emailed during eligibility verification' },
     ],
     rulesBoxTitle: 'Key expectations for submissions',
@@ -347,7 +349,7 @@ const dict = {
       { idx: '1', name: 'Git repository & review commit', note: 'Reviews focus on what you build during the competition' },
       { idx: '2', name: '90-second demo video', note: 'Walk through what you built and how it runs' },
       { idx: '3', name: 'README with a one-click startup script', note: 'Used to start your service and app in the offline test environment' },
-      { idx: '4', name: 'Dockerfile + weights (Track 2 only)', note: 'Built FROM the unified image with its digest specified' },
+      { idx: '4', name: 'Dockerfile (Track 2 only)', note: 'Built FROM the unified image with its digest specified; the model is fixed, so no weights are needed' },
     ],
     awardsTitle: 'Six Awards & Perks',
     awardGrand: {

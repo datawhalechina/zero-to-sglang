@@ -5,7 +5,7 @@ description: Complete event rules for the SGLang × Datawhale × AMD × ModelSco
 
 <HackathonDocHeader lang="eng" kind="rules" />
 
-> Last updated: 2026-12-12 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
+> Last updated: 2026-12-16 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
 
 
 ## I. Event Overview
@@ -91,7 +91,11 @@ Each team has exclusive use of one AMD Radeon PRO W7900D (48GB VRAM), available 
 
 - **Image**: AMD provides a unified SGLang image, which is the baseline for all teams and for the Track 2 benchmark.
 
+- **Instance specs**: Each team gets 1 instance with 100GB of memory, a local disk of about 300GB, and a 25GB persistent disk. The instance has 2 W7900D cards: one runs the Local Agent preinstalled by AMD, and the other is for the team's development, optimization, and tuning.
+
 - **Models**: Qwen4-35B and DaisyRose-27B are recommended, downloaded from ModelScope and deployed on a single card after quantization. The quantization format will be announced with the "Kickoff Tutorial".
+
+- **Model and quantization for Track 2**: The Track 2 benchmark uses the Q4 (4-bit) quantized Qwen4-35B, defined as the exact weights that ship with the unified image and run out of the box; they must be used as is. You may not switch to another model, prune or modify the weights, or use a different quantization format or bit width. This restriction applies to Track 2 only; Track 1 and the rest of the event are not affected.
 
 - **Reclamation**: At 24:00 on January 15, compute is released and all data on the instance is wiped, so back up your code and weights in advance.
 
@@ -106,7 +110,7 @@ The competition has two tracks: Track 1 is the main track, and Track 2 is an opt
 |Track|What to do|Role in scoring|
 |---|---|---|
 |Track 1: Agent or application (main track)|Build an Agent or application on your own SGLang service, for example in vertical domains such as healthcare or education|User value, completeness, and creativity, 85% in total|
-|Track 2: Inference optimization (side track)|You may modify the SGLang framework and kernels for quantization, pruning, and inference performance optimization, or file issues or PRs to SGLang|Inference optimization, 15%; skipping it scores 0 for this item|
+|Track 2: Inference optimization (side track)|You may modify the SGLang framework and kernels for inference performance optimization, or file issues or PRs to SGLang; the model and quantization are fixed to Qwen4-35B Q4|Inference optimization, 15%; skipping it scores 0 for this item|
 
 ## VI. Project Submission
 
@@ -120,7 +124,7 @@ The submission deadline is 24:00 on Friday, January 15; late submissions are not
 
 3. Documentation, including a one-click startup script.
 
-4. Teams doing Track 2 also submit: a Dockerfile (`FROM` the unified image with an explicit digest) and the model weights.
+4. Teams doing Track 2 also submit: a Dockerfile (`FROM` the unified image with an explicit digest). The model and quantization are fixed, so no model weights need to be submitted.
 
 Submission entry: [TBD: submission form link]
 
@@ -195,7 +199,7 @@ Judges do not score this dimension. It depends only on the Track 2 benchmark res
 
 - **Accuracy**: If the accuracy measured by sgl-eval drops from the baseline, the score is reduced under the rules in Section VII.
 
-- **Skipping Track 2**: Without a Track 2 Dockerfile and model weights, this dimension scores 0, which does not affect the other three dimensions.
+- **Skipping Track 2**: Without a Track 2 Dockerfile, this dimension scores 0, which does not affect the other three dimensions.
 
 How results convert to a score will be published with the "Kickoff Tutorial" before January 4, and the published version is authoritative.
 
@@ -266,7 +270,7 @@ Projects must be completed by the team during the competition period using the c
 
 - **Stable teams**: After January 4, you may not change teams, change the team lead, or disband and re-form a team.
 
-- **Unified baseline**: Track 2 Dockerfiles must be built on the unified image.
+- **Unified baseline**: Track 2 Dockerfiles must be built on the unified image, with the model and quantization fixed to Qwen4-35B Q4.
 
 Teams that violate the above rules may have their participation or awards revoked by the organizing committee.
 
