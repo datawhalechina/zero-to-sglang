@@ -5,7 +5,7 @@ description: AMD Radeon PRO W7900D compute allocation, ADP registration, verific
 
 <HackathonDocHeader lang="eng" kind="compute" />
 
-> Last updated: 2026-12-12 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
+> Last updated: 2026-12-16 (Beijing Time, UTC+8). If anything changes, this page and the event group announcements prevail. Items marked `[TBD]` will be filled in once confirmed.
 
 
 ## I. At a Glance
@@ -15,12 +15,14 @@ From January 11 to January 15, each team has exclusive use of one AMD Radeon PRO
 |Item|Details|
 |---|---|
 |GPU|AMD Radeon PRO W7900D, 48GB VRAM per card|
-|Quota|1 card per team, exclusive|
+|Quota|1 instance per team with 2 W7900D cards: one runs the Local Agent preinstalled by AMD, and the other is for the team's development, optimization, and tuning|
+|Memory|100GB|
+|Disk|Local disk of about 300GB, plus a 25GB persistent disk|
 |Availability|Allocated at the start of the competition on January 11 (Monday), until 24:00 on January 15 (Friday); available all day, no need to shut down|
 |Who receives it|The team lead's ADP account|
 |How to claim|Emailed during eligibility verification (January 4 to January 11): the verification result and a compute usage tutorial|
 |Runtime environment|The unified SGLang image provided by AMD|
-|Recommended models|Qwen4-35B and DaisyRose-27B, downloaded from ModelScope and deployed on a single card after quantization|
+|Recommended models|Qwen4-35B and DaisyRose-27B, downloaded from ModelScope and deployed on a single card after quantization; Track 2 is fixed to the Q4 (4-bit) quantized Qwen4-35B|
 |Expiration|Released at 24:00 on January 15; all data on the instance is wiped|
 |Provider|Compute is provided by AMD|
 
@@ -95,7 +97,9 @@ Compute is provided for development and testing during the hackathon. At 24:00 o
 
 - **For hackathon development.** Please use the compute for model deployment, application building, and optimization experiments in this event.
 
-- **1 card per team, 24/7 availability.** Exclusive to your team from January 11 to January 15, with no need to shut down.
+- **1 instance per team, 24/7 availability.** Exclusive to your team from January 11 to January 15, with no need to shut down. One card in the instance runs the Local Agent preinstalled by AMD, and one card is for the team.
+
+- **The model and quantization for Track 2 are fixed.** The Track 2 benchmark uses the Q4 (4-bit) quantized Qwen4-35B, defined as the exact weights that ship with the unified image; you may not switch to another model, prune or modify the weights, or use a different quantization format or bit width. Track 1 is not affected.
 
 - **Unified image as baseline.** All teams and the Track 2 benchmark use the SGLang image provided by AMD as the baseline; Track 2 Dockerfiles should build `FROM` this image with its digest specified.
 
@@ -154,7 +158,15 @@ Yes before registration closes on January 4, but not after; the same applies to 
 
 **Can one team get multiple cards?**
 
-No. Each team gets 1 card, and the recommended models can be deployed on a single card after quantization.
+Each team gets 1 instance with 2 W7900D cards: one runs the Local Agent preinstalled by AMD, and the other is for the team's development, optimization, and tuning. The team itself uses 1 card, and the recommended models can be deployed on a single card after quantization.
+
+**How much memory and disk does the instance have?**
+
+100GB of memory, a local disk of about 300GB, and a 25GB persistent disk.
+
+**Can Track 2 use a different quantization format or bit width?**
+
+No. The Track 2 benchmark uses the Q4 (4-bit) quantized Qwen4-35B, defined as the exact weights that ship with the unified image; you may not switch to another model, prune or modify the weights, or use a different quantization format or bit width. This restriction applies to Track 2 only.
 
 **Can it still be used after January 15?**
 
