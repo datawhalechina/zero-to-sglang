@@ -282,7 +282,7 @@ Whether your project is included in zero-to-sglang and whether you are contacted
 
 - **Inclusion in zero-to-sglang**: When forming a team, you may choose whether to agree to have your project description included; outstanding cases will be included to increase their visibility.
 
-- **Use of registration information**: After registration closes, ModelScope will provide the registration information to AMD, including team_id, ADP ID, email address, phone number, and whether the person is the team lead, for eligibility verification, compute allocation, and event notifications.
+- **Use of registration information**: After registration closes, ModelScope will provide the registration information to AMD, including team_id (the team name), ADP ID, email address, phone number, and whether the person is the team lead, for eligibility verification, compute allocation, and event notifications.
 
 - **Post-event contact**: Whether you agree to be contacted after the event is a separate checkbox at registration; contact details are shared with sponsors only for participants who opt in.
 
