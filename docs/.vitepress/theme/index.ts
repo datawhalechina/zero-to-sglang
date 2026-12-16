@@ -6,6 +6,7 @@ import HackathonDocHeader from './components/HackathonDocHeader.vue'
 import HackathonLanding from './components/HackathonLanding.vue'
 import HackathonLangToggle from './components/HackathonLangToggle.vue'
 import HackathonOrgs from './components/HackathonOrgs.vue'
+import ImageZoom from './components/ImageZoom.vue'
 import { useHackathonAppearance } from './useHackathonAppearance.js'
 import './custom.css'
 
@@ -16,6 +17,7 @@ export default {
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       'nav-bar-content-after': () => h(HackathonLangToggle),
+      'layout-bottom': () => h(ImageZoom),
     }),
   setup() {
     useHackathonAppearance()
