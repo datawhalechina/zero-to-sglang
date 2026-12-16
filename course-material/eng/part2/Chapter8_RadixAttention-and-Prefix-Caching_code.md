@@ -306,7 +306,7 @@ def _try_allocate_one(self, req: PendingReq) -> Tuple[BaseCacheHandle, int] | No
     return handle, table_idx
 ```
 
-**The two checks happen before and after locking: the first tests whether current resources are sufficient, and the second confirms that the state change caused by locking has not invalidated the allocation budget.** With that in mind, `available_size` is easier to understand: it is the number of tokens currently available from evicted prefix-cache entries and free pages:
+**The two checks happen before and after locking: the first tests whether current resources are sufficient, and the second confirms that the state change caused by locking has not invalidated the allocation budget.** With that in mind, `available_size` is easier to understand: it is the number of tokens currently available from evictable prefix-cache entries and free pages:
 
 ```python
 @property
