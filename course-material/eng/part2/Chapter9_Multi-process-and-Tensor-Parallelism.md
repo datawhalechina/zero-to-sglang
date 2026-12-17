@@ -50,7 +50,7 @@ However, using multiple GPUs does not necessarily make computation faster. TP in
 
 *Note: In this setup, each rank corresponds to one GPU and runs in a separate process.*
 
-**Tensor Parallelism (TP) is a model parallelism strategy**: it partitions **Weights of the same layer、vocabulary ** across multiple ranks, allowing them to **jointly compute results for the same batch of inputs**. Consider a linear layer:
+**Tensor Parallelism (TP) is a model parallelism strategy**: it partitions **weights of the same layer and vocabulary** across multiple ranks, allowing them to **jointly compute results for the same batch of inputs**. Consider a linear layer:
 
 - On a single GPU, the complete matrix multiplication is $Y = XW$.
 - With multiple GPUs, the weight matrix is partitioned **by columns (the output dimension) or by rows (the input dimension)**. Each GPU holds only part of the weights and computes a local result. Where needed, operations such as All-Reduce and All-Gather combine those results into the complete output.

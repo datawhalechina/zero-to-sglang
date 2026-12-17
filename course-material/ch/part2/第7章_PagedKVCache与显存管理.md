@@ -24,6 +24,7 @@
     <img src="./images/7-1-连续KVCache预分配.png" alt="连续 KV Cache 的预分配布局" width="800">
 <p><em>图 1. 连续 KV Cache 的预分配布局</em></p>
 </div>
+
 由于 GPU 的高效计算需要张量在显存中保持连续布局，传统推理引擎采用 **连续分配** 策略：当请求到达时，为它预分配一块**连续显存空间**，大小等于该请求的 **最大可能序列长度**（如 2048 个 Token）乘以每个 Token 的 KV 缓存大小。例如，系统为每个请求预分配形状为 `[batch, layers, max_seq_len, num_heads, head_dim]` 的连续 KV 缓存。
 
 ### 2.2 显存碎片与浪费问题
