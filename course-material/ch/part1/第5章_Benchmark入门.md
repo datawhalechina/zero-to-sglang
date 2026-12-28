@@ -80,7 +80,7 @@ $$\text{剩余生成时间} = 25 \times 199 = 4975 \text{ ms}$$
 
 $$\text{E2E} = \text{TTFT} + \text{剩余生成时间} = 250 + 4975 = 5225 \text{ ms} \approx 5.2 \text{ s}$$
 
-由上式可见，5.2s 中 TTFT 仅占 250ms，其余几乎全部来自 Decode。因此对**长输出**场景，优化 TPOT 收益更大；对**短输出、长输入**场景（如文档问答），TTFT 才是主要矛盾。这一结论与第 2 章对 compute-bound / memory-bound 的分析一致。
+若忽略排队和网络传输等开销，5.2 s 中 Prefill 约占 250 ms，其余约 4.98 s 主要用于 Decode。因此对**长输出**场景，优化 TPOT 收益更大；对**短输出、长输入**场景（如文档问答），TTFT 才是主要矛盾。这一结论与第 2 章对 compute-bound / memory-bound 的分析一致。
 
 将 TPOT 换算为生成速率更直观：25ms/token 对应 40 token/s。行业内常以 100ms/token（即 10 token/s，约每分钟 450 个英文单词）作为生成速率的参考下限，低于此值阅读体验会明显下降。
 
