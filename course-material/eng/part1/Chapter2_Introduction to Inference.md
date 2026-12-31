@@ -61,7 +61,7 @@ By iteratively optimizing over large-scale data, the model gradually learns its 
 
 **Inference stage**
 
-The goal of inference is to generate an output sequence with fixed parameters. Inference is autoregressive: for every generated token, the model computes attention over the complete preceding context (the user prompt plus the generated portion), which requires caching the Key and Value for every historical token at every layer.
+The goal of inference is to generate an output sequence with fixed parameters. Inference is autoregressive: for every generated token, the model computes attention over the complete preceding context (the user prompt plus the generated portion), To avoid repeated computation, the Key and Value for every historical token are usually cached at every layer.
 
 *This is similar to repeatedly looking back at the preceding text while writing an essay: rereading everything from scratch each time makes the computation grow rapidly with length. KV Cache stores historical Keys and Values, avoiding redundant computation and substantially reducing latency, but it consumes additional GPU memory. In high-concurrency production services, KV Cache is a key optimization for balancing efficiency and cost.*
 
@@ -74,16 +74,17 @@ Based on this analysis, we can quantify the difference between training and infe
 **One training run**:
 
 - According to the [Scaling Law](https://datawhalechina.github.io/diy-llm/chapter9/chapter9_Scaling_Laws.html), the ratio of training data to model parameters is approximately **20:1**. An 8B-parameter model therefore requires about 160B training tokens, or $D = 1.6 \times 10^{11}$.
-- The training computation per token is $\text{forward } 2N + \text{backward } 4N$, so the total computation is $6ND = 6 \times 8 \times 10^{9} \times 1.6 \times 10^{11} \approx 7.7 \times 10^{21} \ \mathrm{FLOPs}$.
+- **Computation** (FLOP) counts floating-point operations, while **compute performance** (FLOPS) counts floating-point operations per second. One TFLOP is one trillion operations; one TFLOPS (or one TFLOP/s) is one trillion operations per second.
+- The training computation per token is $\text{forward } 2N + \text{backward } 4N$, so the total computation is $6ND = 6 \times 8 \times 10^{9} \times 1.6 \times 10^{11} \approx 7.7 \times 10^{21} \ \mathrm{FLOP}$.
 
-Assume an H100 GPU with a peak performance of approximately $990\ \mathrm{TFLOPs}$. At peak throughput, completing this training run would require about $\frac{7.7 \times 10^{21} \ \mathrm{FLOP}}{ (24 \times 3600) \times 990 \times 10^{12} \ \mathrm{FLOPs}} \approx 90$ GPUs for **one day**. Actual hardware utilization is usually below peak, so more GPUs are needed; the one-time cost is on the order of hundreds of thousands of dollars.
+Assume an H100 SXM with a peak performance of approximately 990 TFLOPS. At peak throughput, completing this training run would require about $\frac{7.7 \times 10^{21} \ \mathrm{FLOP}}{ (24 \times 3600)\ \mathrm{s} \times 990 \times 10^{12} \ \mathrm{FLOP/s}} \approx 90$ GPUs for **one day**. Actual hardware utilization is usually below peak, so more GPUs are needed; the one-time cost is on the order of hundreds of thousands of dollars.
 
 **One inference request (512-token input prompt, 128 generated tokens)**:
 
-- Only the forward pass is performed, with total computation $= 2N \times (len_{input} + len_{output}) \ \mathrm{FLOPs}$.
-- Substituting the values gives $2 \times 8 \times 10^{9} \times (512+128) \approx 1 \times 10^{13} \ \mathrm{FLOPs}$.
+- Only the forward pass is performed, with total computation $\approx 2N \times (len_{input} + len_{output}) \ \mathrm{FLOP}$.
+- Substituting the values gives $2 \times 8 \times 10^{9} \times (512+128) \approx 1 \times 10^{13} \ \mathrm{FLOP}$.
 
-Serving one million such requests per day can cost tens of thousands of dollars per month, and the annual total can exceed the training cost. This cost structure drives the central goals of inference optimization: reduce per-request latency and GPU-memory usage, increase throughput, and spread marginal costs across large-scale deployments.
+Serving 10 million such requests per day (about 120 QPS on average) requires approximately five times the computation of one training run over a year. This cost structure drives the central goals of inference optimization: reduce per-request latency and GPU-memory usage, increase throughput, and spread marginal costs across large-scale deployments.
 
 Having established the fundamental difference between training and inference, the next question is how they work together to take a model from training to serving.
 
@@ -130,7 +131,7 @@ The basic life cycle from receiving a user request to returning a complete respo
 
 - **Request scheduling**: the user submits a prompt composed of multiple tokens. The inference engine's scheduler, such as the SGLang scheduler, assigns the request to an available GPU or GPU group.
 - **Prefill stage**: the engine performs one computation over the entire assigned prompt. The model processes all input tokens in parallel, builds the complete KV cache, and samples the first output token. This stage has high computational cost and high parallelism.
-- **Decode stage**: autoregressive generation begins. Each step takes only the previously generated token as input, performs a forward pass using the existing KV cache, generates the next token, and appends the new token's KV to the cache. This repeats until an end-of-sequence token (EOS) is produced or the maximum generation length is reached. The computation per step is small, but the growing KV cache must be accessed frequently.
+- **Decode stage**: autoregressive generation begins. Each step takes only the previously generated token as input, performs a forward pass using the existing KV cache, generates the next token, and appends the new input token's KV to the cache. This repeats until an end-of-sequence token (EOS) is produced or the maximum generation length is reached. The computation per step is small, but the growing KV cache must be accessed frequently.
 - **Return output**: the generated token IDs are decoded into text and returned to the user.
 
 Based on this flow, we can examine the underlying computation of Prefill and Decode in more detail.
@@ -141,25 +142,25 @@ Based on this flow, we can examine the underlying computation of Prefill and Dec
 
 ### 4.2 Prefill
 
-The Prefill stage performs **one complete forward pass** over the prompt currently scheduled (either a single request or a batch of packed requests). The model **processes all input tokens in parallel**, **builds and writes the initial KV cache**, and produces the logits for the first generated token. Consider Prefill for LLaMA-7B:
+The Prefill stage performs **one complete forward pass** over the prompt currently scheduled (either a single request or a batch of packed requests). The model **processes all input tokens in parallel**, **builds and writes the initial KV cache**, and produces the logits for the first generated token. Consider Prefill for LLaMA-7B, assuming a sufficiently long context window:
 
-- Two user requests, with a total of **N = 3000** tokens.
-- Model config: $L = 32$ layers, hidden dimension $d = 4096$ , FFN intermediate dimension approximately $\frac{8}{3}d=10923$ , and $\text{heads} = 32$ attention heads.
+- One user request with **P = 3000** input tokens.
+- Model config: $L = 32$ layers, hidden dimension $d = 4096$, FFN intermediate dimension approximately $\frac{8}{3}d\approx10923$, and $\text{heads} = 32$ attention heads.
 
 **1. FLOPs estimate for one complete forward pass over one batch**
 
-The main computations in one forward pass are:
+Counting each multiply-add as two floating-point operations, the main computations in one forward pass are:
 
-- **QKV + Output Projection** 4 linear layers, totaling $2 \times 4 \times Nd^{2}=8Nd^2$
-- **FFN** 2 up-projection layers + 1 down-projection layer, totaling $2 \times 3 \times (\frac{8}{3}d \times Nd)=16Nd^2$
-- **Attention Core Computation**  $QK^{\top}$ and $\mathrm{score}\times V$, totaling $2 \times 2 \times N^{2}d=4N^{2}d$ .
+- **QKV + Output Projection** 4 linear layers, totaling $2 \times 4 \times Pd^{2}=8Pd^2$.
+- **FFN** 2 up-projection layers + 1 down-projection layer, totaling $2 \times 3 \times (\frac{8}{3}d \times Pd)=16Pd^2$.
+- **Attention Core Computation** $QK^{\top}$ and $\mathrm{score}\times V$, estimated using the full attention matrix, totaling $2 \times 2 \times P^{2}d=4P^{2}d$.
 
-The total for one layer is $24 N d^{2} + 4 N^{2} d$, and for the entire model $\text{Total FLOPs} \approx L \times \bigl(24 N d^{2} + 4 N^{2} d\bigr)$. Substituting the values, the computation per layer is:
+The total for one layer is $24Pd^{2} + 4P^{2}d$, and for the entire model $\text{Total FLOPs} \approx L \times (24Pd^{2} + 4P^{2}d)$. Substituting the values, the computation per layer is:
 
-- Linear projections + FFN (dominant term): $24 \times 3000 \times 4096^{2} \approx 1.21 \times 10^{12} \ \mathrm{FLOPs/layer}$.
-- Attention term (producing N output tokens): $4 \times 3000^{2} \times 4096 \approx 1.47 \times 10^{11} \ \mathrm{FLOPs/layer}$.
+- Linear projections + FFN (dominant term): $24 \times 3000 \times 4096^{2} \approx 1.21 \times 10^{12} \ \mathrm{FLOP/layer}$.
+- Attention term (processing $P$ input tokens): $4 \times 3000^{2} \times 4096 \approx 1.47 \times 10^{11} \ \mathrm{FLOP/layer}$.
 
-**Total for 32 layers = 32 x (linear projections + FFN + attention) ≈ 43.4 TFLOPs**. In more intuitive terms, this is roughly the work an A100 (312 TFLOPS peak) would perform at full theoretical utilization in **0.14 s**, although actual utilization cannot reach 100%.
+**Total for 32 layers = 32 x (linear projections + FFN + attention) ≈ 43.4 TFLOP**. This is roughly the work an A100 40GB (312 TFLOPS peak) would perform at full theoretical utilization in **0.14 s**, although actual utilization cannot reach 100%.
 
 **2. Comparison across prompt lengths**
 
@@ -168,17 +169,17 @@ The total for one layer is $24 N d^{2} + 4 N^{2} d$, and for the entire model $\
   <p><em>Figure 4. FLOPs comparison for different prompt lengths</em></p>
 </div>
 
-At medium lengths (a few thousand tokens), computation grows **approximately linearly** with $N$. When the prompt becomes very long, the quadratic attention term makes computation increase more rapidly.
+At medium lengths (a few thousand tokens), computation grows **approximately linearly** with $P$. When the prompt becomes very long, the quadratic attention term makes computation increase more rapidly.
 
 **3. Memory traffic**
 
 Assume the LLaMA-7B weights use FP16 and occupy approximately 14 GB. During Prefill, memory traffic mainly consists of:
 
 - **Reading model weights**: 14 GB.
-- **Writing the KV cache**: each token (2 bytes per element) requires $2 \text{ (KV)} \times 32 \text{ layers} \times 4096 \times 2 \ \mathrm{byte} \approx 0.5 \text{MB}$ of KV-cache space. Processing 3000 input tokens therefore writes approximately **1.5 GB**.
-- **Activations**: relatively small and can be ignored.
+- **Writing the KV cache**: each token (2 bytes per FP16 value) requires $2 \times 32 \times 4096 \times 2 = 524{,}288$ bytes of KV-cache space, where the first 2 represents K and V. Processing 3000 input tokens writes approximately **1.57 GB**.
+- **Activations**: estimating one input read and one output write per layer, traffic per token is $2\times32\times4096\times2$ bytes, approximately 0.52 MB. For 3000 tokens, this is approximately 1.57 GB.
 
-The total memory traffic in Prefill is therefore approximately **15-16 GB**. Combined with the 43.4 TFLOPs computed above, this means that thousands of floating-point operations are performed, on average, for every byte read from GPU memory.
+The total memory traffic in Prefill is approximately **17 GB**. Combined with 43.4 TFLOP, this means thousands of floating-point operations per byte read or written on average. At an A100 memory bandwidth of approximately 1.6 TB/s, moving this data takes about 11 ms, while computation at peak performance takes about 140 ms. This Prefill is therefore primarily compute-bound.
 
 ---
 
@@ -187,43 +188,43 @@ The analysis above gives us the following picture:
 - Prefill performs a large amount of computation, which increases significantly with prompt length.
 - The model weights need to be loaded only once to serve the forward computation for many tokens.
 
-As a result, the GPU's compute units can be used efficiently and arithmetic intensity is relatively high.
+In this example, the weights read once are shared by 3000 tokens, so arithmetic intensity is relatively high. Arithmetic intensity (AI) is the number of floating-point operations per byte read or written.
 
 ### 4.3 Decode
 
-After Prefill, the LLM enters Decode and generates subsequent tokens **one at a time** using the accumulated KV cache. Again consider LLaMA-7B, with a 3000-token input prompt (corresponding to a 1.5 GB KV cache) and 2 bytes per token element.
+After Prefill, the LLM enters Decode and generates subsequent tokens **one at a time** using the accumulated KV cache. Again consider LLaMA-7B, with a 3000-token input prompt (corresponding to a 1.57 GB KV cache).
 
-**1. FLOPs estimate for one complete forward step over one batch**
+**1. FLOPs estimate for one Decode step**
 
-Similarly, the FLOPs required to generate one token during Decode are:
+Each Decode step computes projections and FFN only for the new input token, while attention also accesses the historical KV cache. The computation per generated token is:
 
-$$\text{FLOP per token} \approx L \times (24 d^2 + 4 S d)$$
+$$\text{FLOP per token} \approx L \times (24 d^2 + 4 (S+1) d)$$
 
-Here, $S$ is the current sequence length, i.e., the number of historical tokens to attend to. For the first output token ($S = 3000$):
+Here, $S$ is the number of cached tokens before the step, including all prompt tokens. For the first Decode step, $S = 3000$; including the new input token, attention covers $S+1=3001$ positions.
 
-- **Linear projections + FFN**: $24 \times 4096^2 \approx 4.0 \times 10^8 \text{ FLOPs/layer}$.
-- **Attention**: $4 \times 3000 \times 4096 \approx 4.9 \times 10^7 \text{ FLOPs/layer}$.
+- **Linear projections + FFN**: $24 \times 4096^2 \approx 4.0 \times 10^8 \text{ FLOP/layer}$.
+- **Attention**: $4 \times 3001 \times 4096 \approx 4.9 \times 10^7 \text{ FLOP/layer}$.
 
-**Total computation for 32 layers = Linear Projection + FFN + Attention** ≈ **14.4 GFLOPs**. Based on the peak computational performance of an **A100 40GB**, the theoretical computation time is only approximately **0.05 ms**. However, the actual latency is far higher than this value, and more importantly, **memory consumption is the bigger bottleneck**.
+**Total computation for 32 layers = 32 × (Linear Projection + FFN + Attention) ≈ 14.5 GFLOP**. Based on the peak computational performance of an **A100 40GB**, the theoretical computation time is approximately **0.05 ms**. Actual latency is much higher, primarily because of memory bandwidth.
 
 **2. Memory traffic and bottleneck analysis**
 
 Each generated token in Decode requires:
 
 - **Reading model weights**: 14 GB (all weights must be read for every forward pass).
-- **Reading the KV cache**: 1.5 GB (the initial size when $S = 3000$).
-- **Writing the KV for one new token**: approximately 0.5 MB.
-- **Activations**: relatively small and can be ignored.
+- **Reading the KV cache**: approximately 1.57 GB ($S = 3000$).
+- **Writing the current token's KV**: approximately 0.52 MB.
+- **Activations**: one token per step for a single request, approximately 0.52 MB of reads and writes, which is negligible.
 
-**Total memory traffic** is approximately **15.5 GB** (combined reads and writes; the 0.5 MB write is negligible). An A100 provides HBM bandwidth of 1.6 TB/s, so the theoretical minimum time to read 15.5 GB is $\frac{15.5 \text{ GB}}{1600 \text{ GB/s}} \approx 9.7 \text{ ms}$. Compared with the theoretical compute time, **the GPU spends almost all of its time waiting for data movement**.
+**Total memory traffic** is approximately **15.57 GB** (combined reads and writes; the 0.52 MB write is negligible). At an A100 40GB HBM bandwidth of approximately 1.6 TB/s, the theoretical minimum transfer time is $\frac{15.57 \text{ GB}}{1600 \text{ GB/s}} \approx 9.7 \text{ ms}$. This is much longer than the 0.05 ms compute time, so **the GPU's compute units cannot be fully utilized**.
 
 **3. KV-cache accumulation**
 
 The KV cache continues to grow as Decode generates a longer response:
 
-- After generating the first token: 1.5 GB + 0.5 MB ≈ 1.5 GB.
-- After generating 100 tokens: 1.5 GB + 50 MB ≈ 1.55 GB.
-- After generating 2000 tokens: 1.5 GB + 1000 MB ≈ 2.5 GB.
+- After 1 Decode step: 1.573 GB + 0.5 MB ≈ 1.57 GB.
+- After 100 Decode steps: 1.573 GB + 52.4 MB ≈ 1.63 GB.
+- After 2000 Decode steps: 1.573 GB + 1048.6 MB ≈ 2.62 GB.
 
 The central issue is that in long conversations or large-batch workloads, every new token requires reading a larger KV cache, further increasing memory traffic and bandwidth pressure. This is why inference engines such as SGLang introduce optimizations including KV-cache reuse and quantization/compression.
 
@@ -237,9 +238,9 @@ In LLM inference, almost all core kernels are determined by the model's computat
 
 ### 5.1 Roofline Model Principles
 
-The **Roofline model** provides a visual way to identify bottlenecks in inference. By combining theoretical hardware limits with workload characteristics, it helps determine whether an LLM computation is limited by memory bandwidth (`memory-bound`) or by computation (`compute-bound`). The axes of a Roofline plot are:
+The **Roofline model** estimates the upper bound on inference performance. By combining theoretical hardware limits with workload characteristics, it helps determine whether an LLM computation is limited by memory bandwidth (`memory-bound`) or by computation (`compute-bound`). The axes of a Roofline plot are:
 
-- **Horizontal axis**: arithmetic intensity (AI), in FLOP/Byte, representing how many floating-point operations can be performed for each byte moved.
+- **Horizontal axis**: arithmetic intensity, in FLOP/Byte, representing how many floating-point operations can be performed for each byte moved.
 - **Vertical axis**: performance, in FLOP/s, representing the actual number of floating-point operations completed per second. This value can never exceed the hardware's peak compute rate.
 
 The two key quantities are the ridge point and arithmetic intensity.
@@ -267,14 +268,15 @@ $$\text{AI} = \frac{\text{Total floating-point operations (FLOPs)}}{\text{Total 
 
 - Decision rule: compare the calculated AI with the ridge point:
 
-  - **AI < ridge point: actual performance ≈ AI × memory bandwidth.** The compute units wait for data, and most time is spent on memory reads and writes.
-  - **AI ≥ ridge point: actual performance ≈ peak compute.** Memory supplies data fast enough for the compute units to operate near full capacity.
+  - **AI < ridge point: actual performance ≤ AI × peak memory bandwidth.** Memory cannot supply data as fast as the compute units can process it, so they must wait.
+  - **AI ≥ ridge point: actual performance ≤ peak compute.** Memory bandwidth can support full compute-unit utilization, and increasing bandwidth cannot exceed peak compute.
 
 > **Compute-bound vs. memory-bound**
 >
-> - **Compute-bound**: AI is sufficiently high. Compute units are saturated, so performance is primarily determined by peak compute; memory is no longer the bottleneck.
-> - **Memory-bound**: AI is low. The processor spends most of its time waiting for data, performance is determined by memory bandwidth x AI, and compute-unit utilization is low.
+> - **Compute-bound**: arithmetic intensity (AI) reaches or exceeds the ridge point. Memory bandwidth can support full compute-unit utilization; peak compute determines the performance upper bound.
+> - **Memory-bound**: arithmetic intensity (AI) is below the ridge point. Compute units must wait for data and cannot be fully utilized; the performance upper bound is peak memory bandwidth × AI.
 >
+
 > This is the root cause of the difference between Prefill and Decode in LLM inference.
 
 After identifying the likely bottleneck, we can apply the following procedure:
@@ -296,16 +298,16 @@ The following examples demonstrate how to use the Roofline model to determine wh
 
 The core computation in LLM inference is almost entirely matrix multiplication (GEMM). QKV projections and attention-score computation in Attention, as well as the linear transformations in the FFN, all reduce to GEMM operations. To use the Roofline model to identify the bottleneck, we first start with the basic **GEMM**, derive its arithmetic intensity, and see how matrix dimensions determine the compute and memory-access bottlenecks.
 
-After analyzing GEMM's AI, we return to the two inference stages discussed in Section 2.3 and calculate and compare the AI and ridge point for Prefill and Decode. This answers two key questions:
+After analyzing GEMM's AI, we return to the two inference stages discussed in Section 4 and calculate and compare the AI and ridge point for Prefill and Decode. This answers two key questions:
 
 - Prefill: Why is AI relatively high, and why can a suitable batch size bring it close to or into the compute-bound region?
-- Decode: Why is AI extremely low, and why does it remain memory-bound?
+- Decode: Why is AI low at small batch sizes, and why is it usually memory-bound?
 
 ---
 
 **Arithmetic-intensity analysis of GEMM**
 
-Suppose matrices A and B have shapes $M \times K$ and $K \times N$, respectively, and compute $C = A \times B$, producing an $M \times N$ result. For bf16 (2 bytes per element), analyze the computation and data movement:
+Suppose matrices A and B have shapes $M \times K$ and $K \times N$, respectively, and compute $C = A \times B$, producing an $M \times N$ result. For a linear layer, A is the input matrix and B is the weight matrix. Each row of A corresponds to a token, $M$ is the number of tokens processed at once, and $K$ and $N$ are the input and output dimensions. For bf16 (2 bytes per element), analyze the computation and data movement:
 
 **1. Floating-point operations**
 
@@ -313,7 +315,7 @@ $$\text{FLOPs} = 2 \times M \times K \times N$$
 
 The result matrix C contains $M \times N$ elements. Each element $C_{ij}$ is computed as $\sum_{k=1}^{K} A_{ik} \times B_{kj}$, which contains $K$ multiplications and $K-1$ additions, or approximately $2K$ floating-point operations.
 
-*Note: for the same workload, the FLOP count is identical across data types.*
+*Note: for the same workload, the FLOP count is identical across data types. For example, with unchanged matrix shapes, switching from BF16 to FP32 keeps the number of multiply-adds unchanged but doubles data movement from 2 to 4 bytes per value.*
 
 **2. Data movement**
 
@@ -329,18 +331,18 @@ The data moved is:
 
 $$\text{AI} = \frac{\text{FLOPs}}{\text{Bytes}} = \frac{2MKN}{(MK + KN + MN) \times 2} = \frac{MKN}{MK + KN + MN}$$
 
-AI increases as the matrix dimensions grow. Larger matrices reuse moved data more effectively, making it easier to reach or exceed the ridge point and become compute-bound.
+When $K$ and $N$ are fixed, the amount of weight matrix B read stays constant. Increasing $M$ lets more tokens share these weights and increases arithmetic intensity. For one request, $M = P$ in Prefill and $M = 1$ in each Decode step.
 
 ---
 
 **Bottleneck analysis for Prefill and Decode**
 
-For the difference in AI between Prefill and Decode discussed in Section 2.3 (higher for the former and lower for the latter), this section uses the same notation and model architecture to analyze their bottleneck types, assuming a batch size of 1.
+Section 4 compared compute time and GPU-memory transfer time to identify bottlenecks. This section uses the same model and computation formulas with a batch size of 1, comparing arithmetic intensity with the ridge point to analyze the effect of input sequence length.
 
 > **Notation**
 >
-> - $N$: input sequence length (the number of tokens processed in Prefill).
-> - $S$: generated sequence length (the KV-cache length in Decode).
+> - $P$: input sequence length (the number of tokens processed in Prefill).
+> - $S$: number of tokens cached before the Decode step, including all prompt tokens.
 > - $d$: model hidden dimension.
 > - $L$: number of transformer layers.
 > - Data type: bf16.
@@ -349,59 +351,64 @@ For the difference in AI between Prefill and Decode discussed in Section 2.3 (hi
 
 Three components must be considered when calculating data movement:
 
-**(1) Model weights**: every forward pass reads all parameters from memory (linear layers, LayerNorm, and so on).
+**(1) Model weights**: every forward pass reads model weights. Section 4 estimates the entire model. Here we estimate per layer, counting the two largest components: attention projections and FFN weights.
 
-**(2) Activations**: token embeddings and intermediate results from each layer.
+**(2) Activations**: token embeddings and intermediate results from each layer. We estimate one input read and one output write per layer.
 
-**(3) KV cache** (Decode only): historical tokens' KV values used for Attention.
+**(3) KV cache**: Keys and Values cached at each layer for later attention. Prefill writes KV for all input tokens; each Decode step reads historical KV and writes KV for the new input token.
 
-**Prefill stage** (processing N tokens in one pass):
+**Prefill stage** (processing $P$ tokens in one pass):
 
-$$\text{Bytes}_{\text{prefill}} = L \times (12d^2 + 2Nd) \times 2$$
+$$\text{Bytes}_{\text{prefill}} = L \times (12d^2 + 2Pd + 2Pd) \times 2$$
 
-- Total weight per layer: $(4 + 8)d^2 = 12d^2$.
-- QKV and output projections: each has shape $d \times d$; three reads for QKV plus one output projection read, for $4d^2$ parameters in total.
-- FFN layer: The three linear layers have weight matrices of shapes $d\times\frac{8}{3}d$ ,  $d\times\frac{8}{3}d$ , and $\frac{8}{3}d\times d$ , respectively, totaling $3\times d\times\frac{8}{3}d=8d^2$ parameters.
-- Input + output: $N \times d$ (input) + $N \times d$ (output) = $2Nd$.
+- Weight parameters per layer: $4d^2$ (attention projections) $+ 8d^2$ (FFN) $= 12d^2$.
+- QKV and output projections: four $d \times d$ weight matrices, totaling $4d^2$ parameters.
+- FFN layer: three weight matrices of shapes $d\times\frac{8}{3}d$, $d\times\frac{8}{3}d$, and $\frac{8}{3}d\times d$, totaling $8d^2$ parameters.
+- Input + output: $P \times d$ (input) + $P \times d$ (output) = $2Pd$.
+- KV-cache writes: one K and V for each of $P$ tokens, totaling $2Pd$ values.
 
 **Decode stage** (generating one token):
 
-$$\text{Bytes}_{\text{decode}} = L \times (12d^2 + 2d + 2Sd) \times 2$$
+$$\text{Bytes}_{\text{decode}} = L \times (12d^2 + 2d + 2Sd + 2d) \times 2$$
 
-- Weight movement: the same as Prefill; all $12d^2$ weights must still be read.
+- Weight movement: the same as Prefill; the $12d^2$ weights in these two components must still be read.
 - Input + output: $1 \times d$ (input) + $1 \times d$ (output) = $2d$.
-- KV-cache reads: Attention reads the KV values of the previous $S$ tokens, or $2 \times S \times d$.
+- KV-cache reads: Attention reads historical KV for $S$ tokens, or $2Sd$ values.
+- KV-cache writes: the current token's K and V, or $2d$ values.
 
 **2. Arithmetic intensity**
 
-Here we consider a batch size of 1.
+Dividing the computation formulas from Section 4 by the corresponding memory traffic gives:
 
 - Prefill arithmetic intensity:
-  $\text{AI}_{\text{prefill}} = \frac{L(24Nd^2 + 4N^2d)}{L(12d^2 + 2Nd) \times 2} = \frac{24Nd^2 + 4N^2d}{24d^2 + 4Nd}$.
+
+$$\text{AI}_{\text{prefill}}=\frac{L(24Pd^2+4P^2d)}{L(12d^2+2Pd+2Pd)\times2}=\frac{24Pd^2+4P^2d}{24d^2+8Pd}$$
+
 - Decode arithmetic intensity:
-  $$\text{AI}_{\text{decode}} = \frac{L(24d^2 + 4Sd)}{L(12d^2 + 2d + 2Sd) \times 2} = \frac{24d^2 + 4Sd}{24d^2 + 4d + 4Sd}$$
+
+$$\text{AI}_{\text{decode}}=\frac{L(24d^2+4(S+1)d)}{L(12d^2+2d+2Sd+2d)\times2}=\frac{24d^2+4(S+1)d}{24d^2+4Sd+8d}$$
 
 The comparison shows that:
 
-- Prefill AI grows linearly with input sequence length $N$.
-- As $S$ grows, Decode AI approaches a constant near 1 and is nearly independent of sequence length.
+- For shorter inputs, Prefill AI grows approximately linearly with input sequence length $P$: weights read once can be shared by $P$ tokens.
+- Each Decode step for a single request processes one new token. As cached length $S$ increases, AI remains close to 1 FLOP/Byte.
 
 **3. Bottleneck diagnosis for LLaMA-7B on an A100**
 
-Run LLaMA-7B on an A100  G40 with the same model configuration as above and bf16 computation. The ridge point is $\frac{312 \times 10^{12}}{1.6 \times 10^{12}} \approx 195 \text{ FLOPs/Byte}$.
+For LLaMA-7B on an A100 40GB, using BF16 peak compute of 312 TFLOPS and memory bandwidth of approximately 1.6 TB/s, the ridge point is $\frac{312 \times 10^{12}}{1.6 \times 10^{12}} \approx 195 \text{ FLOP/Byte}$.
 
-**Prefill AI**, assuming an input sequence length of $N = 100$:
+**Prefill AI**, assuming an input sequence length of $P = 100$:
 
-$$\text{AI}_{\text{prefill}} = \frac{24 \times 100 \times 4096^2 + 4 \times 100^2 \times 4096}{24 \times 4096^2 + 4 \times 100 \times 4096} \approx \frac{4.03 \times 10^{10} + 1.6 \times 10^8}{4.03 \times 10^8 + 1.64 \times 10^6} \approx 100 \text{ FLOP/Byte}$$
+$$\text{AI}_{\text{prefill}} = \frac{24 \times 100 \times 4096^2 + 4 \times 100^2 \times 4096}{24 \times 4096^2 + 8 \times 100 \times 4096} \approx 99.6\ \text{FLOP/Byte}$$
 
-**Decode AI**, assuming $S = 100$ (100 tokens have already been generated):
+**Decode AI**, assuming $S = 100$ cached tokens:
 
-$$\text{AI}_{\text{decode}} = \frac{24 \times 4096^2 + 4 \times 100 \times 4096}{24 \times 4096^2 + 4 \times 4096 + 4 \times 100 \times 4096}= \frac{4.02 \times 10^8 + 1.64 \times 10^6}{4.02 \times 10^8 + 1.64 \times 10^4 + 1.64 \times 10^6} \approx 1 \text{ FLOP/Byte}$$
+$$\text{AI}_{\text{decode}} = \frac{24 \times 4096^2 + 4 \times 101 \times 4096}{24 \times 4096^2 + 4 \times 100 \times 4096 + 8 \times 4096} \approx 1\ \text{FLOP/Byte}$$
 
 **Analysis:**
 
-1. **Prefill**: it is still memory-bound, but AI is relatively high; increasing batch size or sequence length can move it toward compute-bound.
-2. **Decode**: AI is extremely low and heavily constrained by memory bandwidth. Each generated token requires reading all weights (approximately 14 GB) while performing only a small amount of computation.
+1. **Prefill**: with 100 input tokens, AI is approximately 99.6 FLOP/Byte, about 100 times that of one Decode step but still below the A100 ridge point (195 FLOP/Byte), so it is memory-bound. Substituting the 3000 tokens from Section 4 gives approximately 2706 FLOP/Byte, above the ridge point and compute-bound. Increasing batch size or sequence length lets more tokens reuse the same linear-layer weights, raising AI and making Prefill more likely to become compute-bound.
+2. **Decode**: AI is extremely low and heavily constrained by memory bandwidth. Each generated token requires reading all weights counted in this section (approximately 12.9 GB) while performing only a small amount of computation.
 
 Optimization directions: for Prefill, batching, operator fusion, and Tensor Core optimizations; for Decode, quantization (to reduce weight movement) and KV-cache reuse (RadixAttention), among others.
 
@@ -433,7 +440,7 @@ The defining characteristic of a multi-turn conversation is that each new reques
 
 **1. Linear growth in Prefill latency**
 
-Within one conversation window, each turn processes the complete history, so TTFT grows linearly with the number of turns. For a long conversation (more than 10 turns), Prefill can account for most of the total response time. Suppose each turn adds 200 tokens and the model's Prefill speed is 1000 tokens/s: in turn 1, TTFT is approximately 200 ms; in turn 10, TTFT is approximately 2000 ms. As the conversation continues, Prefill response time increases markedly.
+Within one conversation window, assume each turn reprocesses the complete history; TTFT then grows with the number of turns. For a long conversation (more than 10 turns), Prefill can account for most of the total response time. Suppose each turn adds 200 tokens and the model's Prefill speed is 1000 tokens/s, and estimate TTFT using Prefill time. In turn 1, TTFT is approximately 200 ÷ 1000 = 0.2 s = **200 ms**; by turn 10, the accumulated 2000 tokens give approximately **2000 ms**. TTFT increases by approximately 200 ms per turn, growing linearly.
 
 **2. KV-cache memory usage**
 
@@ -446,7 +453,7 @@ Keeping the complete conversation history in the KV cache consumes substantial G
 
 ### 7.1 Summary
 
-This chapter analyzed the core mechanisms and performance bottlenecks of LLM inference. Starting from the fundamental differences between training and inference, we examined the computation characteristics of the two key stages, Prefill and Decode, and introduced the Roofline model as a performance-analysis tool. The Agent-collaboration and multi-turn-conversation scenarios illustrated challenges faced by practical inference systems.
+This chapter analyzed the core mechanisms and performance bottlenecks of LLM inference. Starting from the fundamental differences between training and inference, we examined the computation characteristics of the two key stages, Prefill and Decode, and introduced the Roofline model to estimate the performance upper bound. The Agent-collaboration and multi-turn-conversation scenarios illustrated challenges faced by practical inference systems.
 
 ### 7.2 Exercises
 

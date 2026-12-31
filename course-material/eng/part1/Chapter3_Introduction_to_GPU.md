@@ -6,9 +6,9 @@ Welcome to the zero-to-sglang course. This is the second part of the course. In 
 
 This chapter revolves around **GPU hardware architecture** and the **execution flow of large-model inference on the GPU**, and is divided into three parts:
 
-1. **GPU architecture fundamentals**: Starting from the origin of the GPU as a graphics processor, we compare the design philosophies of the CPU and the GPU (low latency vs. high throughput), and take the A100 as an example to break down GPC→TPC→SM→CUDA/Tensor Core.
+1. **GPU architecture fundamentals**: Starting from the origin of the GPU as a graphics processor, we compare the design philosophies of the CPU and the GPU (low latency vs. high throughput), and take the A100 as an example to break down Graphics Processing Cluster (GPC) → Texture Processing Cluster (TPC) → Streaming Multiprocessor (SM) → CUDA/Tensor Core.
 
-2. **The GPU execution model**: We explain the three-level scheduling of Block/Warp/Thread under the SIMT execution model, as well as the multi-level memory hierarchy of registers→shared memory→L2→global memory.
+2. **The GPU execution model**: We explain the three-level scheduling of Block/Warp/Thread under the Single Instruction, Multiple Threads (SIMT) execution model, as well as the multi-level memory hierarchy of registers→shared memory→L2→global memory.
 
 3. **The execution flow of LLM inference on the GPU**: We explain why LLM inference is inseparable from the GPU, and break inference down into three stages: preprocessing, the compute-intensive Prefill, and the memory-intensive Decode.
 
@@ -25,11 +25,11 @@ When we open a 3D model in a game, we can see that the 3D model is composed of o
 <p><em>Figure 1. 3D models and the computation of triangles</em></p>
 </div>
 
-Since a straight line is formed by two points, we find that for a line we only store **the information of the two endpoints**, and the pixel points in the middle are computed and rendered in real time. From the coordinates of the two vertices we can compute the slope and intercept, and thus calculate the positions of the points between the two lines. Although these are all simple calculations—only a large number of simple multiplications and additions—the CPU is inherently built to execute complex logic and can only compute them one by one, so the **computation time is very long**.
+Since a straight line is formed by two points, we find that for a line we only store **the information of the two endpoints**, and the pixel points in the middle are computed and rendered in real time. From the coordinates of the two vertices we can compute the slope and intercept, and thus calculate the positions of the points between the two lines. Although these are all simple calculations—only a large number of simple multiplications and additions—the CPU is designed for complex logic and offers less parallelism than a GPU, so these calculations **can take a long time**.
 
 People then thought of creating a computing unit that can **perform large amounts of simple multiplication and addition in parallel**, which is the GPU. There is no superiority or inferiority between the CPU and the GPU; they are simply units designed to perform different functions. The computing units of the GPU are called **CUDA cores**.
 
-#### 2.1.1 The Sprouting of Graphics Display (Before the 1980s)
+#### 2.1.1 The Sprouting of Graphics Display (Around the 1980s)
 
 **In the era without GPUs**, computers relied entirely on the CPU to compute graphics for display. **1981**: The CGA display card equipped in the IBM PC could only display 16 colors, like an electronic photo frame, with all computation done by the CPU. **1987**: IBM introduced the VGA standard, capable of displaying 256 colors, but it was still a pure display function with no computing capability.
 
@@ -241,7 +241,7 @@ The concept of the warp originates from its working mechanism: all threads execu
 
 A **warp** is a fixed group of 32 threads and is the **smallest unit** of SM scheduling. **A warp is like a "bus"**: the 32 passengers (threads) must **get on and off at the same stop**, executing exactly the same instruction. If some thread needs to take a different branch (if-else), the whole bus has to wait for it—this is called **Warp Divergence**.
 
-The SM simultaneously resides **64 warps**, with 4 warp schedulers each managing 16 warps; the 32 threads within a warp execute synchronously on the **SIMD units**. Warps are created, managed, and scheduled by the SM's SIMT (Single Instruction, Multiple Threads) unit. After a Thread Block is assigned to an SM, the SM groups the threads within it according to consecutive, increasing thread IDs.
+Each SM on the A100 can have **up to 64 resident warps**, with four warp schedulers each managing up to 16 warps. The 32 threads in a warp execute under the **SIMT** model. Warps are created, managed, and scheduled by the SM's SIMT (Single Instruction, Multiple Threads) unit. After a Thread Block is assigned to an SM, the SM groups the threads within it according to consecutive, increasing thread IDs.
 
 #### 3.2.2 Block
 
@@ -390,7 +390,7 @@ The core of LLM inference on the GPU is **autoregressively** generating tokens o
 
 ### 4.1 Why LLM Inference Is Inseparable from the GPU
 
-Before breaking down the inference flow, let us first answer a fundamental question: why does large-model inference almost necessarily rely on the GPU? The answer goes back to the GPU architecture and execution model discussed in the previous two chapters.
+Before breaking down the inference flow, let us first answer a fundamental question: why does large-model inference almost necessarily rely on the GPU? The answer goes back to the GPU architecture and execution model discussed in Sections 2 and 3 of this chapter.
 
 **1. The essence of inference is a huge amount of matrix operations.** Every layer of the Transformer is composed of large-scale matrix multiplications (GEMM/GEMV)—attention's Q×Kᵀ, the attention-weighted summation, and the linear projections and FFN of each layer are all, in essence, large amounts of simple multiply-accumulate operations. This is exactly the work that the GPU's thousands of CUDA cores and dedicated Tensor Cores are best at, whereas the CPU has only a few dozen heavy-logic cores, and serially processing operations of this scale would be several orders of magnitude slower.
 

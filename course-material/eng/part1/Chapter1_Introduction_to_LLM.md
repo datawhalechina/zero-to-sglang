@@ -20,7 +20,7 @@ After completing this chapter, you will be able to:
 - **2020**: GPT-3 (175B parameters) demonstrated the "few-shot learning" capability of large-scale models, and the scaling effect drew widespread attention.
 - **2022 to present**: ChatGPT ignited a wave of applications; open-source models such as LLaMA, Qwen, and DeepSeek iterated rapidly, and models continued to evolve in both architecture (e.g., RoPE, GQA/MLA, RMSNorm, SwiGLU) and training techniques.
 
-**Capability boundaries.** Powerful as they are, LLMs are essentially probabilistic models that continuously predict the probability of the next character based on the input. Therefore, they have clear limitations: they may produce content that looks plausible but is actually wrong (hallucination); their knowledge is limited by the cutoff date of the training data; they have limited memory of long text that exceeds the context window; and they lack genuine causal reasoning and real-time perception of the external world. Understanding these boundaries helps us use and optimize models sensibly.
+**Capability boundaries.** Powerful as they are, LLMs are essentially probabilistic models that continuously predict the probability of the next token based on the input. Therefore, they have clear limitations: they may produce content that looks plausible but is actually wrong (hallucination); their knowledge is limited by the cutoff date of the training data; they have limited memory of long text that exceeds the context window; and they lack genuine causal reasoning and real-time perception of the external world. Understanding these boundaries helps us use and optimize models sensibly.
 
 ## 3 Typical Applications of LLMs
 
@@ -348,7 +348,7 @@ If a large model is a person, then a skill is the operating manual—or instruct
 
 ### 5.4 Retrieval-Augmented Generation (RAG)
 
-**RAG (Retrieval-Augmented Generation)** is a technique that lets the LLM first retrieve the latest, most relevant information from an external knowledge base before generating an answer.
+**RAG (Retrieval-Augmented Generation)** is a technique that lets the LLM first retrieve relevant information from an external knowledge base before generating an answer. This can give the model access to up-to-date information.
 
 It effectively addresses two core pain points of LLMs: first, stale knowledge, since the model's training data has a cutoff date; and second, the tendency to confidently talk nonsense—that is, model hallucination. By introducing authoritative external knowledge as a basis, RAG can significantly improve the accuracy and reliability of answers.
 

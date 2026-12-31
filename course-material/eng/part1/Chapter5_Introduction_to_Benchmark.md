@@ -70,7 +70,7 @@ There are four latency metrics. Their positions within a single request are show
   <p><em>Figure 5.4 Timeline of a request</em></p>
 </div>
 
-- **TTFT (Time to First Token)**: the time from sending a request to generating the first token, including queueing and Prefill; the first token is produced by the Prefill forward pass. It reflects how long the user waits between sending the request and seeing the first output.
+- **TTFT (Time to First Token)**: the time from when the client sends a request until it receives the first token, including queueing and Prefill; the first token is produced by the Prefill forward pass. It reflects how long the user waits between sending the request and seeing the first output.
 - **TPOT (Time Per Output Token)**: the average generation time per token after the first token, mainly determined by Decode; it reflects the generation rate.
 - **ITL (Inter-Token Latency)**: the interval between adjacent tokens. It describes the same phenomenon as TPOT; the difference is that TPOT is an average, while ITL is observed token by token and more easily exposes jitter during generation.
 - **E2E latency**: the total time from sending a request until it completes.
@@ -81,7 +81,7 @@ $$\text{Remaining generation time} = 25 \times 199 = 4975 \text{ ms}$$
 
 $$\text{E2E} = \text{TTFT} + \text{Remaining generation time} = 250 + 4975 = 5225 \text{ ms} \approx 5.2 \text{ s}$$
 
-From the equations above, of the 5.2 s, Prefill accounts for only 250 ms; almost all the rest comes from Decode. Therefore, optimizing TPOT is more beneficial for **long-output** workloads, while TTFT is the main concern for **short-output, long-input** workloads such as document question answering. This conclusion is consistent with the compute-bound / memory-bound analysis in Chapter 2.
+With negligible queueing and network delays, Prefill accounts for about 250 ms of the 5.2 s, and Decode accounts for most of the remaining 4.98 s. Therefore, optimizing TPOT is more beneficial for **long-output** workloads, while TTFT is the main concern for **short-output, long-input** workloads such as document question answering. This conclusion is consistent with the compute-bound / memory-bound analysis in Chapter 2.
 
 Converting TPOT into a generation rate is more intuitive: 25 ms/token corresponds to 40 tokens/s. The industry commonly uses 100 ms/token (10 tokens/s, roughly 450 English words per minute) as a reference lower bound for generation speed; below it, the reading experience degrades noticeably.
 
