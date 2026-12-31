@@ -69,7 +69,7 @@ benchmark 是一组可复现、可对比的测试，其作用体现在三个方�
   <p><em>图 5.4 一次请求的时间轴</em></p>
 </div>
 
-- **TTFT（Time to First Token）**：从请求发出到生成第一个 token 的时间，包含排队与 Prefill，首个 token 由 Prefill 的前向计算直接产出。它体现用户从发出请求到看见首个输出之间的等待。
+- **TTFT（Time to First Token）**：从请求发出到客户端收到第一个 token 的时间，包含排队与 Prefill，首个 token 由 Prefill 的前向计算直接产出。它体现用户从发出请求到看见首个输出之间的等待。
 - **TPOT（Time Per Output Token）**：除首个 token 外，平均每个 token 的生成时间，主要由 Decode 阶段决定，反映生成速率。
 - **ITL（Inter-Token Latency）**：相邻两个 token 之间的间隔。与 TPOT 描述同一现象，区别在于 TPOT 是均值，ITL 可逐次观测，更容易暴露生成过程中的抖动。
 - **E2E Latency（端到端延迟）**：单个请求从发出到全部完成的总时长。
@@ -80,7 +80,7 @@ $$\text{剩余生成时间} = 25 \times 199 = 4975 \text{ ms}$$
 
 $$\text{E2E} = \text{TTFT} + \text{剩余生成时间} = 250 + 4975 = 5225 \text{ ms} \approx 5.2 \text{ s}$$
 
-由上式可见，5.2s 中 Prefill 仅占 250ms，其余几乎全部来自 Decode。因此对**长输出**场景，优化 TPOT 收益更大；对**短输出、长输入**场景（如文档问答），TTFT 才是主要矛盾。这一结论与第 2 章对 compute-bound / memory-bound 的分析一致。
+若忽略排队和网络传输等开销，5.2 s 中 Prefill 约占 250 ms，其余约 4.98 s 主要用于 Decode。因此对**长输出**场景，优化 TPOT 收益更大；对**短输出、长输入**场景（如文档问答），TTFT 才是主要矛盾。这一结论与第 2 章对 compute-bound / memory-bound 的分析一致。
 
 将 TPOT 换算为生成速率更直观：25ms/token 对应 40 token/s。行业内常以 100ms/token（即 10 token/s，约每分钟 450 个英文单词）作为生成速率的参考下限，低于此值阅读体验会明显下降。
 
