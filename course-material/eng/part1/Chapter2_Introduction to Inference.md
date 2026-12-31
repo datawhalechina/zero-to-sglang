@@ -144,7 +144,7 @@ Based on this flow, we can examine the underlying computation of Prefill and Dec
 
 The Prefill stage performs **one complete forward pass** over the prompt currently scheduled (either a single request or a batch of packed requests). The model **processes all input tokens in parallel**, **builds and writes the initial KV cache**, and produces the logits for the first generated token. Consider Prefill for LLaMA-7B, assuming a sufficiently long context window:
 
-- One user request with **P = 3000** input tokens.
+- Two user requests with **P = 3000** input tokens in total. For this estimate, we concatenate the two requests, compute the full attention matrix, and mask out attention between requests.
 - Model config: $L = 32$ layers, hidden dimension $d = 4096$, FFN intermediate dimension approximately $\frac{8}{3}d\approx10923$, and $\text{heads} = 32$ attention heads.
 
 **1. FLOPs estimate for one complete forward pass over one batch**
@@ -192,7 +192,7 @@ In this example, the weights read once are shared by 3000 tokens, so arithmetic 
 
 ### 4.3 Decode
 
-After Prefill, the LLM enters Decode and generates subsequent tokens **one at a time** using the accumulated KV cache. Again consider LLaMA-7B, with a 3000-token input prompt (corresponding to a 1.57 GB KV cache).
+After Prefill, the LLM enters Decode and generates subsequent tokens **one at a time** using the accumulated KV cache. For Decode, consider a single request to LLaMA-7B with a 3000-token input prompt (corresponding to a 1.57 GB KV cache).
 
 **1. FLOPs estimate for one Decode step**
 
